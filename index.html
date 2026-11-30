@@ -4177,6 +4177,112 @@
     html body:not(.anon):not(.v2x) main#view#view#view#view .ptab { padding: 0 10px !important; font-size: 13.5px !important; }
     html body:not(.anon):not(.v2x) main#view#view#view :is(button, .btn):not(.point):not(.cp-card):not(.pz-b):not(.rec-btn):not(.recording):not(.tc-card):not([role="tab"]):not(.wk-no):not(.cal-c):not(.mb-btn):not(.line-toggle) { min-height: 44px !important; }
   }
+
+  /* ================= v3: 대문과 같은 색 · 같은 규격 =================
+     대문 실측: 머리 66px 짙은 갈색(#493126) · 안쪽 폭 1240px(최대 1320px − 좌우 40px) · 바탕 옅은 블루 · 흰 둥근 판(24px) · 주요 버튼 갈색 알약 · 포인트 블루 #4778C8 */
+  html body:not(.anon):not(.v2x) { --c-bg: #F3F7FF; --c-primary: #4778C8; --c-primary-h: #3A64AA; --c-active-bg: #E4EDFF; --c-active-tx: #3A64AA; --c-soft: #EEF3FF;
+    --c-ink: #17233D; --c-ink2: #5E6A82; --c-line: #E3EAF6; --c-line2: #D3DEF2; --c-cta: #624333; --c-cta-h: #493126; --c-head: #493126; --c-cream: #F3E9DC;
+    --c-panel-shadow: 0 18px 40px -28px rgba(23,35,61,.28), 0 2px 6px -2px rgba(23,35,61,.05); --r-lg: 18px; --r-xl: 24px; --side: 236px;
+    background: #F5F8FF linear-gradient(180deg, #EAF0FF 0px, #F5F8FF 520px) no-repeat !important; }
+  /* 머리: 대문과 같은 갈색 띠 */
+  html body:not(.anon):not(.v2x) > header { position: sticky !important; top: 0; z-index: 40; width: 100% !important; max-width: none !important; height: var(--head) !important; margin: 0 !important; padding: 0 !important;
+    background: var(--c-head) !important; border: 0 !important; border-radius: 0 !important; box-shadow: 0 6px 18px -10px rgba(40,25,18,.45) !important; display: block !important; }
+  html body:not(.anon):not(.v2x) > header::after { display: none !important; }
+  html body:not(.anon):not(.v2x) > header .top-row { max-width: var(--shell) !important; height: 100%; margin: 0 auto !important; padding: 0 var(--gut) !important; display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: space-between !important; gap: 24px !important; }
+  html body:not(.anon):not(.v2x) > header .top-row > h1 { order: 0 !important; } html body:not(.anon):not(.v2x) > header .top-row > #userBox { order: 1 !important; display: flex !important; flex-wrap: nowrap !important; align-items: center !important; height: 100%; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+  html body:not(.anon):not(.v2x) > header .top-row h1 { display: block !important; position: static !important; width: auto !important; height: auto !important; clip: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; flex: 0 0 auto; }
+  html body:not(.anon):not(.v2x) > header .top-row h1 a.brand-link { display: inline-flex !important; align-items: center; gap: 10px; font-size: 0 !important; color: #FFFFFF !important; text-decoration: none !important; background: none !important; }
+  html body:not(.anon):not(.v2x) > header .top-row h1 a.brand-link::before { content: ""; width: 26px; height: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8B66C' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M3 10v4M7 7v10M11 4v16M15 8v8M19 10.5v3'/%3E%3C/svg%3E") center / contain no-repeat; }
+  html body:not(.anon):not(.v2x) > header .top-row h1 a.brand-link::after { content: "노래 베트남어"; font-size: 19.5px; font-weight: 700; letter-spacing: -0.02em; color: #FFFFFF; }
+  html body:not(.anon):not(.v2x) #userBox#userBox { flex: 1 1 auto; justify-content: flex-end !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox .top-search { width: min(380px, 100%) !important; flex: 0 1 380px; }
+  html body:not(.anon):not(.v2x) #userBox#userBox .top-search input, html body:not(.anon):not(.v2x) #userBox#userBox input#top-search { background: rgba(255,255,255,.12) !important; border: 1px solid rgba(243,233,220,.28) !important; color: #FFFFFF !important; border-radius: 999px !important; height: 38px !important; min-height: 38px !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox .top-search input::placeholder { color: rgba(243,233,220,.72) !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox .top-search input:focus { background: #FFFFFF !important; color: var(--c-ink) !important; border-color: #FFFFFF !important; box-shadow: 0 0 0 3px rgba(232,182,108,.35) !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox .top-search .ts-ico { color: var(--c-cream) !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox .hello, html body:not(.anon):not(.v2x) #userBox#userBox > button { display: none !important; }
+
+  @media (min-width: 981px) {
+    html body:not(.anon):not(.v2x) .layout { display: grid !important; grid-template-columns: var(--side) minmax(0, 1fr) !important; gap: 24px !important; max-width: var(--shell) !important; margin: 0 auto !important; padding: 24px var(--gut) 40px !important;
+      background: none !important; border: 0 !important; min-height: calc(100vh - var(--head)) !important; align-items: start; }
+    html body:not(.anon):not(.v2x) nav#mainNav#mainNav#mainNav { position: sticky !important; top: calc(var(--head) + 24px) !important; height: auto !important; max-height: calc(100vh - var(--head) - 48px) !important; padding: 18px 14px 14px !important;
+      background: #FFFFFF !important; border: 1px solid #E8EEF8 !important; border-radius: var(--r-xl) !important; box-shadow: var(--c-panel-shadow) !important; }
+    html body:not(.anon):not(.v2x) nav#mainNav#mainNav#mainNav .nav-profile { top: 0; margin-top: 18px !important; padding: 14px 6px 0; }
+    html body:not(.anon):not(.v2x) .layout .content { padding: 34px 40px 44px !important; background: #FFFFFF !important; border: 1px solid #E8EEF8 !important; border-radius: var(--r-xl) !important; box-shadow: var(--c-panel-shadow) !important; min-height: calc(100vh - var(--head) - 64px); }
+    html body:not(.anon):not(.v2x) > header { padding: 0 !important; }
+  }
+  html body:not(.anon):not(.v2x) nav#mainNav#mainNav#mainNav::before { display: none !important; content: none !important; }
+  html body:not(.anon):not(.v2x) nav#mainNav#mainNav#mainNav a.big-item.nav-group { margin-top: 0 !important; }
+
+  /* 주요 실행 버튼: 대문의 갈색 알약 · 그 밖의 버튼도 알약 */
+  html body:not(.anon):not(.v2x) main#view#view#view :is(button, .btn):not(.point):not(.cp-card):not(.pz-b):not(.rec-btn):not(.recording):not(.tc-card):not([role="tab"]):not(.wk-no):not(.cal-c):not(.mb-btn):not(.line-toggle) { border-radius: 999px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view :is(button.primary, .btn.primary, .btn.primary-link, .go-practice, .stamp-btn, button[type="submit"], .lb-open, .lb-enter) { background: var(--c-cta) !important; border-color: var(--c-cta) !important; color: #FFFFFF !important;
+    box-shadow: 0 8px 18px -12px rgba(73,49,38,.7) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view :is(button.primary, .btn.primary, .btn.primary-link, .go-practice, .stamp-btn, button[type="submit"], .lb-open, .lb-enter):hover:not(:disabled) { background: var(--c-cta-h) !important; border-color: var(--c-cta-h) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view :is(input[type=text], input[type=search], input[type=url], input[type=number], input[type=email], input[type=password], input[type=date], input[type=datetime-local], input[type=time], select, textarea) { border-radius: 12px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view :is(.card, .aside-card, .wk-card, .ls-card, .tc-card, .song-card, article.card, .write-box, .vault-mini, .stat, .pcard, .sp-row, .cal, table, .lb-card) { border-radius: var(--r-lg) !important; border-color: #E8EEF8 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .kicker { color: var(--c-primary) !important; font-weight: 700 !important; font-size: 13.5px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view h2 { font-size: clamp(26px, 2.5vw, 34px) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .stat { background: #FAFCFF !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .ptab.on { color: var(--c-cta) !important; border-bottom-color: var(--c-cta) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .course-head { margin: -6px 0 26px; padding: 22px 26px; border: 0; border-radius: var(--r-lg); background: linear-gradient(120deg, #DCE7FF 0%, #EEF3FF 55%, #F8FAFF 100%); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .course-head .ch-label { background: #FFFFFF; color: var(--c-primary); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .course-head .ch-switch { background: #FFFFFF !important; }
+  /* 곡 화면: 판 안에서 오른쪽 도우미 */
+  @media (min-width: 981px) {
+    html body:not(.anon):not(.v2x) main#view#view#view#view .study-grid { margin: 0 !important; grid-template-columns: minmax(0, 1fr) 290px !important; }
+    html body:not(.anon):not(.v2x) main#view#view#view#view .study-main { padding: 0 28px 0 0 !important; }
+    html body:not(.anon):not(.v2x) main#view#view#view#view .study-aside { top: calc(var(--head) + 24px) !important; min-height: 0 !important; padding: 0 0 24px 24px !important; }
+  }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .mini-player { left: max(var(--gut), calc(50vw - var(--shell) / 2 + var(--gut))) !important; right: max(var(--gut), calc(50vw - var(--shell) / 2 + var(--gut))) !important; bottom: 14px !important;
+    border: 1px solid #E8EEF8 !important; border-radius: 20px !important; box-shadow: 0 18px 40px -20px rgba(23,35,61,.35) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .mini-player button.mb-play { background: var(--c-cta) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .mini-player button.mb-play:hover:not(:disabled) { background: var(--c-cta-h) !important; }
+  html body:not(.anon):not(.v2x):has(.mini-player) .layout { padding-bottom: 110px !important; }
+  /* 아래 띠 */
+  html body:not(.anon):not(.v2x) > footer.app-footer { max-width: var(--shell) !important; padding: 18px var(--gut) 24px !important; background: transparent !important; }
+
+  /* 수업 입장하기(메뉴 없는 첫 화면): 대문과 같은 머리 · 같은 폭 · 같은 판 */
+  html body:not(.anon):not(.v2x).lobby > header { display: none !important; }
+  html body:not(.anon):not(.v2x).lobby .layout { display: block !important; padding: 0 !important; max-width: none !important; background: none !important; }
+  html body:not(.anon):not(.v2x).lobby .layout .content { max-width: none !important; margin: 0 !important; padding: 0 0 64px !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; min-height: 0; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-topbar { height: var(--head); margin: 0 0 24px !important; padding: 0 max(var(--gut), calc(50vw - var(--shell) / 2 + var(--gut))) !important; background: var(--c-head); border: 0;
+    box-shadow: 0 6px 18px -10px rgba(40,25,18,.45); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-brand { color: #E8B66C; } html body:not(.anon):not(.v2x) main#view#view#view#view .lb-brand b { color: #FFFFFF; font-size: 19.5px; font-weight: 700; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-user { color: rgba(243,233,220,.85); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-user button.lb-out { background: transparent !important; color: #FFFFFF !important; border: 1px solid rgba(243,233,220,.5) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-user button.lb-out:hover:not(:disabled) { background: rgba(255,255,255,.1) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-hero, html body:not(.anon):not(.v2x).lobby main#view#view#view#view .lb-grid { max-width: calc(var(--shell) - 80px); margin-left: auto !important; margin-right: auto !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-hero { text-align: left; padding: clamp(36px, 5vw, 64px) clamp(24px, 4.5vw, 64px); border-radius: var(--r-xl); background: linear-gradient(120deg, #DCE7FF 0%, #EAF0FF 50%, #F8FAFF 100%);
+    border: 1px solid #E3EAF8; box-shadow: var(--c-panel-shadow); width: calc(100% - 2 * var(--gut)); box-sizing: border-box; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-hero .kicker { color: var(--c-primary) !important; font-size: 13px !important; font-weight: 800 !important; letter-spacing: .12em !important; text-align: left !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-hero h2, html body:not(.anon):not(.v2x) main#view#view#view#view .lb-hero p { text-align: left !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-hero h2 { font-size: clamp(30px, 3vw, 40px) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-hero .muted { max-width: 560px; color: var(--c-ink2) !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view .lb-grid { width: calc(100% - 2 * var(--gut)); margin-top: 24px; gap: 24px; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view .lb-card { padding: 28px; box-shadow: var(--c-panel-shadow); border: 1px solid #E8EEF8; border-radius: var(--r-xl) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-ico { background: var(--c-soft); color: var(--c-primary); border-radius: 14px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-chip { background: var(--c-active-bg); color: var(--c-active-tx); }
+  html body:not(.anon):not(.v2x).lobby > footer.app-footer { max-width: var(--shell) !important; padding-left: var(--gut) !important; }
+
+  @media (max-width: 980px) {
+    html body:not(.anon):not(.v2x) > header { position: sticky !important; height: auto !important; }
+    html body:not(.anon):not(.v2x) > header .top-row { height: auto; padding: 10px var(--gut) !important; gap: 12px !important; }
+    html body:not(.anon):not(.v2x) > header .top-row h1 a.brand-link::after { font-size: 16px; }
+    html body:not(.anon):not(.v2x) #userBox#userBox .top-search { flex: 1 1 auto; width: auto !important; }
+    html body:not(.anon):not(.v2x) #userBox#userBox > button { display: none !important; }
+    html body:not(.anon):not(.v2x) .layout { padding: 14px 12px 0 !important; background: none !important; }
+    html body:not(.anon):not(.v2x) .layout .content { background: #FFFFFF !important; border: 1px solid #E8EEF8 !important; border-radius: 20px !important; box-shadow: var(--c-panel-shadow) !important; padding: 22px 18px 28px !important; }
+    html body:not(.anon):not(.v2x):has(.mini-player) .layout .content { padding-bottom: 28px !important; }
+    html body:not(.anon):not(.v2x) main#view#view#view#view .mini-player { left: 8px !important; right: 8px !important; bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important; }
+    html body:not(.anon):not(.v2x) > footer.app-footer { padding: 16px var(--gut) calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
+    html body:not(.anon):not(.v2x).lobby .layout { padding: 0 !important; }
+    html body:not(.anon):not(.v2x).lobby .layout .content { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 0 40px !important; border-radius: 0 !important; }
+  }
+  @media (max-width: 560px) {
+    html body:not(.anon):not(.v2x) > header .top-row h1 a.brand-link::after { display: none; }
+    html body:not(.anon):not(.v2x) main#view#view#view#view .lb-hero { padding: 28px 22px; }
+  }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
