@@ -7292,6 +7292,66 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   .hp .hp-steps li { min-height: 0 !important; height: auto !important; padding-bottom: 18px !important; }
   .hp .hp-goals .hp-gico, .hp .hp-goals .hp-gico .hp-ico { color: #22252E !important; }
   .hp .hp-goals .hp-gico .hp-ico { width: 24px !important; height: 24px !important; }
+  /* 제목 앞 회색 아이콘 · 15주 수업 흐름 주황 */
+  .hp .hp-sh.hp-shi { display: inline-flex !important; align-items: center; gap: 10px; }
+  .hp .hp-shico { display: inline-flex; width: 30px; height: 30px; flex: none; }
+  .hp .hp-shico svg { width: 100%; height: 100%; }
+  .hp .hp-tl h3 { color: #E0701F !important; }
+  .hp .hp-tl ol::before { background: linear-gradient(90deg, #FFC48A, #F07A1E) !important; }
+  .hp .hp-tl .tl-dot { background: #FFFFFF !important; border-color: #F07A1E !important; }
+  .hp .hp-tl li.ev .tl-dot { background: #F07A1E !important; border-color: #C2560E !important; }
+  .hp .hp-tl b, .hp .hp-tl li.ev b { color: #D9651A !important; }
+  /* 15주 수업 흐름: 제목 · 주차 글씨 검정, 줄만 주황, 8주 · 15주는 주황 테두리 + 핑크 */
+  .hp .hp-tl h3 { color: #22252E !important; }
+  .hp .hp-tl b, .hp .hp-tl li.ev b { color: #22252E !important; }
+  .hp .hp-tl li.ev .tl-dot { background: #FFB3C7 !important; border-color: #F07A1E !important; }
+  /* 8주 빨강 · 15주 핑크, 학습 방법 단계 상자 없앰 */
+  .hp .hp-tl li.ev:nth-child(3) .tl-dot { background: #E5383B !important; }
+  .hp .hp-tl li.ev:nth-child(5) .tl-dot { background: #FFB3C7 !important; }
+  .hp .hp-steps li, .hp .hp-flow li { background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; }
+  .hp .hp-steps li::before, .hp .hp-steps li::after { display: none !important; }
+  .hp .hp-steps li:hover { transform: none !important; box-shadow: none !important; }
+  .hp .hp-steps li { padding-left: 0 !important; padding-right: 8px !important; }
+  /* 기능 줄: 동그라미 없앰 · 형광펜 아이콘 · 칸막이 없앰 */
+  .hp .hp-feats .hp-feat + .hp-feat { border-left: 0 !important; }
+  .hp .hp-feats .hp-feat .hp-fico { position: relative !important; background: none !important; border: 0 !important; border-radius: 0 !important; width: 44px !important; height: 44px !important; overflow: visible !important; }
+  .hp .hp-feats .hp-feat .hp-fico::before { content: "" !important; display: block !important; position: absolute !important; left: 1px; right: -3px; top: 50%; height: 17px; border-radius: 3px 11px 4px 9px; transform: rotate(-7deg); z-index: 0; background: var(--hl) !important; box-shadow: none !important; }
+  .hp .hp-feats .hp-feat .hp-fico::after { display: none !important; }
+  .hp .hp-feats .hp-feat .hp-fico .hp-ico { position: relative; z-index: 1; width: 28px !important; height: 28px !important; }
+  .hp .hp-feats .hp-feat .hp-fico .hp-ico svg { stroke-width: 1.9; }
+  .hp .hp-feats .hp-feat:nth-child(1) .hp-fico { --hl: rgba(255,120,160,.42); color: #D6335E !important; }
+  .hp .hp-feats .hp-feat:nth-child(2) .hp-fico { --hl: rgba(255,214,0,.55); color: #A87400 !important; }
+  .hp .hp-feats .hp-feat:nth-child(3) .hp-fico { --hl: rgba(110,170,255,.42); color: #2F62CC !important; }
+  .hp .hp-feats .hp-feat:nth-child(4) .hp-fico { --hl: rgba(90,220,140,.45); color: #1F7F48 !important; }
+  /* 구글 로그인 노란 배경 */
+  .hp .hp-glogin { background: #FFD84D !important; border-color: #F2C230 !important; color: #22252E !important; }
+  .hp .hp-glogin:hover, .hp .hp-gwrap.open .hp-glogin { background: #FFCE1F !important; }
+  /* 인기 노래 카드: 난이도 없앰 → 아티스트 카드와 높이 맞춤 */
+  .hp .hp-crow { display: none !important; }
+  /* 학습 목표 아이콘: 두 가지 색 섞음(선 + 뒤 동그라미) */
+  .hp .hp-goals .hp-gico { position: relative !important; display: inline-flex !important; width: 40px !important; height: 40px !important; align-items: center; justify-content: center; }
+  .hp .hp-goals .hp-gico::before { content: ""; position: absolute; width: 22px; height: 22px; right: 2px; top: 3px; border-radius: 50%; background: var(--g2); }
+  .hp .hp-goals .hp-gico .hp-ico { position: relative; z-index: 1; width: 28px !important; height: 28px !important; color: var(--g1) !important; }
+  .hp .hp-goals .hp-gico .hp-ico svg { stroke-width: 1.9 !important; }
+  .hp .hp-goals .hp-gi:nth-child(1) .hp-gico { --g1: #E0446C; --g2: rgba(255,210,80,.55); }
+  .hp .hp-goals .hp-gi:nth-child(2) .hp-gico { --g1: #E57A12; --g2: rgba(255,130,170,.40); }
+  .hp .hp-goals .hp-gi:nth-child(3) .hp-gico { --g1: #2F62CC; --g2: rgba(90,220,170,.45); }
+  .hp .hp-goals .hp-gi:nth-child(4) .hp-gico { --g1: #7A4FD6; --g2: rgba(120,190,255,.45); }
+  /* 15주: 핑크 진하게 */
+  .hp .hp-tl li.ev:nth-child(5) .tl-dot { background: #FF5C9A !important; }
+  .hp .hp-col { display: flex !important; flex-direction: column !important; }
+  .hp .hp-col > .hp-grid4 { flex: 1 1 auto; align-items: stretch !important; }
+  .hp .hp-grid4 > .hp-card { height: 100% !important; box-sizing: border-box; }
+  .hp .hp-feats .hp-feat .hp-fico::before { top: 54% !important; height: 13px !important; }
+  .hp .hp-goals .hp-gico { width: 44px !important; height: 44px !important; }
+  .hp .hp-goals .hp-gico::before { width: 24px; height: 24px; }
+  .hp .hp-goals .hp-gico .hp-ico { width: 31px !important; height: 31px !important; }
+  .hp .hp-tl li.ev .tl-dot { width: 18px !important; height: 18px !important; border-width: 2px !important; margin-top: -2px; margin-left: -2px; }
+  .hp .hp-feats .hp-feat:nth-child(n) .hp-fico { background: none !important; }
+  /* 형광펜 없앰 · 구글 로그인 흰색으로 */
+  .hp .hp-feats .hp-feat .hp-fico::before { display: none !important; }
+  .hp .hp-glogin { background: #FFFFFF !important; border-color: #E3D6CF !important; }
+  .hp .hp-glogin:hover, .hp .hp-gwrap.open .hp-glogin { background: #F6F7FB !important; }
 `;
   // 이미지 우선순위: 관리자가 올린 그림 → 관리자가 적은 URL → (노래만) 유튜브 미리보기 이미지 → 기본 그림
   function mediaSrc(path, url, videoId) {
@@ -7374,6 +7434,11 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   // 그림을 못 불러오면(주소 오류 · 삭제) 기본 그림으로
   function hpImg(src, alt, fallback, lazy) { const im = el("img", { src, alt, decoding: "async", loading: lazy ? "lazy" : "eager" });
     im.addEventListener("error", () => { if (im.parentNode) im.replaceWith(fallback()); }, { once: true }); return im; }
+  // 학습 목표 · 학습 방법 제목 앞 회색 두 톤 아이콘
+  const SH_ICO = {
+    goal: '<svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="17" r="11" fill="#D9DCE3"/><circle cx="15" cy="17" r="11" stroke="#22252E" stroke-width="2"/><circle cx="15" cy="17" r="6" fill="#FFFFFF" stroke="#22252E" stroke-width="2"/><circle cx="15" cy="17" r="2" fill="#22252E"/><path d="M15 17 L26 6" stroke="#22252E" stroke-width="2"/><path d="M22 4 L22.5 7.5 L26 8 L29 5 L25.5 4.5 L25 1 Z" fill="#9AA0AC" stroke="#22252E" stroke-width="1.6"/></svg>',
+    method: '<svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="22" height="25" rx="4" fill="#D9DCE3"/><rect x="5" y="4" width="22" height="25" rx="4" stroke="#22252E" stroke-width="2"/><rect x="11" y="2" width="10" height="5" rx="2" fill="#FFFFFF" stroke="#22252E" stroke-width="2"/><path d="M10 14 L12 16 L15.5 12.5 M10 22 L12 24 L15.5 20.5" stroke="#22252E" stroke-width="2"/><path d="M18.5 14.5 H22.5 M18.5 22.5 H22.5" stroke="#6B7280" stroke-width="2"/></svg>' };
+  function shIco(k) { const s = el("span", { class: "hp-shico", "aria-hidden": "true" }); s.innerHTML = SH_ICO[k]; return s; }
   function hpIco(name, cls) { const s = el("span", { class: "hp-ico " + (cls || ""), "aria-hidden": "true" }); s.innerHTML = HP_ICO[name] || ""; return s; }
   const HP_TONE = { ngang: "M4 12 H36", huyền: "M4 7 L36 17", sắc: "M4 17 L36 5", hỏi: "M4 9 Q16 22 26 12 T36 9", ngã: "M4 13 L14 8 L22 16 L36 4", nặng: "M4 8 L32 19" };
   const HP_TONE_KO = { ngang: "평평하게", huyền: "낮게 내려가며", sắc: "높이 올라가며", hỏi: "내려갔다 올라오며", ngã: "꺾이며 올라가며", nặng: "짧고 낮게 끊으며" };
@@ -7686,8 +7751,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         const src = c.demo ? null : mediaSrc(c.cover_path, c.cover_url, vidOf(c));
         return el("article", { class: "hp-card" }, [el("div", { class: "hp-pic sq" }, [(() => { const ph = () => el("span", { class: "hp-ini" }, [hpIco("note")]); return c.img ? hpImg(HP_DEMO_IMG[c.img], (c.snap.title || "") + " 앨범 커버", ph, true) : c.demo ? hpCover(c) : src ? hpImg(src, (c.snap.title || "") + " 앨범 커버", ph, true) : ph(); })(),
             vidOf(c) || c.demo ? playBadge(c.snap.title + " 위 플레이어에서 보기", () => loadSongById(c.song_id)) : null].filter(Boolean)),
-          el("p", { class: "hp-cname", lang: "vi", text: c.snap.title || "" }), el("p", { class: "hp-ctext", lang: "vi", text: c.snap.artist || "" }),
-          el("div", { class: "hp-crow" }, [c.level != null && HP_LV[c.level] ? el("span", { class: "hp-lv lv" + c.level, text: HP_LV[c.level] }) : el("span")])]);
+          el("p", { class: "hp-cname", lang: "vi", text: c.snap.title || "" }), el("p", { class: "hp-ctext", lang: "vi", text: c.snap.artist || "" })]);
       }) : [emptyBox("아직 홈에 소개할 노래가 없습니다. 관리자가 [홈 화면 관리]에서 노래를 고르면 여기에 보입니다.")]));
     }
 
@@ -7698,7 +7762,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       ["g_words", "어휘 및 일상 표현 습득", "가사 속 자주 쓰는 단어와 표현을 뜻 · 예문과 함께 익힙니다."],
       ["g_culture", "노래를 통한 문화 이해", "가사에 담긴 사랑 · 가족 · 일상의 정서로 현대 베트남 문화를 이해합니다."]];
     const goals = el("section", { class: "hp-sec hp-goals hp-panel pv-ivory", id: "hp-goals" }, [
-      el("div", { class: "hp-phead rv", "data-rv": "up" }, [el("div", null, [el("p", { class: "hp-skick", text: "LEARNING GOALS" }), el("h2", { class: "hp-sh", text: "학습 목표" })])]),
+      el("div", { class: "hp-phead rv", "data-rv": "up" }, [el("div", null, [el("p", { class: "hp-skick", text: "LEARNING GOALS" }), el("h2", { class: "hp-sh hp-shi" }, [shIco("goal"), el("span", { text: "학습 목표" })])])]),
       el("div", { class: "hp-gwrap" }, [
         el("div", { class: "hp-grow" }, GOALS.map(([ic, h, p], k) => el("article", { class: "hp-gi rv", "data-rv": "up", style: "--d:" + (k * 0.09) + "s" }, [
           el("span", { class: "hp-gico" }, [hpIco(ic)]), el("h3", { text: h }), el("p", { text: p })])))])]);
@@ -7706,8 +7770,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const flow = [["note", "노래 선택", "이번 주 노래를 고릅니다"], ["phones", "노래 듣기", "영상과 함께 끝까지"], ["book", "가사와 어휘 학습", "번역 · 핵심 단어"], ["wave", "성조·발음 연습", "한 줄씩 따라 하기"], ["quiz", "퀴즈", "배운 내용 점검"], ["mic", "녹음 과제", "따라 부르기 제출"], ["chat", "교수자 피드백", "발음 · 표현 코멘트"]];
     const WEEKS = [["1주", "오리엔테이션 · 수준 진단"], ["2~7주", "주차별 노래 학습 · 퀴즈 · 녹음 과제"], ["8주", "중간평가"], ["9~14주", "노래 학습 · 응용 활동 · 피드백"], ["15주", "기말평가 · 학습 성과 발표"]];
     const method = el("section", { class: "hp-sec hp-method hp-panel pv-sand", id: "hp-method" }, [
-      el("div", { class: "hp-phead rv", "data-rv": "up" }, [el("div", null, [el("p", { class: "hp-skick", text: "HOW IT WORKS" }), el("h2", { class: "hp-sh", text: "학습 방법" })]),
-        el("span", { class: "hp-pline", "aria-hidden": "true" }), el("p", { class: "hp-sp", text: "매주 한 곡 · 일곱 단계로 진행합니다" })]),
+      el("div", { class: "hp-phead rv", "data-rv": "up" }, [el("div", null, [el("p", { class: "hp-skick", text: "HOW IT WORKS" }), el("h2", { class: "hp-sh hp-shi" }, [shIco("method"), el("span", { text: "학습 방법" })])])]),
       el("ol", { class: "hp-steps" }, flow.map(([ic, h, p], k) => el("li", { class: "rv", "data-rv": "left", style: "--d:" + (k * 0.07) + "s" }, [
         el("span", { class: "st-no", text: String(k + 1).padStart(2, "0") }), el("b", { text: h }), el("span", { class: "st-p", text: p }), el("span", { class: "st-ico" }, [hpIco(ic)])]))),
       el("div", { class: "hp-tl rv", "data-rv": "draw" }, [el("h3", { text: "15주 수업 흐름" }), el("ol", null, WEEKS.map(([w, x], k) =>
