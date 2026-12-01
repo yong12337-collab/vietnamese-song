@@ -4283,6 +4283,22 @@
     html body:not(.anon):not(.v2x) > header .top-row h1 a.brand-link::after { display: none; }
     html body:not(.anon):not(.v2x) main#view#view#view#view .lb-hero { padding: 28px 22px; }
   }
+
+  /* 수업 입장하기 v4: 틀·테두리 없음 · 카드 높이 같게 · 아이콘 빨/초/파 · 연한 갈색 버튼 */
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-hero { padding: 40px 0 8px !important; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view .lb-grid { align-items: start !important; margin-top: 28px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-form::before, html body:not(.anon):not(.v2x) main#view#view#view#view .lb-form::after { display: none !important; content: none !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view .lb-card { border: 0 !important; box-shadow: 0 14px 36px -26px rgba(23,35,61,.30) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-card > button.lb-open { margin-top: auto !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-desc { min-height: 4.8em; line-height: 1.6 !important; word-break: keep-all; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-card .lb-ico { border: 0 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-grid > .lb-card:nth-child(3n+1) .lb-ico { background: #FDECEC; color: #D64545; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-grid > .lb-card:nth-child(3n+2) .lb-ico { background: #E7F6EC; color: #2E9E5B; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-grid > .lb-card:nth-child(3n+3) .lb-ico { background: #E8F0FD; color: #3A6FD8; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view :is(button.lb-open.primary, button.lb-enter.primary) { background: #B8957C !important; border-color: #B8957C !important; color: #FFFFFF !important; box-shadow: none !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view :is(button.lb-open.primary, button.lb-enter.primary):hover:not(:disabled) { background: #A47F66 !important; border-color: #A47F66 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .lb-row input.lb-code { border-color: #E3EAF6 !important; }
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -6968,6 +6984,41 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   @media (prefers-reduced-motion: reduce) {
     .hp *, .hp *::before, .hp *::after { transition: none !important; animation: none !important; }
   }
+  /* 첫 화면 버튼은 [학습 방법 알아보기] 하나(왼쪽) */
+  .hp .hp-ctas { justify-content: flex-start !important; }
+  /* Google 로그인 버튼 + 펼침(브라운) */
+  .hp .hp-gwrap { position: relative; }
+  .hp .hp-glogin { display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 16px 0 12px; border-radius: 999px; background: #FFFFFF; color: #493126; border: 1px solid #EDE4DA;
+    font: 700 14px/1 "Pretendard Variable", Pretendard, system-ui, sans-serif; cursor: pointer; white-space: nowrap; box-shadow: 0 4px 12px -6px rgba(0,0,0,.45); }
+  .hp .hp-glogin:hover, .hp .hp-gwrap.open .hp-glogin { background: #FBF7F2; }
+  .hp .hp-glogin:focus-visible { outline: 3px solid #E8B66C; outline-offset: 2px; }
+  .hp .hp-gmenu { position: absolute; right: 0; top: 100%; padding-top: 8px; min-width: 190px; display: none; z-index: 60; }
+  .hp .hp-gmenu::before { content: ""; position: absolute; inset: 8px 0 0; background: #FFFFFF; border-radius: 16px; border: 1px solid #EDE4DA; box-shadow: 0 18px 40px -16px rgba(60,35,20,.45); z-index: -1; }
+  .hp .hp-gwrap:hover .hp-gmenu, .hp .hp-gwrap.open .hp-gmenu, .hp .hp-gwrap:focus-within .hp-gmenu { display: flex; flex-direction: column; gap: 2px; padding: 14px 8px 8px; }
+  .hp .hp-gmenu .hp-gitem { display: flex !important; align-items: center; gap: 10px; width: 100%; height: 42px; padding: 0 12px !important; border: 0 !important; border-radius: 10px !important; background: transparent !important;
+    color: #493126 !important; font: 600 14px/1 "Pretendard Variable", Pretendard, system-ui, sans-serif; cursor: pointer; box-shadow: none !important; text-align: left; }
+  .hp .hp-gmenu .hp-gitem .hp-ico { width: 17px; height: 17px; color: #8C6A4F; display: inline-flex !important; }
+  .hp .hp-gmenu .hp-gitem:hover, .hp .hp-gmenu .hp-gitem:focus-visible { background: #F5EEE6 !important; outline: 0; }
+  @media (max-width: 760px) { .hp .hp-glogin span { display: none; } .hp .hp-glogin { padding: 0 10px; width: 38px; justify-content: center; } }
+  /* 첫 화면: 틀 대신 화면 폭 블루 배경 + 아래 물결 마감, 기능은 흰 카드 4개 */
+  .hp .hp-hero { background: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; position: relative !important; isolation: isolate; overflow: visible !important; }
+  .hp .hp-feats { background: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; backdrop-filter: none !important; }
+  .hp .hp-hero::before, .hp .hp-hero::after { content: none; display: block !important; height: auto; width: auto; top: auto; left: auto; right: auto; bottom: auto; border-radius: 0; background: none; box-shadow: none; transform: none; filter: none; opacity: 1; }
+  
+  .hp .hp-hero::before { content: ""; position: absolute; z-index: -1; top: -20px; bottom: -40px; left: calc(50% - 50vw); width: 100vw;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C 240 120, 520 0, 760 50 S 1200 110, 1440 40 V120 H0Z' fill='%23F3F6FD'/%3E%3C/svg%3E") bottom / 100% 90px no-repeat,
+    linear-gradient(160deg, #DCE7FD 0%, #E7EEFE 60%, #EEF3FE 100%); }
+  .hp .hp-feats { margin-top: 40px !important; }
+  .hp .hp-feats .hp-feat { background: #FFFFFF; border-radius: 16px; padding: 16px 18px !important; box-shadow: 0 10px 24px -20px rgba(40,70,140,.45); }
+  .hp .hp-feats { gap: 14px !important; padding: 0 !important; } .hp .hp-feat + .hp-feat { border: 0 !important; }
+  @media (max-width: 1180px) { .hp .hp-feats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+  @media (max-width: 560px) { .hp .hp-feats { grid-template-columns: 1fr !important; } .hp .hp-feats .hp-feat { border-top: 0 !important; padding-top: 16px !important; } }
+  /* 넘김 표시는 학습 카드 바로 아래 · 영문 머리글은 반 줄 위로 */
+  .hp .hp-lcol { display: flex; flex-direction: column; align-items: stretch; gap: 14px; position: relative; z-index: 2; align-self: center; flex: 1 1 0; min-width: 0; }
+  .hp .hp-lcol > .hp-lesson { width: 100% !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+  .hp .hp-lcol > .hp-sctl { position: static !important; margin: 0 !important; justify-content: center !important; width: auto !important; }
+  .hp .hp-kick { position: relative; top: -10px; }
+  @media (max-width: 1180px) { .hp .hp-lcol { grid-column: 1 / -1; } }
 `;
   // 이미지 우선순위: 관리자가 올린 그림 → 관리자가 적은 URL → (노래만) 유튜브 미리보기 이미지 → 기본 그림
   function mediaSrc(path, url, videoId) {
@@ -7068,11 +7119,22 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
     const loginBtn = (label, cls, ico) => { const b = googleButton(label); b.className = cls; b.replaceChildren(hpIco(ico), el("span", { text: label })); return b; };
     let lockText = null;
-    if (lockNotice) { try { lockText = sessionStorage.getItem("nbv-next") ? "공유받은 화면을 보려면 오른쪽 위에서 로그인하세요. 로그인하면 그 화면으로 바로 이동합니다." : null; } catch (e) {}
-      lockText = lockText || "로그인한 뒤에 쓸 수 있습니다. 오른쪽 위에서 학생 또는 관리자 로그인을 눌러 주세요."; }
+    if (lockNotice) { try { lockText = sessionStorage.getItem("nbv-next") ? "공유받은 화면을 보려면 오른쪽 위 Google 로그인을 누르세요. 로그인하면 그 화면으로 바로 이동합니다." : null; } catch (e) {}
+      lockText = lockText || "로그인한 뒤에 쓸 수 있습니다. 오른쪽 위 Google 로그인에서 학습자 또는 관리자를 골라 주세요."; }
     lockNotice = false;
 
     /* 머리: 왼쪽 로고 · 화면 정중앙 메뉴 · 오른쪽 로그인 */
+    // 오른쪽 위: 흰 Google 로그인 버튼 하나 → 마우스를 올리거나 누르면 [학습자 로그인] · [관리자 로그인]
+    const G_LOGO = '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+    const gBtn = el("button", { type: "button", class: "hp-glogin", "aria-haspopup": "true", "aria-expanded": "false", "aria-controls": "hp-gmenu" });
+    gBtn.innerHTML = G_LOGO; gBtn.appendChild(el("span", { text: "Google 로그인" }));
+    const gMenu = el("div", { class: "hp-gmenu", id: "hp-gmenu", role: "group", "aria-label": "로그인 종류" }, [loginBtn("학습자 로그인", "hp-gitem hp-stu", "user"), loginBtn("관리자 로그인", "hp-gitem hp-adm", "gear")]);
+    const gWrap = el("div", { class: "hp-gwrap" }, [gBtn, gMenu]);
+    const gSet = on => { gWrap.classList.toggle("open", on); gBtn.setAttribute("aria-expanded", String(on)); };
+    gBtn.addEventListener("click", ev => { ev.stopPropagation(); gSet(!gWrap.classList.contains("open")); });
+    gWrap.addEventListener("keydown", ev => { if (ev.key === "Escape") { gSet(false); gBtn.focus(); } });
+    gWrap.addEventListener("focusout", ev => { if (!gWrap.contains(ev.relatedTarget)) gSet(false); });
+    document.addEventListener("click", ev => { if (!ev.composedPath().includes(gWrap)) gSet(false); });
     const MENU = [["hp-home", "홈"], ["hp-goals", "학습 목표"], ["hp-method", "학습 방법"], ["hp-vpop", "V-POP"]];
     const menuBtns = MENU.map(([id, label]) => { const a = el("a", { class: "hp-mlink", href: "#" + id, "data-target": id, text: label });
       a.addEventListener("click", ev => { ev.preventDefault(); goSection(id); head.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }); return a; });
@@ -7082,7 +7144,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const head = el("header", { class: "hp-head" }, [el("div", { class: "hp-head-in" }, [
       el("div", { class: "hp-hl" }, [brand]),
       el("nav", { class: "hp-menu", id: "hp-menu", "aria-label": "홈페이지 메뉴" }, menuBtns),
-      el("div", { class: "hp-hr" }, [loginBtn("학생 로그인", "hp-login hp-stu", "user"), loginBtn("관리자 로그인", "hp-login hp-adm", "gear"), burger])])]);
+      el("div", { class: "hp-hr" }, [gWrap, burger])])]);
     burger.addEventListener("click", () => { const on = !head.classList.contains("open"); head.classList.toggle("open", on); burger.setAttribute("aria-expanded", String(on)); burger.setAttribute("aria-label", on ? "메뉴 닫기" : "메뉴 열기"); });
     let shadow = null;
     const byId = (id) => shadow ? shadow.getElementById(id) : null;
@@ -7094,10 +7156,9 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const swoosh = el("span", { class: "hp-swoosh", "aria-hidden": "true" }); swoosh.innerHTML = '<svg viewBox="0 0 160 44" aria-hidden="true"><defs><linearGradient id="hpBr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3D9AE" stop-opacity=".25"/><stop offset=".35" stop-color="#D9B07C"/><stop offset="1" stop-color="#A8763F"/></linearGradient><filter id="hpBrG" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="3"/></filter></defs><path d="M4 34 C 48 17, 104 9, 156 11 C 148 17, 100 22, 44 33 C 28 37, 14 41, 4 34 Z" fill="#E0B070" opacity=".45" filter="url(#hpBrG)"/><path d="M4 34 C 48 17, 104 9, 156 11 C 148 17, 100 22, 44 33 C 28 37, 14 41, 4 34 Z" fill="url(#hpBr)"/><path d="M40 27 C 80 18, 112 14, 142 12" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
     h1b.appendChild(swoosh);
     const lede = el("p", { class: "hp-lede" });
-    const start = loginBtn("학습 시작하기", "hp-btn hp-btn-pri", "play");
     const how = el("a", { class: "hp-btn hp-btn-line", href: "#hp-method" }, [hpIco("book"), el("span", { text: "학습 방법 알아보기" })]);
     how.addEventListener("click", ev => { ev.preventDefault(); goSection("hp-method"); });
-    const copy = el("div", { class: "hp-copy" }, [kick, el("h1", { class: "hp-title" }, [h1a, h1b]), lede, el("div", { class: "hp-ctas" }, [start, how])]);
+    const copy = el("div", { class: "hp-copy" }, [kick, el("h1", { class: "hp-title" }, [h1a, h1b]), lede, el("div", { class: "hp-ctas" }, [how])]);
 
     const art = el("div", { class: "hp-art" }), title = el("p", { class: "hp-song", lang: "vi" }), artist = el("p", { class: "hp-artist", lang: "vi" });
     const heart = el("button", { type: "button", class: "hp-heart", "aria-label": "좋아하는 노래로 저장(로그인 필요)" }, [hpIco("heart")]);
@@ -7146,7 +7207,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       el("div", { class: "hp-hero-in" }, [copy, (() => {
         return el("div", { class: "hp-stage" }, [el("span", { class: "hp-orb o1", "aria-hidden": "true" }), el("span", { class: "hp-orb o2", "aria-hidden": "true" }), player]); })()]),
       el("div", { class: "hp-sctl" }, [sPrev, el("div", { class: "hp-dots", role: "group", "aria-label": "소개 고르기" }, dots), sNext, sCount, sPause])]);
-    { const sc = hero.querySelector(".hp-sctl"), st = hero.querySelector(".hp-stage"); if (sc && st) st.appendChild(sc); }
+    { const sc = hero.querySelector(".hp-sctl"); if (sc && lesson.parentNode) { const col = el("div", { class: "hp-lcol" }); lesson.parentNode.insertBefore(col, lesson); col.append(lesson, sc); } }
     // 사용자가 직접 조작하면 자동 넘김을 멈춘다
     function touch() { holdUntil = Date.now() + 15000; }
     { const st = hero.querySelector(".hp-stage") || hero; st.addEventListener("mouseenter", () => { hover = true; }); st.addEventListener("mouseleave", () => { hover = false; }); }
@@ -7344,7 +7405,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       artistGrid.replaceChildren(...(S.artists.length ? S.artists.slice(0, 4).map(a => {
         const src = a.img ? HP_DEMO_IMG[a.img] : mediaSrc(a.photo_path, a.photo_url, null);
         const pic = el("div", { class: "hp-pic" }, [(() => { const ini = () => el("span", { class: "hp-ini", lang: "vi", text: (a.name || "?").trim().charAt(0) }); return src ? hpImg(src, a.name + " 사진", ini, true) : ini(); })(),
-          a.song_id && S.songs.some(x => x.song_id === a.song_id) ? playBadge(a.name + "의 노래를 위 플레이어에서 보기", () => loadSongById(a.song_id)) : null].filter(Boolean));
+          null].filter(Boolean));
         return el("article", { class: "hp-card" }, [pic, el("p", { class: "hp-cname", lang: "vi", text: a.name }), el("p", { class: "hp-csub", text: "대표곡" }),
           el("p", { class: "hp-ctext", lang: "vi", text: a.song_title || "—" })]);
       }) : [emptyBox("아직 소개할 가수가 없습니다. 관리자가 [홈 화면 관리]에서 가수를 등록하면 여기에 보입니다.")]));
@@ -8903,7 +8964,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     setView([el("div", { class: "lb-topbar" }, [el("span", { class: "lb-brand" }, [logo, el("b", { text: "노래 베트남어" })]),
         el("span", { class: "lb-user" }, [el("span", { class: "lb-uname", text: (me.display_name || "") + "님" }), out])]),
       el("section", { class: "lb-hero" }, [el("p", { class: "kicker", text: "안녕하세요, " + (me.display_name || "") + "님" }), el("h2", { text: "수업 입장하기" }),
-        el("p", { class: "muted", text: "들어갈 수업의 [입장하기]를 누르세요. 처음 들어가는 수업은 교수자에게 받은 과목 코드를 입력하면 입장할 수 있습니다." })]), grid], "course-pick");
+      ]), grid], "course-pick");
     document.body.classList.add("lobby");
     window.scrollTo(0, 0);
     Server.courseCatalog().then(rows => {
