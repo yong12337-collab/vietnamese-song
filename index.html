@@ -4455,6 +4455,10 @@
   html body:not(.anon):not(.v2x) > footer.app-footer .af-in, html body:not(.anon):not(.v2x) > footer.app-footer .af-copy { max-width: none !important; }
   html body:not(.anon):not(.v2x).lobby > footer.app-footer { max-width: none !important; padding-left: max(var(--gut), calc(50vw - var(--shell) / 2 + var(--gut))) !important; margin: 0 !important; }
   html body:not(.anon):not(.v2x) > footer.app-footer, html body:not(.anon):not(.v2x).lobby > footer.app-footer { background: #D8E4FA !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox .top-prof { background: #D8E4FA !important; border-color: #C4D3F1 !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox .tp-ava { background: #FFFFFF !important; color: #2C3E66 !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox .tp-name { color: #1F2B45 !important; } html body:not(.anon):not(.v2x) #userBox#userBox .tp-role { color: #5B6A88 !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox .top-prof button.hp-out { color: #2C3E66 !important; } html body:not(.anon):not(.v2x) #userBox#userBox .top-prof button.hp-out:hover { background: rgba(255,255,255,.6) !important; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -13369,6 +13373,8 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     renderNav();
   }
   // 학습자 큰 메뉴() + 작은 메뉴. 교사·관리자 메뉴는 그 아래 묶음.
+  const NAV_OPEN = {};
+  try { ["nbv-student-open", "nbv-admin-open"].forEach(k => sessionStorage.removeItem(k)); } catch (e) {}
   function renderNav() {
     const nav = document.getElementById("mainNav"), box = document.getElementById("userBox"), tab = document.getElementById("tabBar");
     const p = Server.profile();
@@ -13389,8 +13395,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     else if (teacherMode()) {
       // 47단계: 접고 펼치는 묶음(학생 관리 · 관리자 설정) — 묶음 안 화면을 보고 있으면 자동으로 펼친다
       const navGroup = (id, keys, store, label, subText, icoCls, items) => {
-        let stored = null; try { stored = sessionStorage.getItem(store); } catch (e) {}
-        const open = stored === "1"; // 처음에는 모두 닫힘 · 사용자가 연 묶음만 열린 채로 기억
+        const open = !!NAV_OPEN[store]; // 처음 들어오면 모두 닫힘 · 이번 방문 중에 연 묶음만 열린 채로 유지
         const sub = el("div", { id, class: "nav-sub", role: "group", "aria-label": label }, items); sub.hidden = !open;
         const toggle = el("a", { href: "#/" + id, role: "button", class: "big-item nav-group " + icoCls, "aria-expanded": open ? "true" : "false", "aria-controls": id }, [
           el("span", { class: "chick nav-gear", "aria-hidden": "true" }),
@@ -13398,7 +13403,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
           el("span", { class: "nav-caret", "aria-hidden": "true", text: "▾" })]);
         toggle.addEventListener("keydown", ev => { if (ev.key === " ") { ev.preventDefault(); toggle.click(); } });
         toggle.addEventListener("click", ev => { ev.preventDefault(); const now = sub.hidden; sub.hidden = !now; toggle.setAttribute("aria-expanded", now ? "true" : "false");
-          try { sessionStorage.setItem(store, now ? "1" : "0"); } catch (e) {} });
+          NAV_OPEN[store] = now; });
         return [toggle, sub];
       };
       // 순서: 대시보드 → 학생 관리(반 현황 · 출석 현황 · 학습 현황) → 강의 관리 → 교과목 관리 → 과제 → 단어장 → 열린 게시판 → 관리자 설정
