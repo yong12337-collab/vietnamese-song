@@ -4459,6 +4459,16 @@
   html body:not(.anon):not(.v2x) #userBox#userBox .tp-ava { background: #FFFFFF !important; color: #2C3E66 !important; }
   html body:not(.anon):not(.v2x) #userBox#userBox .tp-name { color: #1F2B45 !important; } html body:not(.anon):not(.v2x) #userBox#userBox .tp-role { color: #5B6A88 !important; }
   html body:not(.anon):not(.v2x) #userBox#userBox .top-prof button.hp-out { color: #2C3E66 !important; } html body:not(.anon):not(.v2x) #userBox#userBox .top-prof button.hp-out:hover { background: rgba(255,255,255,.6) !important; }
+  html body:not(.anon):not(.v2x)[data-route="dash"] main#view#view#view#view .stat-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; margin-top: 18px !important; }
+  @media (max-width: 1180px) { html body:not(.anon):not(.v2x)[data-route="dash"] main#view#view#view#view .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+  @media (max-width: 560px) { html body:not(.anon):not(.v2x)[data-route="dash"] main#view#view#view#view .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+  html body:not(.anon):not(.v2x) main#view#view#view#view .title-deco + .th-sum, html body:not(.anon):not(.v2x) main#view#view#view#view h2 + .kicker + div { margin-top: 18px !important; }
+
+  /* 제목 아래 파란 머리글 줄 없앰 */
+  html body:not(.anon):not(.v2x) main#view#view#view#view .kicker { display: none !important; }
+  /* 앱 풋터 위 물결(파스텔 파랑) */
+  html body:not(.anon):not(.v2x) > footer.app-footer, html body:not(.anon):not(.v2x).lobby > footer.app-footer { position: relative !important; overflow: visible !important; margin-top: 90px !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer::before { content: "" !important; display: block !important; position: absolute !important; left: 0 !important; right: 0 !important; top: -70px !important; height: 72px !important; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 72' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C 240 0, 480 70, 760 34 S 1200 6, 1440 30 V72 H0Z' fill='%23D8E4FA'/%3E%3C/svg%3E") center / 100% 100% no-repeat !important; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -7268,6 +7278,9 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   /* 배경 전환은 화면 폭 전체로(가운데 상자처럼 보이지 않게) */
   .hp { background: linear-gradient(180deg, #F6F7FB 0, #F6F7FB 640px, #FFFFFF 860px, #FFFFFF 1080px, #EEF3FC 1360px, #EEF3FC 100%) !important; }
   .hp .hp-main, .hp .hp-warm { background: transparent !important; }
+  /* 풋터 위 물결(파스텔 파랑) */
+  .hp .hp-foot { position: relative !important; overflow: visible !important; margin-top: 80px !important; }
+  .hp .hp-foot::before { content: "" !important; display: block !important; position: absolute !important; left: 0 !important; right: 0 !important; top: -70px !important; height: 72px !important; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 72' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C 240 0, 480 70, 760 34 S 1200 6, 1440 30 V72 H0Z' fill='%23D8E4FA'/%3E%3C/svg%3E") center / 100% 100% no-repeat !important; }
 `;
   // 이미지 우선순위: 관리자가 올린 그림 → 관리자가 적은 URL → (노래만) 유튜브 미리보기 이미지 → 기본 그림
   function mediaSrc(path, url, videoId) {
@@ -9108,7 +9121,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const back = el("a", { class: "btn", href: "#/course/" + cid, text: "← 주차별 강의" });
     if (!c || !canManageCourse(cid)) { setView([back, el("p", { class: "bad", text: "이 교과목을 관리할 권한이 없습니다." })], "dash"); return; }
     const box = el("div", null, [el("p", { class: "muted", text: "불러오는 중…" })]);
-    setView([back, el("p", { class: "kicker", text: c.name + (courseLabel(c) ? " · " + courseLabel(c) : "") }), el("h2", { text: "교과목 대시보드" }), box], "dash");
+    setView([el("h2", { text: "교과목 대시보드" }), el("p", { class: "kicker", text: c.name + (courseLabel(c) ? " · " + courseLabel(c) : "") }), box], "dash");
     (async () => {
       let d; try { d = await Server.courseDashboard(cid); } catch (e) { fill(box, el("p", { class: "bad", text: "불러오지 못했습니다: " + e.message })); return; }
       const now = courseWeekNow(c), W = d.weeks || [], S = d.students || [], m = d.members || 0;
@@ -11947,6 +11960,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     if (Course.get() && cls.some(c => c.id === Course.get())) teachClass = Course.get();
     if (!cls.some(c => c.id === teachClass)) teachClass = cls[0] ? cls[0].id : null;
     if (!cls.length) return null;
+    return document.createComment("반 선택은 왼쪽 위 '관리 중인 교과목'에서");
     const sel = el("select", { id: "t-cls", "aria-label": "반" }, cls.map(c => el("option", { value: c.id, text: c.name, selected: c.id === teachClass })));
     sel.addEventListener("change", () => { teachClass = sel.value; Course.set(sel.value); onChange(); });
     return el("div", { class: "pr-song" }, [el("label", { for: "t-cls", text: "반" }), sel]);
