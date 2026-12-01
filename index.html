@@ -7352,6 +7352,12 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   .hp .hp-feats .hp-feat .hp-fico::before { display: none !important; }
   .hp .hp-glogin { background: #FFFFFF !important; border-color: #E3D6CF !important; }
   .hp .hp-glogin:hover, .hp .hp-gwrap.open .hp-glogin { background: #F6F7FB !important; }
+  /* 15주 수업 흐름: 줄을 15주 동그라미에서 끝냄 */
+  @media (min-width: 1181px) {
+    .hp .hp-tl ol { grid-template-columns: repeat(4, calc((100% + 10px) * 3 / 14 - 12px)) 1fr !important; column-gap: 12px !important; }
+    .hp .hp-tl ol::before { right: calc(100% - (100% + 10px) * 6 / 7 - 8px) !important; }
+  }
+  @media (min-width: 981px) and (max-width: 1180px) { .hp .hp-tl ol::before { right: calc((100% - 48px) / 5 - 8px) !important; } }
 `;
   // 이미지 우선순위: 관리자가 올린 그림 → 관리자가 적은 URL → (노래만) 유튜브 미리보기 이미지 → 기본 그림
   function mediaSrc(path, url, videoId) {
@@ -7751,7 +7757,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         const src = c.demo ? null : mediaSrc(c.cover_path, c.cover_url, vidOf(c));
         return el("article", { class: "hp-card" }, [el("div", { class: "hp-pic sq" }, [(() => { const ph = () => el("span", { class: "hp-ini" }, [hpIco("note")]); return c.img ? hpImg(HP_DEMO_IMG[c.img], (c.snap.title || "") + " 앨범 커버", ph, true) : c.demo ? hpCover(c) : src ? hpImg(src, (c.snap.title || "") + " 앨범 커버", ph, true) : ph(); })(),
             vidOf(c) || c.demo ? playBadge(c.snap.title + " 위 플레이어에서 보기", () => loadSongById(c.song_id)) : null].filter(Boolean)),
-          el("p", { class: "hp-cname", lang: "vi", text: c.snap.title || "" }), el("p", { class: "hp-ctext", lang: "vi", text: c.snap.artist || "" })]);
+          el("p", { class: "hp-cname", lang: "vi", text: c.snap.title || "" }), el("p", { class: "hp-csub", text: "가수" }), el("p", { class: "hp-ctext", lang: "vi", text: c.snap.artist || "" })]);
       }) : [emptyBox("아직 홈에 소개할 노래가 없습니다. 관리자가 [홈 화면 관리]에서 노래를 고르면 여기에 보입니다.")]));
     }
 
