@@ -7281,6 +7281,17 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   /* 풋터 위 물결(파스텔 파랑) */
   .hp .hp-foot { position: relative !important; overflow: visible !important; margin-top: 80px !important; }
   .hp .hp-foot::before { content: "" !important; display: block !important; position: absolute !important; left: 0 !important; right: 0 !important; top: -70px !important; height: 72px !important; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 72' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C 240 0, 480 70, 760 34 S 1200 6, 1440 30 V72 H0Z' fill='%23D8E4FA'/%3E%3C/svg%3E") center / 100% 100% no-repeat !important; }
+  /* 로그인 메뉴 검정 · 로고 아이콘 노랑 · 학습 방법 아이콘 없앰 · 학습 목표 아이콘 배경 없앰 · 제목 글꼴 통일 */
+  .hp .hp-gmenu .hp-gitem { color: #22252E !important; }
+  .hp .hp-gmenu .hp-gitem .hp-ico { color: #22252E !important; }
+  .hp .hp-gmenu .hp-gitem:hover, .hp .hp-gmenu .hp-gitem:focus-visible { background: #F1F2F5 !important; color: #111318 !important; }
+  .hp .hp-head .hp-brand .hp-logo-wave, .hp .hp-head .hp-brand .hp-logo-wave *, .hp .hp-fbrand .hp-logo-wave { color: #F2C230 !important; }
+  .hp .hp-steps .st-ico { display: none !important; }
+  .hp .hp-goals .hp-gico { background: none !important; border: 0 !important; box-shadow: none !important; width: auto !important; height: auto !important; padding: 0 !important; }
+  .hp .hp-sh { font-size: 23px !important; font-weight: 800 !important; letter-spacing: -0.03em !important; }
+  .hp .hp-steps li { min-height: 0 !important; height: auto !important; padding-bottom: 18px !important; }
+  .hp .hp-goals .hp-gico, .hp .hp-goals .hp-gico .hp-ico { color: #22252E !important; }
+  .hp .hp-goals .hp-gico .hp-ico { width: 24px !important; height: 24px !important; }
 `;
   // 이미지 우선순위: 관리자가 올린 그림 → 관리자가 적은 URL → (노래만) 유튜브 미리보기 이미지 → 기본 그림
   function mediaSrc(path, url, videoId) {
