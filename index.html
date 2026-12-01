@@ -7019,6 +7019,12 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   .hp .hp-lcol > .hp-sctl { position: static !important; margin: 0 !important; justify-content: center !important; width: auto !important; }
   .hp .hp-kick { position: relative; top: -10px; }
   @media (max-width: 1180px) { .hp .hp-lcol { grid-column: 1 / -1; } }
+  /* 재생 버튼: 갈색 → 반투명 검정 */
+  .hp .hp-pbadge, .hp .hp-tplay { background: rgba(17,17,20,.55) !important; color: #FFFFFF !important; border: 1px solid rgba(255,255,255,.28) !important;
+    box-shadow: 0 6px 14px -6px rgba(0,0,0,.45) !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .hp .hp-pbadge:hover, .hp .hp-tplay:hover:not(:disabled) { background: rgba(17,17,20,.78) !important; }
+  /* 학습 카드 안 글씨 조금 작게 */
+  .hp .hp-lbody > * { zoom: .93; }
 `;
   // 이미지 우선순위: 관리자가 올린 그림 → 관리자가 적은 URL → (노래만) 유튜브 미리보기 이미지 → 기본 그림
   function mediaSrc(path, url, videoId) {
@@ -7062,13 +7068,13 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   const HP_DEMO = {
     songs: [
       { song_id: -2, img: "C_NOINAY", demo: { pos: 72 }, level: 1, snap: { title: "Nơi Này Có Anh", artist: "Sơn Tùng M-TP", duration: 260 },
-        excerpt: [{ vi: "Nơi này có anh", ko: "여기에 내가 있어 (곡 제목)", t: null }], words: [{ w: "nơi", m: "곳, 장소" }, { w: "này", m: "이, 이것" }, { w: "có", m: "있다" }, { w: "anh", m: "나(남자) · 오빠" }] },
+        excerpt: [{ vi: "Nơi này có anh", ko: "여기에 내가 있어", t: null }], words: [{ w: "nơi", m: "곳, 장소" }, { w: "này", m: "이, 이것" }, { w: "có", m: "있다" }, { w: "anh", m: "나(남자) · 오빠" }] },
       { song_id: -1, img: "C_HOANO", demo: { pos: 84 }, level: 2, snap: { title: "Hoa Nở Không Màu", artist: "Hoài Lâm", duration: 268 },
-        excerpt: [{ vi: "Hoa nở không màu", ko: "색 없이 피어난 꽃 (곡 제목)", t: null }], words: [{ w: "nở", m: "(꽃이) 피다" }, { w: "hoa", m: "꽃" }, { w: "không", m: "없다 · 아니다" }, { w: "màu", m: "색, 색깔" }] },
+        excerpt: [{ vi: "Hoa nở không màu", ko: "색 없이 피어난 꽃", t: null }], words: [{ w: "nở", m: "(꽃이) 피다" }, { w: "hoa", m: "꽃" }, { w: "không", m: "없다 · 아니다" }, { w: "màu", m: "색, 색깔" }] },
       { song_id: -3, img: "C_DUNGYEU", demo: { pos: 65 }, level: 2, snap: { title: "Đừng Yêu Nữa, Em Mệt Rồi", artist: "Min", duration: 236 },
-        excerpt: [{ vi: "Đừng yêu nữa, em mệt rồi", ko: "더는 사랑하지 마, 나 지쳤어 (곡 제목)", t: null }], words: [{ w: "đừng", m: "~하지 마" }, { w: "mệt", m: "지치다, 피곤하다" }, { w: "nữa", m: "더, 더 이상" }, { w: "rồi", m: "이미, 벌써" }] },
+        excerpt: [{ vi: "Đừng yêu nữa, em mệt rồi", ko: "더는 사랑하지 마, 나 지쳤어", t: null }], words: [{ w: "đừng", m: "~하지 마" }, { w: "mệt", m: "지치다, 피곤하다" }, { w: "nữa", m: "더, 더 이상" }, { w: "rồi", m: "이미, 벌써" }] },
       { song_id: -4, img: "C_ANHOI", demo: { pos: 58 }, level: 3, snap: { title: "Anh Ơi Ở Lại", artist: "Chi Pu", duration: 226 },
-        excerpt: [{ vi: "Anh ơi ở lại", ko: "오빠, 머물러 줘 (곡 제목)", t: null }], words: [{ w: "ở lại", m: "머물다, 남다" }, { w: "ơi", m: "(부르는 말) ~야" }, { w: "anh", m: "오빠 · 당신(남자)" }] },
+        excerpt: [{ vi: "Anh ơi ở lại", ko: "오빠, 머물러 줘", t: null }], words: [{ w: "ở lại", m: "머물다, 남다" }, { w: "ơi", m: "(부르는 말) ~야" }, { w: "anh", m: "오빠 · 당신(남자)" }] },
     ],
     artists: [
       { name: "Sơn Tùng M-TP", img: "SONTUNG", song_title: "Nơi Này Có Anh", song_id: -2 },
@@ -7171,7 +7177,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const mid = el("div", { class: "hp-mid" }, [el("div", { class: "hp-meta" }, [el("div", null, [title, artist]), heart]), pmsg, bar, el("div", { class: "hp-times" }, [tCur, tDur]),
       el("div", { class: "hp-ctrl" }, [bShuf, bPrevS, bPlay, bNextS, bRep])]);
     const tabs = [["lyrics", "가사 학습", "note"], ["tone", "성조 연습"], ["vocab", "어휘 학습"]].map(([k, l, ic]) => {
-      const b = el("button", { type: "button", class: "hp-tab", role: "tab", "data-k": k, "aria-selected": "false" }, [ic ? hpIco(ic) : null, el("span", { text: l })].filter(Boolean));
+      const b = el("button", { type: "button", class: "hp-tab", role: "tab", "data-k": k, "aria-selected": "false" }, [el("span", { text: l })]);
       b.addEventListener("click", () => { touch(); S.tab = k; drawLesson(true); }); return b; });
     const lessonBody = el("div", { class: "hp-lbody", role: "tabpanel", "aria-live": "polite" });
     const lesson = el("div", { class: "hp-lesson" }, [el("div", { class: "hp-tabs", role: "tablist", "aria-label": "학습 미리보기" }, tabs), lessonBody]);
