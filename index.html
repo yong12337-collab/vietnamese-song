@@ -4469,6 +4469,57 @@
   /* 앱 풋터 위 물결(파스텔 파랑) */
   html body:not(.anon):not(.v2x) > footer.app-footer, html body:not(.anon):not(.v2x).lobby > footer.app-footer { position: relative !important; overflow: visible !important; margin-top: 90px !important; }
   html body:not(.anon):not(.v2x) > footer.app-footer::before { content: "" !important; display: block !important; position: absolute !important; left: 0 !important; right: 0 !important; top: -70px !important; height: 72px !important; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 72' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C 240 0, 480 70, 760 34 S 1200 6, 1440 30 V72 H0Z' fill='%23D8E4FA'/%3E%3C/svg%3E") center / 100% 100% no-repeat !important; }
+  /* 24단계: 노래 고르기 창 · 주차 노래 */
+  dialog.sp-dlg { width: min(720px, 94vw); max-height: 86vh; padding: 20px 22px; border: 1px solid #ECEFF5; border-radius: 18px; background: #FFFFFF; color: #111827; box-shadow: 0 24px 60px rgba(17, 24, 39, .18); display: flex; flex-direction: column; gap: 10px; }
+  dialog.sp-dlg:not([open]) { display: none; }
+  dialog.sp-dlg::backdrop { background: rgba(17, 24, 39, .38); }
+  .sp-dlg p[role=status]:empty { display: none; }
+  .sp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .sp-head h3 { margin: 0; font-size: 18px; }
+  .sp-hint, .ws-hint { margin: 0; padding: 10px 12px; border-radius: 12px; background: #F6F7FB; font-size: 13.5px; line-height: 1.55; }
+  .sp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .sp-tools .sp-q { flex: 1 1 260px; min-height: 40px; padding: 0 12px; border: 1px solid #D7DEEA; border-radius: 10px; font-size: 15px; }
+  .sp-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; min-height: 120px; border-top: 1px solid #ECEFF5; }
+  .sp-row { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 10px; padding: 9px 4px; border-bottom: 1px solid #F1F3F8; }
+  .sp-row.on { background: #F6F7FB; }
+  .sp-t { display: flex; flex-direction: column; min-width: 0; }
+  .sp-t b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sp-t .muted { font-size: 13px; }
+  .ws-list { list-style: none; margin: 8px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .ws-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #ECEFF5; border-radius: 12px; background: #FFFFFF; }
+  .ws-row.main { border-color: #F59E0B; background: #FFFBF2; }
+  .ws-badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #EEF1F6; color: #374151; }
+  .ws-row.main .ws-badge { background: #F59E0B; color: #FFFFFF; }
+  .ws-t { flex: 1 1 220px; min-width: 0; }
+  .ws-acts, .cw-song-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cw-songs { display: flex; flex-direction: column; gap: 6px; }
+  .cw-songs p { margin: 0; }
+  .lec-extra { margin: 0; padding-left: 20px; line-height: 1.9; }
+  @media (max-width: 560px) { .sp-row { grid-template-columns: 1fr auto; } .sp-row > .small { display: none; } }
+  /* 25단계: 강의자료 서식(## 소제목 · - 목록 · > 예문 || 번역 · ? 질문 · **강조**) · 판서 */
+  .pz-h3 { margin: 1.2vh 0 0; font-size: 1.45em; font-weight: 800; color: #5B50C6; }
+  .pz-p { margin: 0; font-size: 1.3em; line-height: 1.7; }
+  .pz-ul { margin: 0; padding-left: 1.2em; font-size: 1.35em; line-height: 1.75; }
+  .pz-ex { display: grid; gap: .3em; padding: 1.4vh 1.6vw; border-radius: 18px; background: #FFFFFF; box-shadow: 5px 5px 14px rgba(160,172,194,.45); }
+  .pz-ex .vi { font-size: 1.45em; font-weight: 700; color: #2B3654; } .pz-ex .ko { font-size: 1.1em; color: #4A5573; }
+  .pz-em { color: #E11D48; background: rgba(225,29,72,.08); border-radius: 6px; padding: 0 .15em; }
+  .pz-q { margin: 0; font-size: 1.35em; line-height: 1.6; padding: 1.2vh 1.4vw; border-left: 6px solid #8F86EC; background: rgba(143,134,236,.10); border-radius: 0 14px 14px 0; }
+  .pz-board-tip { text-align: center; }
+  .pz-slide.k-board { min-height: 100%; background: #FFFFFF; border-radius: 24px; box-shadow: inset 0 0 0 2px #E4E7EF; }
+  .pz-ink { position: absolute; z-index: 5; pointer-events: none; }
+  .pz-ink.on { pointer-events: auto; cursor: crosshair; touch-action: none; }
+  .pz-pentools { display: inline-flex; align-items: center; gap: 8px; } .pz-pentools.hide { display: none; }
+  .pz .pz-dot { width: 30px !important; height: 30px !important; min-height: 0 !important; min-width: 0 !important; padding: 0 !important; border-radius: 50% !important; border: 3px solid #FFFFFF !important; box-shadow: 0 0 0 1px #C9CFDC !important; cursor: pointer; flex: none; }
+  .pz .pz-dot.on { box-shadow: 0 0 0 3px #2B3654 !important; }
+  .pz .pz-pen[aria-pressed="true"], .pz .pz-pentools .pz-b[aria-pressed="true"] { background: #2B3654 !important; color: #FFFFFF !important; }
+  .lec-h3 { margin: 12px 0 4px; font-size: 16px; color: #5B50C6; } .lec-p { margin: 4px 0; line-height: 1.7; }
+  .lec-ul { margin: 4px 0; padding-left: 1.3em; line-height: 1.8; }
+  .lec-ex { display: grid; gap: 2px; margin: 6px 0; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.6); border: 1px solid #ECEFF5; }
+  .lec-ex .vi { font-weight: 700; } .lec-ex .ko { color: var(--sv-muted, #76819A); font-size: 14px; }
+  .lec-em { color: #B42318; } .lec-q { margin: 6px 0; padding: 8px 12px; border-left: 4px solid #8F86EC; background: rgba(143,134,236,.08); border-radius: 0 10px 10px 0; }
+  dialog.cb-dlg { width: min(1100px, 96vw); }
+  .cb-tbl { max-height: 48vh; overflow: auto; }
+  .cb-tbl td { vertical-align: top; font-size: 14px; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -8247,6 +8298,517 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       deletedSongsBox()], "admin-songs");
     window.scrollTo(0, 0);
   }
+  /* ----- 25단계: 노래 한 곡 = 한 주 강의자료 -----
+   *  단어(ZGC69U): 곡 목록 1~15번째 곡의 가사에서 핵심 어휘 · 예문 · 성조 · 퀴즈 초안을 만든다.
+   *  문법(MJV9YM): 곡 목록 16~30번째 곡의 가사에서 문법 표지(đã · không · nếu … thì 등)를 찾아 예문과 함께 설명한다.
+   *  문화(SBN8DT): 문화 요소가 담긴 15곡(조사해 정리한 내용) — 작품 배경 · 화자와 청자 · 문화 포인트 · 한국과 비교.
+   *  모두 교수자가 버튼을 눌러 만들고, 만든 뒤에도 주차 편집에서 고칠 수 있다(게시 여부는 바꾸지 않음). */
+  const COURSE_KIND_BY_CODE = { ZGC69U: "vocab", MJV9YM: "grammar", SBN8DT: "culture" };
+  const KIND_NAME = { vocab: "단어", grammar: "문법", culture: "문화" };
+  function courseKind(c) {
+    if (!c) return "vocab";
+    if (COURSE_KIND_BY_CODE[c.code]) return COURSE_KIND_BY_CODE[c.code];
+    const n = String(c.name || "");
+    return n.includes("문법") ? "grammar" : n.includes("문화") ? "culture" : "vocab";
+  }
+  function songsInListOrder() { return Repo.getSongs().filter(s => !s.deletedAt); }
+  function weekHint(c, n) {
+    const kind = courseKind(c);
+    if (kind === "culture") { const e = CULTURE_SONGS[n - 1]; return e ? e.t + " — " + e.a + " (" + e.theme + ")" : ""; }
+    const idx = (kind === "grammar" ? 15 : 0) + n, s = songsInListOrder()[idx - 1];
+    return "곡 목록 " + idx + "번째" + (s ? " · " + s.title + " — " + (s.artist || "") : "");
+  }
+  function lineTokens(text) { return VocabEngine.tokenizeLine(String(text || "")).tokens.map(t => t.lower); }
+  function hasPhrase(tokens, phrase) { return (" " + tokens.join(" ") + " ").includes(" " + phrase + " "); }
+  function markWord(text, word) {   // 줄 안의 첫 번째 word를 **굵게**(슬라이드에서 강조)
+    const re = new RegExp("(^|[^\\p{L}\\p{M}])(" + word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?=$|[^\\p{L}\\p{M}])", "iu");
+    return String(text).replace(re, (m, a, b) => a + "**" + b + "**");
+  }
+  function blankWord(text, word) {
+    const re = new RegExp("(^|[^\\p{L}\\p{M}])(" + word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?=$|[^\\p{L}\\p{M}])", "iu");
+    return re.test(text) ? String(text).replace(re, (m, a) => a + "＿＿") : null;
+  }
+  function exLine(l, word) { return "> " + (word ? markWord(l.vietnamese, word) : l.vietnamese) + (l.korean ? " || " + l.korean : ""); }
+  function toneDistribution(lyr) {
+    const cnt = {}; let all = 0;
+    lyr.forEach(l => lineTokens(l.vietnamese).forEach(w => { const t = VocabEngine.toneOf(w); if (t) { cnt[t] = (cnt[t] || 0) + 1; all++; } }));
+    if (!all) return "";
+    return ["ngang", "huyền", "sắc", "hỏi", "ngã", "nặng"].map(t => t + " " + Math.round((cnt[t] || 0) * 100 / all) + "%").join(" · ");
+  }
+  function toneLine(word) { return word + " — " + word.split(" ").map(s => { const t = VocabEngine.toneOf(s) || "확인 필요"; return s + ": " + t + (TONE_KO[t] ? "(" + TONE_KO[t] + ")" : ""); }).join(", "); }
+  // 가사 속 인칭 · 호칭으로 화자와 청자 관계를 짐작한다
+  const PRONOUNS = [["anh", "남성 연상 · 연인 사이 남성"], ["em", "연하 · 연인 사이 여성(또는 상대)"], ["tôi", "중립적인 '나'"], ["mình", "친근한 '나/우리'"], ["ta", "'우리/나'(문어적)"],
+    ["chị", "여성 연상"], ["bạn", "친구 · 너"], ["con", "자식이 부모·윗사람에게 '저'"], ["mẹ", "어머니"], ["người ta", "남들 · 그 사람"]];
+  function pronounReport(lyr) {
+    if (!lyr.length) return [];
+    const rows = PRONOUNS.map(([p, d]) => [p, d, lyr.reduce((a, l) => { const t = lineTokens(l.vietnamese); let k = 0; if (p.includes(" ")) { if (hasPhrase(t, p)) k++; } else t.forEach(w => { if (w === p) k++; }); return a + k; }, 0)]).filter(r => r[2] > 0).sort((a, b) => b[2] - a[2]);
+    return rows.slice(0, 5).map(([p, d, k]) => "- " + p + " " + k + "회 — " + d);
+  }
+  // 4지선다: 정답 + 서로 다른 오답 3개(정답과 같은 뜻은 빼고), 정답 자리는 문제마다 돌아간다
+  function choiceQ(right, pool, seed) {
+    const wrong = [...new Set(pool.filter(x => x && x !== right))];
+    if (wrong.length < 3) return null;
+    const picked = [0, 1, 2].map(k => wrong[(seed + k) % wrong.length]).filter((v, k, a) => a.indexOf(v) === k);
+    if (picked.length < 3) return null;
+    const pos = seed % 4, options = picked.slice(); options.splice(pos, 0, right);
+    return { options, answer: String(pos) };
+  }
+  const slideK = (k) => ({ k });
+  const slideC = (title, body) => ({ k: "custom", title: String(title).slice(0, 80), body: String(body).slice(0, 2000) });
+
+  // ---------- 1) 단어: 곡의 핵심 어휘 ----------
+  function buildVocabLesson(song, n) {
+    const lyr = Repo.getLyrics(song.id), ready = song.status === "ready" && lyr.length > 0;
+    const all = ready ? KeyWords.forSong(song.id) : [];
+    const words = all.filter(w => w.meaning).concat(all.filter(w => !w.meaning)).slice(0, 10);
+    const meaningOf = w => w.meaning || "(뜻을 단어장에 넣어 주세요)";
+    const title = n + "주차 · " + song.title + " 속 어휘";
+    const goals = ["'" + song.title + "'(" + (song.artist || "") + ")을 듣고 가사의 흐름을 파악한다",
+      words.length ? "가사 속 핵심 어휘 " + words.length + "개(" + words.slice(0, 4).map(w => w.key).join(", ") + " …)의 뜻과 성조를 익힌다" : "가사 속 핵심 어휘의 뜻과 성조를 익힌다",
+      "핵심 어휘가 들어간 가사 줄을 따라 읽고, 내 문장으로 바꿔 말한다"];
+    const vocab = words.map(w => w.key + " - " + meaningOf(w)).join("\n");
+    const dist = ready ? toneDistribution(lyr) : "";
+    const pron = (words.length ? words.map(w => toneLine(w.key)).join("\n") : "") + (dist ? "\n\n이 곡의 성조 분포: " + dist : "");
+    const most = words.slice().sort((a, b) => b.count - a.count)[0];
+    const summary = words.length ? "오늘 '" + song.title + "'에서 익힌 핵심 어휘 " + words.length + "개: " + words.map(w => w.key).join(", ") + "." + (most ? " 가장 자주 나온 단어는 '" + most.key + "'(" + most.count + "회)입니다." : "") + " 오늘의 복습에서 틀린 단어를 다시 확인하세요."
+      : "이 곡은 아직 가사가 없어 핵심 어휘를 만들지 못했습니다. 가사를 올린 뒤 [이 노래로 강의자료 만들기]를 다시 누르세요.";
+    const exBody = (arr) => arr.map(w => "## " + w.key + " — " + meaningOf(w) + "\n" + (w.example ? exLine(w.example, w.key) : "")).join("\n");
+    const speak = words.slice(0, 4).map(w => "? '" + w.key + "'(" + meaningOf(w) + ")을 넣어 나에 대한 문장 하나를 말해 보세요.").join("\n");
+    const intro = "'" + song.title + "' — " + (song.artist || "") + (song.chartRank ? " · 차트 " + song.chartRank + "위" : "") + (ready ? " · 가사 " + lyr.length + "줄" : "");
+    const slides = [slideK("goals"), slideK("song"), slideK("listen"), slideK("vocab"),
+      words.length ? slideC("가사 속 핵심 어휘" + (words.length > 3 ? " ①" : ""), exBody(words.slice(0, 3))) : null,
+      words.length > 3 ? slideC("가사 속 핵심 어휘 ②", exBody(words.slice(3, 6))) : null,
+      slideK("lyrics"), slideK("translation"), slideK("tones"), slideK("shadow"),
+      words.length ? slideC("어휘로 말해 보기", "- 짝과 함께 아래 질문에 답해 봅시다.\n" + speak) : null,
+      slideK("quiz"), slideK("summary"), slideK("board")].filter(Boolean);
+    // 퀴즈 초안: 뜻 고르기 + 성조 고르기
+    const quiz = [];
+    const withM = words.filter(w => w.meaning);
+    withM.slice(0, 5).forEach((w, i) => {
+      const q = choiceQ(w.meaning, withM.map(x => x.meaning), i);
+      if (q) quiz.push({ qtype: "meaning", prompt: "'" + w.key + "'의 뜻은?", options: q.options, answer: q.answer, explanation: w.example ? "가사: " + w.example.vietnamese : "" });
+    });
+    words.filter(w => !w.key.includes(" ") && VocabEngine.toneOf(w.key)).slice(0, 3).forEach(w => {
+      const t = VocabEngine.toneOf(w.key);
+      quiz.push({ qtype: "tone", prompt: "'" + w.key + "'의 성조는?", options: TONE_OPTS.slice(), answer: String(TONE_OPTS.indexOf(t)), explanation: w.key + " = " + t + (TONE_KO[t] ? " · " + TONE_KO[t] : "") });
+    });
+    return { title, song_id: song.id, goals: goals.join("\n"), song_intro: intro, vocab, pron_notes: pron.trim(), summary, slides, quiz, ok: ready && words.length > 0,
+      note: ready ? (words.length ? "핵심 어휘 " + words.length + "개" + (withM.length < words.length ? " (뜻 없는 단어 " + (words.length - withM.length) + "개 — 단어장에 뜻을 넣어 주세요)" : "") : "가사는 있으나 핵심 어휘를 고르지 못함") : "가사 없음 — 곡 정보만 넣음" };
+  }
+
+  // ---------- 2) 문법: 가사 속 문법 표지 ----------
+  // m: 찾는 말(여러 개면 아무거나), name: 제목, form: 형태, ex: 설명, gl: 단어장에 넣을 뜻
+  const GRAMMAR_POINTS = [
+    { id: "la", m: ["là"], name: "A là B — '~이다'", form: "명사 + là + 명사", ex: "là는 두 명사를 '='로 잇습니다. 형용사 앞에는 쓰지 않습니다(Em đẹp ○ / Em là đẹp ×).", gl: "~이다", w: 1 },
+    { id: "khong", m: ["không"], name: "부정 — không", form: "không + 동사/형용사", ex: "동사·형용사 바로 앞에 không을 붙여 부정합니다. 문장 끝 không은 '~하니?' 질문이 됩니다(có … không?).", gl: "아니다 · 안 ~하다", w: .7 },
+    { id: "chua", m: ["chưa"], name: "아직 안 ~했다 — chưa", form: "chưa + 동사 / … chưa?", ex: "chưa는 '아직 ~하지 않았다'. 문장 끝에 오면 '벌써 ~했어?'라고 묻습니다. 대답은 rồi(이미) / chưa(아직).", gl: "아직 ~않다", w: 1.3 },
+    { id: "chang", m: ["chẳng", "chả"], name: "강한 부정 — chẳng", form: "chẳng + 동사/형용사", ex: "không보다 감정이 실린 부정으로 가사·구어에 많습니다. '전혀/조금도 ~않다'의 느낌입니다.", gl: "전혀 ~않다", w: 1.3 },
+    { id: "da", m: ["đã"], name: "과거 표지 — đã", form: "đã + 동사", ex: "đã는 이미 일어난 일을 나타냅니다. 문맥으로 과거가 분명하면 생략하기도 합니다.", gl: "(과거) ~했다", w: 1.2 },
+    { id: "dang", m: ["đang"], name: "진행 표지 — đang", form: "đang + 동사", ex: "đang은 '~하고 있는 중'입니다. 지금 이 순간의 감정·동작을 강조할 때 씁니다.", gl: "~하는 중이다", w: 1.2 },
+    { id: "se", m: ["sẽ"], name: "미래 표지 — sẽ", form: "sẽ + 동사", ex: "sẽ는 '~할 것이다'. 가사에서는 약속·다짐(Anh sẽ …)에 자주 쓰입니다.", gl: "~할 것이다", w: 1.2 },
+    { id: "vua_sap", m: ["vừa", "sắp", "từng"], name: "가까운 시간 — vừa · sắp · từng", form: "vừa/sắp/từng + 동사", ex: "vừa = 막 ~했다, sắp = 곧 ~할 것이다, từng = ~한 적이 있다.", gl: "막 / 곧 / ~한 적 있다", w: 1.3 },
+    { id: "roi", m: ["rồi"], name: "완료 — rồi", form: "동사 + rồi", ex: "문장 끝 rồi는 '이미 ~했다/~해 버렸다'. 문장 사이에서는 '그러고 나서'로 이어 줍니다.", gl: "이미 ~했다 · 그리고 나서", w: 1.2 },
+    { id: "van_con", m: ["vẫn", "còn"], name: "여전히 · 아직 — vẫn · còn", form: "vẫn/còn + 동사", ex: "vẫn = 여전히(변하지 않음), còn = 아직 남아 있음. 이별 노래에서 '아직도 그리워한다'에 자주 나옵니다.", gl: "여전히 / 아직", w: 1.2 },
+    { id: "muon", m: ["muốn"], name: "바람 — muốn", form: "muốn + 동사", ex: "muốn은 '~하고 싶다'. 뒤에 바로 동사가 옵니다(muốn gặp em).", gl: "~하고 싶다", w: 1.2 },
+    { id: "can_phai", m: ["cần", "phải", "có thể"], name: "필요 · 의무 · 가능 — cần · phải · có thể", form: "cần/phải/có thể + 동사", ex: "cần = ~할 필요가 있다, phải = ~해야 한다, có thể = ~할 수 있다.", gl: "필요하다 / 해야 한다 / 할 수 있다", w: 1.2 },
+    { id: "hay_dung", m: ["hãy", "đừng"], name: "부탁 · 금지 — hãy · đừng", form: "hãy/đừng + 동사", ex: "hãy = ~해 줘/~하세요, đừng = ~하지 마. 사랑 노래의 후렴에 자주 쓰입니다.", gl: "~해 줘 / ~하지 마", w: 1.3 },
+    { id: "nhe", m: ["nhé", "nha", "nhá"], name: "부드러운 권유 — nhé · nha", form: "문장 + nhé/nha", ex: "문장 끝에 붙여 '~하자/~해 줘'처럼 부드럽게 만듭니다. nha는 남부 말투에 많습니다.", gl: "~하자 · ~해 줘", w: 1.3 },
+    { id: "nhung_cac", m: ["những", "các", "mỗi"], name: "복수 · 각각 — những · các · mỗi", form: "những/các/mỗi + 명사", ex: "những = (몇몇) ~들, các = (모든) ~들, mỗi = 각각·매(mỗi ngày 매일).", gl: "~들 / 모든 ~들 / 매", w: 1.2 },
+    { id: "hon_nhat", m: ["hơn", "nhất"], name: "비교 — hơn · nhất", form: "형용사 + hơn (+ 비교 대상) / 형용사 + nhất", ex: "hơn = 더 ~하다, nhất = 가장 ~하다. (yêu em hơn 너를 더 사랑해)", gl: "더 / 가장", w: 1.3 },
+    { id: "nhu", m: ["như", "giống như"], name: "비유 — như · giống như", form: "A + như + B", ex: "như는 '~처럼/~같이'. 가사의 비유 표현을 만드는 핵심 말입니다.", gl: "~처럼", w: 1.1 },
+    { id: "duoc", m: ["được"], name: "좋은 일을 받음 · 가능 — được", form: "được + 동사 / 동사 + được", ex: "동사 앞 được = (좋은 일을) 받다(được yêu 사랑받다), 동사 뒤 được = ~할 수 있다.", gl: "받다 · ~할 수 있다", w: 1.3 },
+    { id: "bi", m: ["bị"], name: "나쁜 일을 당함 — bị", form: "bị + 동사", ex: "bị는 원하지 않는 일을 당할 때 씁니다(bị bỏ rơi 버림받다).", gl: "(나쁜 일을) 당하다", w: 1.4 },
+    { id: "vi_nen", m: ["vì", "tại vì", "bởi vì", "cho nên"], name: "이유 — vì … nên", form: "vì A (nên) B", ex: "vì = ~때문에, nên/cho nên = 그래서. 둘을 짝지어 원인과 결과를 잇습니다.", gl: "~때문에 · 그래서", w: 1.4 },
+    { id: "de", m: ["để"], name: "목적 · 남겨 두다 — để", form: "để + 동사", ex: "để + 동사 = '~하기 위해'. 'để dành'처럼 '남겨 두다/~하게 두다'의 뜻도 있으니 문맥을 봅니다.", gl: "~하기 위해 · 두다", w: 1.2 },
+    { id: "neu", m: ["nếu", "giá như"], name: "조건 · 가정 — nếu … thì", form: "nếu A (thì) B", ex: "nếu = 만약 ~라면, thì = 그러면. giá như는 '~했더라면'(이루어지지 않은 바람)입니다.", gl: "만약 ~라면", w: 1.4 },
+    { id: "du", m: ["dù", "dẫu", "mặc dù"], name: "양보 — dù … vẫn", form: "dù A, (vẫn) B", ex: "dù = 비록 ~해도. 뒤에 vẫn(그래도)과 짝을 이룹니다.", gl: "비록 ~해도", w: 1.4 },
+    { id: "ma", m: ["mà"], name: "연결 · 강조 — mà", form: "명사 + mà + 문장 / 문장 + mà", ex: "명사 뒤 mà = '~하는'(관계), 앞뒤를 반대로 이으면 '그런데', 문장 끝은 '~잖아'의 강조입니다.", gl: "~하는 · 그런데 · ~잖아", w: 1.3 },
+    { id: "chi_thoi", m: ["chỉ"], name: "한정 — chỉ … thôi", form: "chỉ + 동사/명사 (+ thôi)", ex: "chỉ = 단지·오직, 문장 끝 thôi와 함께 '~뿐이야'가 됩니다.", gl: "단지 ~뿐", w: 1.3 },
+    { id: "cung", m: ["cũng"], name: "~도 — cũng", form: "주어 + cũng + 동사", ex: "cũng은 '~도/역시'. 주어 뒤, 동사 앞에 놓입니다.", gl: "~도 · 역시", w: 1.1 },
+    { id: "cho", m: ["cho"], name: "주다 · ~에게 · ~해 주다 — cho", form: "동사 + cho + 사람", ex: "cho는 '주다'에서 나와 '~에게', '~하게 해 주다'로 넓게 쓰입니다(hát cho em nghe 너에게 노래해 줘).", gl: "주다 · ~에게", w: 1.1 },
+    { id: "cua", m: ["của"], name: "소유 — của", form: "명사 + của + 사람", ex: "của는 '~의'. 순서는 한국어와 반대입니다(trái tim của anh 나의 마음).", gl: "~의", w: 1.1 },
+    { id: "khi", m: ["khi", "lúc"], name: "때 — khi · lúc", form: "khi/lúc + 문장", ex: "khi/lúc = ~할 때. 시간 절을 만들어 문장 앞에 둡니다.", gl: "~할 때", w: 1.2 },
+    { id: "qword", m: ["sao", "tại sao", "gì", "ai", "đâu", "nào"], name: "의문사 — sao · gì · ai · đâu", form: "문장 + 의문사", ex: "sao/tại sao = 왜, gì = 무엇, ai = 누구, đâu = 어디(không … đâu는 '절대 아니야').", gl: "왜 / 무엇 / 누구 / 어디", w: 1.2 },
+    { id: "cang", m: ["càng"], name: "~할수록 — càng … càng", form: "càng A càng B", ex: "càng을 두 번 써서 'A할수록 B하다'를 만듭니다.", gl: "~할수록", w: 1.5 },
+    { id: "lai", m: ["lại"], name: "다시 · 오히려 — lại", form: "동사 + lại / lại + 동사", ex: "동사 뒤 lại = 다시(quay lại 돌아오다), 동사 앞 lại = 뜻밖에·오히려.", gl: "다시 · 오히려", w: 1.1 },
+    { id: "oi", m: ["ơi"], name: "부르는 말 — ơi", form: "호칭 + ơi", ex: "사람을 부를 때 이름·호칭 뒤에 붙입니다(Anh ơi, Em ơi).", gl: "~야, ~씨", w: 1.1 },
+    { id: "thi", m: ["thì"], name: "화제 · 그러면 — thì", form: "A thì B", ex: "thì는 앞부분을 화제로 묶어 '~는/~라면'처럼 잇습니다.", gl: "~는 · 그러면", w: 1.1 },
+    { id: "voi", m: ["với"], name: "함께 — với", form: "với + 사람", ex: "với는 '~와 함께/~에게'. ở bên em(네 곁에)과 함께 사랑 노래에 많이 나옵니다.", gl: "~와 함께", w: 1 }
+  ];
+  function grammarHits(lyr) {
+    return GRAMMAR_POINTS.map(p => {
+      const lines = lyr.filter(l => { const t = lineTokens(l.vietnamese); return p.m.some(m => m.includes(" ") ? hasPhrase(t, m) : t.includes(m)); });
+      return { p, lines, score: lines.length * p.w };
+    }).filter(h => h.lines.length > 0);
+  }
+  function grammarPick(lyr, taught) {
+    const hits = grammarHits(lyr).sort((a, b) => b.score - a.score);
+    const fresh = hits.filter(h => !taught.has(h.p.id));
+    const main = fresh[0] || hits[0];
+    const rest = hits.filter(h => h !== main);
+    const subs = rest.filter(h => !taught.has(h.p.id)).concat(rest.filter(h => taught.has(h.p.id))).slice(0, 2);
+    return main ? [main].concat(subs) : [];
+  }
+  function markerIn(l, p) { const t = lineTokens(l.vietnamese); return p.m.find(m => m.includes(" ") ? hasPhrase(t, m) : t.includes(m)); }
+  function buildGrammarLesson(song, n, taught) {
+    const lyr = Repo.getLyrics(song.id), ready = lyr.length > 0;
+    const picks = ready ? grammarPick(lyr, taught || new Set()) : [];
+    const main = picks[0];
+    const title = n + "주차 · " + song.title + (main ? " — " + main.p.name.split(" — ")[0] : " 속 문법");
+    const goals = picks.length ? ["'" + song.title + "'의 가사에서 " + picks.map(h => h.p.m[0]).join(", ") + "이(가) 쓰인 문장을 찾는다",
+        "중심 문법: " + main.p.name + " (" + main.p.form + ")", "가사 예문을 바꿔 내 문장을 만들어 말한다"] : ["'" + song.title + "'을 듣고 가사 속 문장 구조를 살펴본다"];
+    const pointSlide = (h, i) => {
+      const ex = h.lines.slice().sort((a, b) => (b.korean ? 1 : 0) - (a.korean ? 1 : 0)).slice(0, 3);
+      return slideC("문법 " + "①②③"[i] + " " + h.p.name, "## 형태: " + h.p.form + "\n" + h.p.ex + "\n## 가사에서 찾은 문장 (" + h.lines.length + "줄)\n" + ex.map(l => exLine(l, markerIn(l, h.p))).join("\n"));
+    };
+    const drill = picks.map(h => "? " + h.p.form + " — 이 형태로 나에 대한 문장을 하나 만들어 말해 보세요.").join("\n");
+    const slides = [slideK("goals"), slideK("song"), slideK("listen")].concat(picks.map(pointSlide),
+      [slideK("translation"), picks.length ? slideC("문장 만들기", "- 짝과 함께 말해 봅시다.\n" + drill) : null, slideK("quiz"), slideK("summary"), slideK("board")]).filter(Boolean);
+    const vocab = picks.map(h => h.p.m.join(" / ") + " - " + h.p.gl).join("\n");
+    const pron = picks.map(h => toneLine(h.p.m[0])).join("\n");
+    const summary = picks.length ? "'" + song.title + "'에서 배운 문법: " + picks.map(h => h.p.name.split(" — ")[0] + "(" + h.p.form + ")").join(" · ") + ". 가사 예문을 소리 내어 다시 읽고, 같은 형태로 문장 3개를 만들어 보세요."
+      : "이 곡은 아직 가사가 없어 문법 예문을 만들지 못했습니다. 가사를 올린 뒤 다시 만들어 주세요.";
+    const quiz = [];
+    picks.forEach(h => h.lines.filter(l => l.korean).slice(0, 2).forEach(l => {
+      const m = markerIn(l, h.p), q = m && blankWord(l.vietnamese, m);
+      if (q && quiz.length < 6) quiz.push({ qtype: "blank", prompt: "빈칸에 알맞은 말을 쓰세요.\n" + q + "\n(" + l.korean + ")", options: [], answer: m, explanation: h.p.name + ": " + h.p.form });
+    }));
+    return { title, song_id: song.id, goals: goals.join("\n"), song_intro: "'" + song.title + "' — " + (song.artist || "") + (ready ? " · 가사 " + lyr.length + "줄" : ""),
+      vocab, pron_notes: pron, summary, slides, quiz, picks: picks.map(h => h.p.id), ok: picks.length > 0,
+      note: picks.length ? "문법 " + picks.map(h => h.p.m[0] + "(" + h.lines.length + "줄)").join(" · ") : "가사 없음 — 곡 정보만 넣음" };
+  }
+
+  // ---------- 3) 문화: 문화 요소가 담긴 15곡(2026-12 조사 · 출처는 수업 설계 문서에 정리) ----------
+  const CULTURE_SONGS = [
+    { t: "Anh Ơi Ở Lại", a: "Chi Pu", y: 2019, theme: "옛이야기 다시 쓰기 — 떰깜(Tấm Cám)",
+      goals: ["베트남 옛이야기 '떰깜'의 줄거리와 인물을 안다", "MV가 악역 깜(Cám)의 시선으로 이야기를 다시 쓴 방식을 이해한다", "한국 '콩쥐팥쥐'와 공통점 · 차이점을 비교한다"],
+      bg: ["Đạt G가 만든 발라드로 2019년에 발표되었습니다.", "MV는 떰깜 이야기를 바탕으로 하지만, 착한 떰(Tấm)이 아니라 의붓자매 깜(Cám)의 사랑과 질투, 아픔을 중심에 둡니다.", "떰깜: 계모와 의붓동생에게 시달리던 떰이 왕비가 되지만 죽임을 당하고, 새 · 나무 · 열매로 다시 태어나 결국 돌아오는 이야기입니다."],
+      voice: ["여성 화자(깜의 시선)가 떠나려는 남성 'anh'에게 '머물러 달라'고 부르는 구도입니다.", "제목의 'Anh ơi'는 남성 상대를 부르는 말 — '오빠/당신' + 부르는 말 ơi."],
+      points: [["옛이야기의 상징", ["- 잃어버린 신발(chiếc hài): 왕이 신발의 주인을 찾다 떰을 만난다", "- 다시 태어남: 꾀꼬리 · 나무 · 티(thị) 열매", "- 계모(dì ghẻ)와 의붓자매: 가족 질서와 질투"]], ["악역을 다시 보는 요즘 방식", ["- '나쁜 사람'의 마음을 들여다보는 이야기가 젊은 층의 공감을 얻었다", "- 같은 해 비슷한 '문학 · 민담 MV'가 여럿 나왔다(4주차 Hết thương cạn nhớ 등)"]]],
+      korea: ["- 콩쥐팥쥐 · 신데렐라와 같은 '계모 · 의붓자매 · 신발' 구조", "- 차이: 떰깜은 주인공이 죽고 여러 번 다시 태어나는 윤회 · 복수 이야기가 길다"],
+      qs: ["? 왜 착한 떰이 아니라 깜의 마음을 노래했을까요?", "? 한국 옛이야기 중 악역의 입장에서 다시 쓰고 싶은 이야기는?"],
+      vocab: ["Tấm Cám - 떰깜(베트남 옛이야기)", "cổ tích - 옛이야기 · 동화", "dì ghẻ - 계모", "chiếc hài - (옛) 신발 한 짝", "ở lại - 머물다", "ơi - (부르는 말) ~야"],
+      sum: "떰깜 이야기와, 그것을 악역의 사랑 이야기로 바꾼 MV를 통해 옛이야기가 오늘의 감정으로 다시 쓰이는 방식을 보았습니다." },
+    { t: "Bánh Trôi Nước", a: "Hoàng Thùy Linh", y: 2016, theme: "여성 시인 호쑤언흐엉과 '떠 있는 떡'",
+      goals: ["18~19세기 여성 시인 호쑤언흐엉(Hồ Xuân Hương)의 시 「Bánh trôi nước」를 안다", "떡(bánh trôi)에 빗댄 여성의 처지를 해석한다", "고전 시가 대중음악이 되는 방식을 이해한다"],
+      bg: ["2016년 8월 발표. 호쑤언흐엉의 4행 시 「Bánh trôi nước」를 바탕으로 만든 곡입니다.", "호쑤언흐엉은 쯔놈(chữ Nôm, 베트남식 한자)으로 시를 쓴 시인으로 '놈 시의 여왕(bà chúa thơ Nôm)'이라 불립니다.", "bánh trôi nước는 찹쌀 반죽 안에 설탕을 넣고 삶아, 익으면 물 위로 떠오르는 떡입니다."],
+      voice: ["여성 화자가 '나(thân em)'를 떡에 빗대어 스스로를 소개하는 1인칭 구도입니다.", "'thân em(이 몸은)'으로 시작하는 노래는 베트남 민요(ca dao)에서 여성이 자기 처지를 말하는 전통적인 형식입니다."],
+      points: [["떡에 담긴 뜻", ["- 하얗고 둥근 떡 = 여성의 아름다움", "- 물에 떴다 가라앉았다 = 스스로 정할 수 없는 운명", "- 빚는 사람 손에 달린 모양 = 남이 정하는 삶", "- 그래도 '붉은 속(마음)'은 지킨다 = 꺾이지 않는 자존"]], ["떡과 명절", ["- 음력 3월 3일 한식(Tết Hàn thực)에 bánh trôi · bánh chay를 만들어 제사에 올린다"]]],
+      korea: ["- 조선의 여성 시인 황진이 · 허난설헌과 비교: 정해진 운명 속 여성의 목소리", "- 한국 떡(경단 · 새알심)과 모양 · 만드는 법 비교"],
+      qs: ["? 사물에 나를 빗대는 시를 한국어로 한 줄 써 본다면?", "? 200년 전 시가 왜 지금 젊은 층에게 통했을까요?"],
+      vocab: ["bánh trôi nước - 물에 뜨는 찹쌀떡", "thân em - 이 몸(여성의 자기 처지)", "thơ - 시", "nhà thơ - 시인", "chữ Nôm - 쯔놈(베트남 고유 문자)", "tấm lòng son - 붉은 마음(변치 않는 마음)"],
+      sum: "호쑤언흐엉의 시와 떡의 비유를 통해, 베트남 고전 문학에서 여성이 자기 목소리를 내던 방식을 보았습니다." },
+    { t: "Để Mị Nói Cho Mà Nghe", a: "Hoàng Thùy Linh", y: 2019, theme: "교과서 소설 「Vợ chồng A Phủ」와 서북부 소수민족",
+      goals: ["또호아이(Tô Hoài)의 단편 「Vợ chồng A Phủ」(1952)의 인물 미(Mị)를 안다", "서북부 몽족(H'Mông)의 봄 축제와 피리 소리가 갖는 의미를 이해한다", "자기 이름으로 자신을 부르는 화법을 익힌다"],
+      bg: ["2019년 6월 19일, 앨범 『Hoàng』에서 발표되었습니다.", "원작 「Vợ chồng A Phủ」는 빚 때문에 부잣집 며느리가 되어 노예처럼 살던 몽족 여성 미(Mị)의 이야기로, 고등학교 국어 교과서에 실린 작품입니다.", "곡에서 미는 억눌린 삶 대신 젊음을 즐기고 싶다는 마음을 말합니다(수능에 해당하는 고교 졸업 시험 무렵 발표되어 화제가 되었습니다)."],
+      voice: ["화자는 미(Mị) 자신 — 제목의 'Để Mị nói'는 '내가 말할게'를 자기 이름으로 말한 것입니다.", "베트남어에서는 '나' 대신 자기 이름을 쓰는 화법이 있어, 친근함 · 귀여움 · 자기주장을 함께 드러냅니다."],
+      points: [["원작의 장면", ["- 봄(Tết) 밤의 피리 소리: 잊었던 젊음을 깨우는 장면", "- con dâu gạt nợ(빚 대신 들인 며느리): 옛 신분 · 경제 구조", "- 몽족 의상과 축제, 서북부 산악 지대"]], ["문학 → 대중문화", ["- 교과서 속 비극적 인물을 '당당한 젊은 여성'으로 바꿔 놓음", "- Hoàng Thùy Linh은 이후 「Tứ Phủ」 등 전통 · 민속을 계속 다룸"]]],
+      korea: ["- 교과서 문학을 다시 해석한 한국 대중문화 예(고전 소설을 소재로 한 드라마 · 뮤지컬)와 비교", "- 자기 이름으로 말하기: 한국 아이들의 화법과 비슷한 점 · 다른 점"],
+      qs: ["? 미에게 지금 한 마디를 해 준다면?", "? 이름으로 자신을 부르는 말투는 어떤 느낌을 줄까요?"],
+      vocab: ["Mị - 미(소설 속 인물)", "người H'Mông - 몽족", "Tây Bắc - 서북부 지방", "tiếng sáo - 피리 소리", "mùa xuân - 봄", "tự do - 자유"],
+      sum: "교과서 소설 속 몽족 여성 미의 이야기를 통해 서북부 소수민족 문화와, 자기 이름으로 말하는 베트남어 화법을 보았습니다." },
+    { t: "Hết Thương Cạn Nhớ", a: "Đức Phúc", y: 2019, theme: "남까오의 「Chí Phèo」 — 마을 사회와 사랑",
+      goals: ["남까오(Nam Cao)의 소설 「Chí Phèo」(1941)의 인물을 안다", "MV가 조연 리끄엉(Lý Cường)의 시선으로 이야기를 비튼 방식을 이해한다", "옛 마을의 신분 구조(지주 · 소작인)를 살펴본다"],
+      bg: ["2019년 가을에 발표된 Đức Phúc의 곡입니다.", "MV는 「Chí Phèo」에서 영감을 받아, 지주 바끼엔(Bá Kiến)의 아들 리끄엉이 티너(Thị Nở)를 짝사랑하지만 티너는 치페오(Chí Phèo)를 택하는 이야기로 다시 만들었습니다.", "원작은 식민지 시기 북부 농촌 마을 부다이(Vũ Đại)를 배경으로 합니다."],
+      voice: ["남성 화자(리끄엉)가 떠난 여성을 그리워하는 짝사랑 구도입니다.", "제목 'Hết thương cạn nhớ'는 '사랑도 그리움도 다 말라 버렸다'는 뜻으로, 감정의 끝을 말합니다."],
+      points: [["소설 속 상징", ["- 파 죽(bát cháo hành): 티너가 치페오에게 끓여 준 죽 — 처음 받은 사람다운 정", "- 바끼엔: 마을 권력자(지주 · 관리)", "- 치페오: 사회가 망가뜨린 사람"]], ["다시 쓰기", ["- 원작의 주인공이 아닌 조연의 사랑으로 바꿔 '삼각관계' 드라마로 만듦"]]],
+      korea: ["- 한국 근대 농촌 소설(예: 김유정의 작품들)과 마을 · 신분 · 가난을 비교", "- 한국의 '죽 한 그릇' 같은 정(情)의 음식과 비교"],
+      qs: ["? 파 죽 한 그릇은 왜 사랑의 상징이 되었을까요?", "? 조연의 시선으로 다시 쓰고 싶은 한국 소설은?"],
+      vocab: ["Chí Phèo - 치페오(소설 · 인물)", "nhà văn - 소설가", "làng - 마을", "địa chủ - 지주", "bát cháo hành - 파 죽 한 그릇", "thương - 애틋하게 사랑하다"],
+      sum: "「Chí Phèo」와 그 MV를 통해 옛 베트남 마을의 신분 구조와, 작은 음식 하나가 사랑의 상징이 되는 문화를 보았습니다." },
+    { t: "Thị Mầu", a: "Hòa Minzy, Masew", y: 2023, theme: "전통극 째오(chèo)와 「Quan Âm Thị Kính」",
+      goals: ["북부 민중 전통극 째오(chèo)를 안다", "「Quan Âm Thị Kính」의 두 여성 티끼잉 · 티머우를 비교한다", "옛 여성상과 오늘의 여성상을 토론한다"],
+      bg: ["2023년 3월 5일 발표. 프로듀서 Masew와 함께 만들었고, 짧은 영상(TikTok) 유행과 함께 크게 퍼졌습니다.", "MV는 째오 극장 무대 뒤에서 원로 째오 배우가 Hòa Minzy에게 티머우 역을 가르치는 장면으로 시작합니다.", "「Quan Âm Thị Kính」: 억울한 누명을 쓰고 남장을 한 채 절에 들어간 티끼잉, 그 '젊은 스님'에게 반한 대담한 처녀 티머우의 이야기입니다."],
+      voice: ["여성 화자(티머우)가 절의 '젊은 스님'에게 거침없이 마음을 드러내는 구도입니다.", "옛 극에서는 '헤픈 여자'로 그려졌지만, 노래는 자기 감정에 솔직한 여성으로 다시 그립니다."],
+      points: [["째오(chèo)", ["- 북부 홍강 삼각주 마을에서 자란 민중 노래극", "- 노래 · 춤 · 풍자 · 익살 — 마당에서 하던 공연", "- 정형화된 인물: 착한 여인 · 대담한 여인 · 익살꾼"]], ["절과 오안(oản)", ["- bánh oản: 절 · 사당 · 조상 제단에 올리는 찹쌀 과자 — 가사의 소재"]]],
+      korea: ["- 한국 마당극 · 탈춤 · 판소리와 비교: 서민의 풍자, 관객과 함께하는 무대", "- 춘향가 같은 옛 이야기 속 여성 인물의 재해석"],
+      qs: ["? 티머우는 '나쁜 여자'일까요, '솔직한 여자'일까요?", "? 전통 공연을 요즘 노래로 만들 때 지켜야 할 것은?"],
+      vocab: ["chèo - 째오(북부 전통 노래극)", "sân khấu - 무대", "nhà chùa - 절", "tiểu - (어린) 스님", "oản - 오안(제사용 찹쌀 과자)", "táo bạo - 대담하다"],
+      sum: "째오 「Quan Âm Thị Kính」의 티머우를 오늘의 여성으로 다시 그린 노래를 통해 베트남 전통극과 여성상의 변화를 보았습니다." },
+    { t: "Không Thể Cùng Nhau Suốt Kiếp", a: "Hòa Minzy, Mr. Siro", y: 2020, theme: "마지막 왕조 — 남프엉 황후와 바오다이 황제",
+      goals: ["베트남 마지막 왕조 응우옌(Nguyễn) 왕조와 바오다이(Bảo Đại) 황제를 안다", "MV에 재현된 왕실 결혼식 · 궁중 음악을 살펴본다", "왕실 호칭과 역사 어휘를 익힌다"],
+      bg: ["2020년 5월 13일 발표. 작곡 Mr. Siro, 연출 Kawaii Tuấn Anh.", "MV는 남프엉(Nam Phương) 황후와 바오다이 황제의 실제 이야기를 바탕으로, 만남과 결혼, 황제가 다른 여성들에게 마음을 돌린 뒤 황후의 외로움을 그립니다.", "왕실 결혼식 장면이 정확하게 재현되었다는 평을 받았고, 궁중 음악 냐냑(nhã nhạc)과 후에(Huế) 민요가 쓰였습니다."],
+      voice: ["여성 화자(황후)가 '평생 함께할 수 없는' 남편을 향해 말하는 구도입니다.", "부부 사이에도 anh · em을 쓰는 오늘날 말투로 옛 왕실 이야기를 풀어냅니다."],
+      points: [["응우옌 왕조와 후에", ["- 수도 후에(Huế): 왕궁 · 왕릉이 남은 옛 수도", "- 바오다이: 응우옌 왕조의 마지막 황제", "- 냐냑: 후에 궁중 음악"]], ["역사를 노래하는 방법", ["- 실제 인물의 사랑 이야기로 역사에 관심을 끌어냄"]]],
+      korea: ["- 조선 마지막 황실(고종 · 순종 · 덕혜옹주) 이야기와 비교", "- 한국 종묘제례악 · 궁중 음악과 냐냑 비교"],
+      qs: ["? 왕실 사람의 사랑 이야기가 왜 대중의 관심을 끌까요?", "? 역사를 노래로 만들 때 사실과 상상은 어떻게 나눠야 할까요?"],
+      vocab: ["hoàng hậu - 황후", "vua / hoàng đế - 왕 / 황제", "triều Nguyễn - 응우옌 왕조", "cố đô Huế - 옛 수도 후에", "nhã nhạc - 냐냑(궁중 음악)", "suốt kiếp - 평생"],
+      sum: "남프엉 황후의 이야기를 통해 베트남 마지막 왕조와 옛 수도 후에, 궁중 음악을 보았습니다." },
+    { t: "Cung Đàn Vỡ Đôi", a: "Chi Pu", y: 2020, theme: "남부 메콩 델타의 옛 마을 — 'cô Ba · anh Hai' 호칭",
+      goals: ["MV 속 20세기 중반 남부 메콩 델타의 풍경을 살펴본다", "남부에서 첫째를 'Hai(둘째)'라 부르는 서열 호칭을 이해한다", "부잣집(phú hộ)과 서민의 신분 차이를 읽는다"],
+      bg: ["2020년 6월 3일 발표, 연출 Vũ Hồng Thắng. 8분 가까운 단편 영화처럼 만든 MV입니다.", "배경은 지난 세기 중반 남부 서부 지역(miền Tây)의 강마을입니다.", "인물: 끼오바 짜(cô Ba Trà), 아인하이 떤(anh Hai Tân), 그리고 부잣집 딸 투하(Thu Hà)의 삼각관계."],
+      voice: ["여성 화자가 '두 동강 난 악기 줄'처럼 갈라진 사랑을 노래하는 구도입니다.", "인물 이름 앞의 cô Ba · anh Hai가 바로 남부식 서열 호칭입니다."],
+      points: [["남부 서열 호칭", ["- 남부에서는 첫째를 Hai(2), 둘째를 Ba(3)… 로 부른다(부모를 1로 본다는 설 등이 있음)", "- anh Hai = 맏형/맏오빠, cô Ba = 셋째 딸(둘째 아이)", "- 북부는 anh cả / chị cả(맏이)"]], ["강마을 생활", ["- 나룻배 · 수로 · 수상 생활", "- phú hộ(부잣집 · 지주)와 서민의 혼인 장벽"]]],
+      korea: ["- 한국의 '맏이 · 둘째' 호칭과 비교: 베트남 남부는 숫자를 하나 밀어서 부름", "- 한국 신분 차이를 다룬 옛 사랑 이야기와 비교"],
+      qs: ["? 내가 남부에 산다면 형제 중 몇 번(Hai, Ba, Tư…)으로 불릴까요?", "? 신분 차이 때문에 이루어지지 못한 사랑 이야기는 왜 반복될까요?"],
+      vocab: ["miền Tây - 남부 서부(메콩 델타)", "anh Hai - 맏형 · 맏오빠(남부)", "cô Ba - 셋째(둘째 딸)", "phú hộ - 부잣집 · 지주", "cung đàn - 악기 줄 · 가락", "vỡ đôi - 두 동강 나다"],
+      sum: "메콩 델타 강마을을 배경으로 한 MV를 통해 남부의 서열 호칭(anh Hai · cô Ba)과 옛 신분 구조를 보았습니다." },
+    { t: "See Tình", a: "Hoàng Thùy Linh", y: 2022, theme: "메콩 델타 — 수상시장과 강의 인어",
+      goals: ["메콩 델타(miền Tây)의 수상시장 · 숲 · 물고기 문화를 안다", "제목의 말장난(see + tình = si tình)을 이해한다", "노래가 해외 짧은 영상으로 퍼진 과정을 살펴본다"],
+      bg: ["2022년 2월 20일 발표, 작곡 DTAP, 연출 Kawaii.", "강에 사는 인어(cá linh 물고기)가 어부 청년에게 반하는 이야기로, 껀터(Cần Thơ) 수상시장, 짜스(Trà Sư) 멜라루카 숲, 아이들 놀이를 담았습니다.", "크메르(Khmer) 민족의 럼톤(Lâm Thôn) 춤도 들어 있습니다."],
+      voice: ["여성 화자가 첫사랑에 빠진 설렘을 말하는 구도 — 가수는 '17~18살 첫사랑의 느낌'을 담았다고 밝혔습니다.", "see tình ≈ si tình(사랑에 푹 빠지다): 영어 see와 베트남어 si의 소리가 같은 말장난입니다."],
+      points: [["메콩 델타의 삶", ["- chợ nổi(수상시장): 배 위에서 사고파는 시장, 장대에 파는 물건을 매달아 알림", "- mùa nước nổi(물 불어나는 계절)와 cá linh(그 계절의 물고기)", "- 크메르 등 여러 민족이 함께 사는 지역"]], ["바이럴", ["- 짧은 영상 춤 챌린지로 한국 · 중국 등에서도 화제가 됨"]]],
+      korea: ["- 한국의 시장 문화(오일장)와 수상시장 비교", "- 영어와 섞은 한국 가요 말장난과 비교"],
+      qs: ["? 수상시장에서 '파는 물건을 장대에 매다는' 이유는?", "? 다른 언어와 소리가 같은 베트남어 말장난을 더 찾아본다면?"],
+      vocab: ["chợ nổi - 수상시장", "sông Cửu Long - 메콩강(구룡강)", "cá linh - 까린(메콩의 작은 물고기)", "nàng tiên cá - 인어 아가씨", "si tình - 사랑에 푹 빠지다", "người Khmer - 크메르인"],
+      sum: "See Tình을 통해 메콩 델타의 수상시장 · 물의 계절 · 크메르 문화와, 언어를 섞은 말장난을 보았습니다." },
+    { t: "Bắc Bling (Bắc Ninh)", a: "Hòa Minzy, Xuân Hinh, Tuấn Cry, Masew", y: 2025, theme: "꽌호(quan họ)의 고장 박닌",
+      goals: ["유네스코 인류무형문화유산 꽌호(quan họ)를 안다", "꽌호의 남녀 주고받기(liền anh · liền chị) 구조를 이해한다", "MV가 지역 관광에 준 영향을 살펴본다"],
+      bg: ["2025년 3월 1일 발표. 박닌 출신 Hòa Minzy · 희극인 Xuân Hinh · 작곡가 Tuấn Cry · 프로듀서 Masew가 만들었습니다.", "제목은 Bắc Ninh + bling(반짝임) 말장난입니다. 꽌호 · 핫반(hát văn)과 전통 악기에 힙합 · 전자 음악을 섞었습니다.", "박닌 주민 약 300명이 출연했고, 림 축제(hội Lim) · 바쭈어코 사당 · 저우 사원 · 동호 판화 · 줄다리기 · 푸랑 도자기 마을 등이 나옵니다. 조회 수 1억 회를 넘었고, 이후 박닌 무료 관광 투어가 매주 가득 찼다고 보도되었습니다."],
+      voice: ["꽌호는 남자 가수(liền anh)와 여자 가수(liền chị)가 노래를 주고받는 남녀 대창(對唱)입니다.", "MV도 남녀 · 세대가 다른 가수들이 번갈아 부르는 구성입니다."],
+      points: [["꽌호와 손님맞이", ["- 꽌호: 박닌 · 박장 일대의 남녀 대창 민요(유네스코 인류무형문화유산)", "- trầu cau(구장잎 · 빈랑): 손님에게 내미는 인사 — '한 입의 구장이 말을 잇는다'", "- 검게 물들인 이(răng đen): 옛 미의 기준"]], ["전통 × 힙합", ["- 전통 의상 · 민속 놀이를 짧은 영상 챌린지로", "- 이름(bling) 논란과 지역 홍보 효과"]]],
+      korea: ["- 이날치 「범 내려온다」(판소리 × 팝, 관광 홍보 영상)와 비교", "- 한국 지역 민요(아리랑 등)와 남녀 주고받기 노래 비교"],
+      qs: ["? 우리 지역을 노래로 홍보한다면 무엇을 넣을까요?", "? 전통을 바꾸는 것과 지키는 것 사이의 균형은?"],
+      vocab: ["quan họ - 꽌호(북부 남녀 대창 민요)", "liền anh / liền chị - 꽌호의 남자 / 여자 가수", "trầu cau - 구장잎과 빈랑(손님맞이)", "lễ hội - 축제", "di sản - 유산", "du lịch - 관광"],
+      sum: "Bắc Bling을 통해 꽌호의 남녀 대창, 손님맞이 문화(trầu cau), 노래가 지역 관광을 바꾸는 모습을 보았습니다." },
+    { t: "Gieo Quẻ", a: "Hoàng Thùy Linh, Đen", y: 2022, theme: "새해 점 · 복 빌기 — gieo quẻ, hái lộc",
+      goals: ["설 무렵 절 · 사당에서 점괘를 뽑는 풍습(xin quẻ)을 안다", "'Thầy ơi'로 시작하는 대화 구도와 thầy · con 호칭을 익힌다", "팬데믹 이후 새해 소망의 의미를 생각한다"],
+      bg: ["2022년 1월 1일 발표, 작곡 Khắc Hưng, 연출 Nhu Đặng. 랩은 Đen이 맡았습니다.", "가수는 '설에 절 · 사당에 가서 복을 빌고 점괘를 받는 것은 베트남 사람의 오랜 문화'라고 설명했습니다.", "MV에서 Hoàng Thùy Linh은 점쟁이로 분장하고, 꽉 막힌 차량 행렬은 팬데믹으로 멈춰 있던 2년을 빗댄 것으로 읽혔습니다."],
+      voice: ["손님(화자)이 점쟁이에게 'Thầy ơi(선생님)' 하고 부르며 점을 청하는 대화 구도입니다.", "손님은 자신을 'con(저)'이라고 낮추어 부릅니다 — 윗사람 앞에서 쓰는 호칭 짝 thầy ↔ con."],
+      points: [["새해 풍습", ["- xin quẻ / gieo quẻ: 점괘를 뽑아 한 해 운을 봄", "- hái lộc: 새해 첫날 나뭇가지(복)를 꺾어 집에 가져옴", "- 설 첫 방문자(xông đất)가 그해 운을 정한다는 믿음"]], ["노래 속 소망", ["- 돈 · 사랑 · 건강 — 한 해의 소원 목록"]]],
+      korea: ["- 한국의 신년 운세 · 토정비결 · 부적과 비교", "- 한국 설날 첫 손님 · 복조리 풍습과 비교"],
+      qs: ["? 새해에 나는 어떤 점괘를 받고 싶나요? 베트남어로 한 가지 소원을 말해 봅시다.", "? 점을 보는 문화는 왜 사라지지 않을까요?"],
+      vocab: ["gieo quẻ - 점괘를 뽑다", "thầy bói - 점쟁이", "đầu năm - 연초", "hái lộc - 새해 복가지 꺾기", "may mắn - 행운", "cầu nguyện - 기원하다"],
+      sum: "Gieo Quẻ를 통해 설 무렵 점괘 · 복 빌기 풍습과, thầy ↔ con 호칭으로 드러나는 윗사람 앞 화법을 보았습니다." },
+    { t: "Kén Cá Chọn Canh", a: "Hòa Minzy", y: 2024, theme: "설과 결혼 압박 — 속담 '물고기 고르고 국 고르기'",
+      goals: ["속담 kén cá chọn canh(까다롭게 고르다)의 뜻과 쓰임을 안다", "설 명절의 '결혼 언제 하니?' 문화와 ế(짝 없는)라는 말을 이해한다", "노래가 속담에 새 뜻을 입히는 방식을 본다"],
+      bg: ["2024년 2월 5일, 설을 앞두고 발표된 민속풍 곡입니다.", "제목은 '이것저것 까다롭게 고른다'는 속담으로, 노래는 '까다로운 게 아니라 맞는 사람을 기다리는 것'이라는 뜻으로 바꿉니다.", "봄 · 설 분위기와 민속 장면, 화려한 전통풍 의상이 나옵니다."],
+      voice: ["여성 화자가 '나는 까다로운 게 아니라 너(anh)를 기다리는 중'이라고 말하는 구도입니다.", "설에 혼자인 젊은 여성의 시선 — 주변 어른들의 질문에 답하는 듯한 말투입니다."],
+      points: [["속담과 설", ["- kén cá chọn canh: 생선 고르고 국 고르기 = 까다롭게 고르기", "- ế: (혼기가 지나) 짝이 없음 — 요즘은 농담처럼도 씀", "- 설 가족 모임의 단골 질문: 결혼 · 취업 · 월급"]], ["속담 노래", ["- 속담을 제목으로 삼아 뜻을 바꾸는 것은 Hòa Minzy 민속풍 곡의 특징"]]],
+      korea: ["- 한국 명절 잔소리('결혼은 언제?')와 비교", "- 한국 속담 '고르고 고르다 뒤웅박 고른다'와 비교"],
+      qs: ["? 명절에 듣기 싫은 질문을 베트남어로 바꿔 말해 본다면?", "? '까다롭다'와 '신중하다'는 어떻게 다를까요?"],
+      vocab: ["kén cá chọn canh - 까다롭게 고르다(속담)", "ế - 짝이 없다", "tục ngữ / thành ngữ - 속담 / 관용어", "Tết - 설", "duyên - 인연", "chờ đợi - 기다리다"],
+      sum: "Kén Cá Chọn Canh을 통해 속담과, 설 명절의 결혼 압박 문화 · ế라는 말을 보았습니다." },
+    { t: "Đi Về Nhà", a: "Đen, JustaTee", y: 2020, theme: "설 귀향 — '집으로 가는 길'",
+      goals: ["설(Tết)에 고향으로 돌아가는 귀향 문화를 안다", "남부 bánh tét와 북부 bánh chưng, 설 꽃 시장을 비교한다", "브랜드가 만든 설 MV의 특징을 살펴본다"],
+      bg: ["2020년 12월 18일 발표. 혼다 베트남(Honda Việt Nam)의 2021년 설 캠페인으로 만들어졌습니다.", "MV는 도시에서 일하던 자식이 오토바이를 타고 고향 집으로 돌아가 늦잠을 자고, 어머니와 꽃 시장에 가고, 동생들과 노는 모습을 담았습니다.", "떠날 때 부모가 오토바이에 묶어 주는 원통형 떡은 남부식 bánh tét입니다."],
+      voice: ["두 남성 래퍼가 '집 떠난 자식'의 입장에서 부모와 집을 향해 말하는 구도입니다.", "nhà(집)가 반복되며 성공해도 실패해도 돌아갈 곳이라는 뜻을 만듭니다."],
+      points: [["설 귀향과 음식", ["- 대도시 → 고향 대이동, 오토바이 귀향 행렬", "- bánh chưng(북부, 네모) / bánh tét(남부, 원통)", "- 설 꽃: 북부 복숭아꽃(hoa đào), 남부 노란 매화(hoa mai), 금귤 나무, 노란 국화"]], ["브랜드 설 MV", ["- 설 무렵 기업이 가수와 MV를 만드는 것이 하나의 '장르'가 됨(13 · 14주차와 연결)"]]],
+      korea: ["- 한국 귀성길 · 명절 대이동과 비교", "- 떡국 · 송편과 bánh chưng 비교"],
+      qs: ["? 나에게 '집'은 어떤 곳인가요? 베트남어 한 문장으로.", "? 기업이 만든 노래도 문화가 될 수 있을까요?"],
+      vocab: ["về quê - 고향에 가다", "đoàn tụ - (가족이) 다시 모이다", "bánh chưng / bánh tét - 설 찹쌀떡(북부 / 남부)", "chợ hoa - 꽃 시장", "hoa mai / hoa đào - 노란 매화 / 복숭아꽃", "xe máy - 오토바이"],
+      sum: "Đi Về Nhà를 통해 설 귀향과 남북의 설 음식 · 꽃 문화, 그리고 기업 설 MV라는 현상을 보았습니다." },
+    { t: "Mang Tiền Về Cho Mẹ", a: "Đen, Nguyên Thảo", y: 2021, theme: "효와 돈 — 도시로 간 자식들",
+      goals: ["돈을 벌어 고향 부모에게 보내는 문화를 이해한다", "ạ · con · mẹ로 드러나는 부모 앞 존댓말을 익힌다", "노래를 둘러싼 칭찬과 비판을 함께 읽는다"],
+      bg: ["2021년 12월 29일 발표(혼다 캠페인). Đen이 여러 직업의 인물 5명을 연기하며 집 떠나 일하는 자식들의 고민을 보여 줍니다.", "곡은 어머니와의 전화 통화로 시작하고, 'tiền(돈)'이 들어간 말 tiền vệ · tiền lệ · tiền đề · tiền tệ로 말장난을 합니다.", "공개 직후 큰 사랑을 받았지만, '자식에게 돈을 벌어 오라는 압박을 미화한다'는 비판 글도 나왔습니다."],
+      voice: ["아들(con)과 어머니(mẹ)가 주고받는 구도 — 남성 래퍼와 여성 가수가 자식 · 어머니의 목소리를 나눠 맡습니다.", "아들은 문장 끝에 ạ를 붙여 어머니께 공손하게 말합니다."],
+      points: [["효(hiếu)와 송금", ["- 도시 · 해외로 일하러 간 자식이 집에 돈을 보내는 문화", "- '돈보다 걱정을 들고 오지 마라'는 노래의 메시지"]], ["말장난", ["- tiền vệ(미드필더) · tiền lệ(전례) · tiền đề(전제) · tiền tệ(화폐): 같은 tiền으로 시작하는 말"]]],
+      korea: ["- 한국의 효도 · 용돈 드리기 문화와 비교", "- 부모 앞 존댓말: '-요/-습니다' ↔ ạ"],
+      qs: ["? 부모님께 '돈' 말고 가져가고 싶은 것은?", "? 이 노래는 효를 칭찬하는 걸까요, 압박하는 걸까요?"],
+      vocab: ["mang về - 가지고 돌아가다", "tiền - 돈", "hiếu thảo - 효성스럽다", "ạ - (문장 끝) 공손한 말끝", "lo lắng - 걱정하다", "xa nhà - 집을 떠나 있다"],
+      sum: "Mang Tiền Về Cho Mẹ를 통해 효와 송금 문화, 부모 앞 존댓말 ạ, 그리고 한 노래를 둘러싼 서로 다른 해석을 보았습니다." },
+    { t: "Hòa Nhịp Giáng Sinh", a: "Min", y: 2019, theme: "베트남의 크리스마스와 기업 — Vincom 협업",
+      goals: ["베트남에서 크리스마스를 보내는 모습을 안다", "Vincom과 모기업 빈그룹(Vingroup)으로 베트남 기업 유형을 살펴본다", "브랜드 × 가수 협업 MV의 구조를 이해한다"],
+      bg: ["2019년 겨울 발표. 작곡가 Khắc Hưng과 가수 Min이 쇼핑몰 체인 Vincom의 크리스마스 캠페인 「Hòa nhịp đón Giáng sinh – Lung linh mùa lễ hội」에 맞춰 만든 노래입니다.", "캠페인은 전국 73개 Vincom 쇼핑몰에서 열렸고, 지구 · 환경을 위한 메시지를 함께 담았습니다.", "Khắc Hưng은 '서양 사람에게 크리스마스는 베트남 사람의 설처럼 가장 큰 명절'이라며 모두가 모이는 따뜻함을 노래했다고 밝혔습니다."],
+      voice: ["특정 연인이 아니라 '모두 함께'를 부르는 열린 화자 — 광고 노래의 전형적인 구도입니다.", "제목 hòa nhịp = 박자를 맞추다(함께 어울리다)."],
+      points: [["베트남의 크리스마스", ["- 종교 명절이자 젊은 층의 '사진 찍는 날'", "- 하노이 대성당 · 쇼핑몰 대형 트리 · 크리스마스 거리"]], ["베트남 기업의 종류", ["- 민간 대기업 그룹(tập đoàn tư nhân): 빈그룹 — 부동산(Vinhomes) · 쇼핑몰(Vincom) · 자동차(VinFast) · 병원(Vinmec) · 학교(Vinschool)", "- 국영 기업(doanh nghiệp nhà nước): 비엣텔(Viettel) · 베트남항공 등", "- 외국 기업 · 합작: 혼다 베트남 등(12 · 13주차 설 MV)"]]],
+      korea: ["- 한국 대기업 그룹(삼성 · 현대 등)과 빈그룹의 사업 구성 비교", "- 한국 백화점 크리스마스 장식 · 캐럴 광고와 비교"],
+      qs: ["? 기업 광고 노래가 '진짜 명절 노래'가 될 수 있을까요?", "? 베트남 기업 하나를 골라 어떤 사업을 하는지 조사해 봅시다."],
+      vocab: ["Giáng sinh / Noel - 크리스마스", "tập đoàn - (기업) 그룹", "trung tâm thương mại - 쇼핑몰", "thương hiệu - 브랜드", "doanh nghiệp nhà nước - 국영 기업", "hòa nhịp - 박자를 맞추다 · 어울리다"],
+      sum: "Hòa Nhịp Giáng Sinh을 통해 베트남의 크리스마스와, 빈그룹 · 국영 기업 · 외국 기업으로 나뉘는 베트남 기업 지형을 보았습니다." },
+    { t: "Ghen Cô Vy", a: "Khắc Hưng, Min, Erik", y: 2020, theme: "공익 캠페인과 SNS — 손 씻기 노래",
+      goals: ["코로나19 초기 베트남 보건 캠페인 노래가 세계로 퍼진 과정을 안다", "'Cô Vy'라는 의인화 말장난을 이해한다", "노래 · 춤 챌린지를 활용한 공공 캠페인 문화를 살펴본다"],
+      bg: ["2020년 2월, 보건부 산하 직업 · 환경 보건 연구소가 기획하고 Khắc Hưng · Min · Erik이 2017년 히트곡 「Ghen」의 가사를 바꿔 만들었습니다.", "안무가 Quang Đăng이 손 씻기 6단계를 춤으로 만든 '손 씻기 춤'이 TikTok에서 퍼졌고, UNICEF와 해외 방송에서도 소개되었습니다.", "4월에는 영어판도 나왔습니다."],
+      voice: ["바이러스를 'Cô Vy(비 아가씨)'라는 여성처럼 의인화해 '질투(ghen)'의 대상으로 만든 말장난 구도입니다.", "원곡 「Ghen」은 남녀 연인의 질투 노래 — 같은 남녀 듀엣을 공익 메시지로 바꾸었습니다."],
+      points: [["공익 캠페인 문화", ["- 정부 · 기관이 대중가요 가수와 손잡고 노래로 정책을 알림", "- nhạc chế(가사 바꾼 노래)와 춤 챌린지"]], ["말장난", ["- Cô Vy ≈ Covi(d): 사람 이름처럼 들리게 만든 별명", "- cô: 젊은 여성 · 선생님을 부르는 호칭"]]],
+      korea: ["- 한국 공익 캠페인 송 · 손 씻기 노래와 비교", "- 한국 '챌린지' 문화와 비교"],
+      qs: ["? 한국의 공익 메시지를 베트남어 노래 한 줄로 만든다면?", "? 무거운 메시지를 가볍게 전하는 방식의 장점과 단점은?"],
+      vocab: ["rửa tay - 손을 씻다", "phòng dịch - 전염병을 막다", "Bộ Y tế - 보건부", "lan tỏa - 널리 퍼지다", "thử thách - 챌린지 · 도전", "ghen - 질투하다"],
+      sum: "Ghen Cô Vy를 통해 노래와 SNS 춤으로 정책을 알리는 베트남 공익 캠페인 문화와, 호칭을 이용한 의인화 말장난을 보았습니다. 한 학기 동안 본 15곡의 문화 요소를 정리해 기말 발표를 준비합니다." }
+  ];
+  function findSongByTitle(t) {
+    const key = VocabEngine.toneless(String(t).replace(/\(.*?\)/g, "").trim());
+    return songsInListOrder().find(s => VocabEngine.toneless(String(s.title || "").replace(/\(.*?\)/g, "").trim()) === key) || null;
+  }
+  function cultureFor(song, n) {
+    if (song) { const key = VocabEngine.toneless(String(song.title || "").replace(/\(.*?\)/g, "").trim()); const hit = CULTURE_SONGS.find(x => VocabEngine.toneless(x.t.replace(/\(.*?\)/g, "").trim()) === key); if (hit) return hit; }
+    return null;
+  }
+  function buildCultureLesson(entry, song, n) {
+    const lyr = song ? Repo.getLyrics(song.id) : [];
+    const pr = pronounReport(lyr);
+    if (!entry) {   // 조사 목록에 없는 곡: 가사 속 호칭으로 화자 · 청자를 보는 기본 틀
+      const t = song ? song.title : n + "주차";
+      return { title: n + "주차 · " + t + " — 노래로 보는 베트남 문화", song_id: song ? song.id : null, song_intro: song ? "'" + song.title + "' — " + (song.artist || "") : "",
+        goals: ["'" + t + "'의 화자와 청자가 누구인지 가사의 호칭으로 짐작한다", "곡과 MV에 나오는 장소 · 물건 · 풍습을 찾는다", "한국 문화와 비교해 말한다"].join("\n"),
+        vocab: "", pron_notes: "", summary: "'" + t + "'의 화자 · 청자 관계와 문화 요소를 함께 찾아보았습니다.",
+        slides: [slideK("goals"), slideK("song"), slideK("listen"), slideC("화자와 청자", (pr.length ? "## 가사 속 호칭\n" + pr.join("\n") + "\n" : "") + "? 누가 누구에게 말하고 있나요? 둘의 나이 · 성별 · 관계는?"),
+          slideC("문화 찾기", "- MV에 나오는 장소 · 옷 · 음식 · 행사를 적어 봅시다.\n? 그중 한국에도 비슷한 것이 있나요?"), slideK("translation"), slideK("summary"), slideK("board")],
+        quiz: [], ok: !!song, note: song ? "조사 목록에 없는 곡 — 기본 틀" : "곡 없음" };
+    }
+    const bullets = (arr) => arr.join("\n");
+    const voiceBody = "## 누가 누구에게?\n" + entry.voice.map(x => "- " + x).join("\n") + (pr.length ? "\n## 가사 속 호칭(앱의 가사에서 센 횟수)\n" + pr.join("\n") : "");
+    const slides = [slideK("goals"), song ? slideK("song") : slideC("오늘의 노래", "## " + entry.t + " — " + entry.a + " (" + entry.y + ")\n" + entry.theme),
+      song ? slideK("listen") : null,
+      slideC("작품과 MV 배경", entry.bg.map(x => "- " + x).join("\n")),
+      slideC("화자와 청자 — 남녀 구성", voiceBody)]
+      .concat(entry.points.map(([h, arr]) => slideC("문화 포인트 · " + h, bullets(arr))),
+        [slideC("한국과 비교", bullets(entry.korea)), lyr.length ? slideK("translation") : null, slideK("vocab"), slideC("생각해 볼 질문", bullets(entry.qs)), slideK("summary"), slideK("board")]).filter(Boolean);
+    const quiz = entry.vocab.slice(0, 4).map((v, i) => {
+      const [w, m] = v.split(" - "), q = choiceQ(m, entry.vocab.map(x => x.split(" - ")[1]), i);
+      return q ? { qtype: "meaning", prompt: "'" + w + "'의 뜻은?", options: q.options, answer: q.answer, explanation: entry.t + " — " + entry.theme } : null;
+    }).filter(Boolean);
+    return { title: n + "주차 · " + entry.t + " — " + entry.theme, song_id: song ? song.id : null,
+      song_intro: entry.t + " — " + entry.a + " (" + entry.y + ")\n" + entry.bg.join(" "),
+      goals: entry.goals.join("\n"), vocab: entry.vocab.join("\n"), pron_notes: entry.vocab.map(v => toneLine(v.split(" - ")[0].split(" / ")[0])).join("\n"),
+      summary: entry.sum, slides, quiz, ok: true, note: song ? "앱의 곡과 연결됨" + (lyr.length ? " · 가사 " + lyr.length + "줄" : " · 가사 없음") : "앱에 이 곡이 없음 — [URL으로 곡 추가하기] 후 [노래 넣기]" };
+  }
+
+  // ---------- 과목 전체 계획 · 적용 ----------
+  function planCourseLessons(c) {
+    const kind = courseKind(c), weeks = Math.min(15, c.weeks_count || 15), list = songsInListOrder(), out = [];
+    const taught = new Set();
+    for (let n = 1; n <= weeks; n++) {
+      if (kind === "culture") {
+        const entry = CULTURE_SONGS[n - 1], song = entry ? findSongByTitle(entry.t) : null;
+        out.push({ n, song, label: entry ? entry.t + " — " + entry.a : "(목록 없음)", lesson: buildCultureLesson(entry, song, n) });
+      } else {
+        const song = list[(kind === "grammar" ? 15 : 0) + n - 1];
+        if (!song) { out.push({ n, song: null, label: "(곡 목록에 " + ((kind === "grammar" ? 15 : 0) + n) + "번째 곡이 없음)", lesson: null }); continue; }
+        const lesson = kind === "grammar" ? buildGrammarLesson(song, n, taught) : buildVocabLesson(song, n);
+        if (lesson.picks) lesson.picks.slice(0, 1).forEach(id => taught.add(id));
+        out.push({ n, song, label: ((kind === "grammar" ? 15 : 0) + n) + "번째 곡 · " + song.title + " — " + (song.artist || ""), lesson });
+      }
+    }
+    return { kind, rows: out };
+  }
+  function buildLessonFor(c, n, song) {   // 주차 편집의 [이 노래로 강의자료 만들기]
+    const kind = courseKind(c);
+    if (kind === "culture") return buildCultureLesson(cultureFor(song, n) || (!song ? CULTURE_SONGS[n - 1] : null), song, n);
+    if (!song) song = songsInListOrder()[(kind === "grammar" ? 15 : 0) + n - 1] || null;   // 아직 곡이 없으면 수업 계획의 곡
+    if (!song) return null;
+    return kind === "grammar" ? buildGrammarLesson(song, n, new Set()) : buildVocabLesson(song, n);
+  }
+  function lessonRow(cid, n, L) {
+    return { class_id: cid, week_no: n, title: L.title.slice(0, 120), song_id: L.song_id || null, goals: (L.goals || "").slice(0, 2000) || null, song_intro: (L.song_intro || "").slice(0, 3000) || null,
+      vocab: (L.vocab || "").slice(0, 4000) || null, pron_notes: (L.pron_notes || "").slice(0, 4000) || null, summary: (L.summary || "").slice(0, 3000) || null,
+      slides: (L.slides || []).slice(0, 40), updated_at: new Date().toISOString() };
+  }
+  async function saveLessonQuiz(cid, n, L) {
+    if (!L.quiz || !L.quiz.length) return 0;
+    const have = (await Server.quizAdmin(cid, n)) || [];
+    if (have.length) return -1;   // 교수자가 만든 문제가 있으면 건드리지 않는다
+    await Server.quizSave(cid, n, L.quiz.map(q => Object.assign({ id: newId(), points: 1 }, q)));
+    return L.quiz.length;
+  }
+  function openCourseBuilder(c, done) {
+    const plan = planCourseLessons(c);
+    const over = el("input", { type: "checkbox" }); over.checked = true;
+    const withQuiz = el("input", { type: "checkbox" }); withQuiz.checked = true;
+    const msg = el("p", { class: "small", role: "status" });
+    const go = el("button", { type: "button", class: "primary", text: plan.rows.length + "주 강의자료 만들기" });
+    const close = el("button", { type: "button", class: "small-btn", text: "닫기" });
+    const how = { vocab: "곡 목록의 1~15번째 곡을 1~15주차에 넣고, 각 곡의 가사에서 핵심 어휘 · 예문 · 성조 · 퀴즈 초안을 만듭니다.",
+      grammar: "곡 목록의 16~30번째 곡을 1~15주차에 넣고, 각 곡의 가사에서 문법 표지를 찾아 설명 · 가사 예문 · 빈칸 퀴즈 초안을 만듭니다(앞 주차에서 다룬 문법은 되도록 겹치지 않게).",
+      culture: "문화 요소가 담긴 15곡(아래 목록)으로 작품 배경 · 화자와 청자(남녀 구성) · 문화 포인트 · 한국과 비교 · 토론 질문 슬라이드를 만듭니다. 앱에 없는 곡은 [URL으로 곡 추가하기] 뒤 [노래 넣기]로 연결하세요." }[plan.kind];
+    const rows = plan.rows.map(x => el("tr", null, [el("td", { class: "num", text: String(x.n) }), el("td", { lang: "vi", text: x.label }),
+      el("td", null, [el("span", { class: "tag" + (x.lesson && x.lesson.ok ? " ok" : ""), text: x.lesson ? x.lesson.note : "만들 수 없음" })]),
+      el("td", { lang: "vi", class: "small", text: x.lesson ? x.lesson.title : "" })]));
+    const dlg = el("dialog", { class: "sp-dlg cb-dlg", "aria-label": "강의자료 만들기" }, [
+      el("div", { class: "sp-head" }, [el("h3", { text: c.name + " — " + plan.rows.length + "주 강의자료 만들기 (" + KIND_NAME[plan.kind] + ")" }), close]),
+      el("p", { class: "sp-hint", text: how }),
+      el("div", { class: "tbl-wrap cb-tbl" }, [el("table", { class: "qz-table" }, [el("thead", null, [el("tr", null, ["주", "노래", "상태", "강의 제목"].map(h => el("th", { text: h })))]), el("tbody", null, rows)])]),
+      el("label", { class: "check" }, [over, el("span", { text: " 이미 작성한 주차도 새로 만들기 (제목 · 목표 · 어휘 · 발음 · 정리 · 슬라이드 · 대표 곡을 바꿉니다. 게시 여부 · 녹음 과제 · 함께 들을 노래는 그대로)" })]),
+      el("label", { class: "check" }, [withQuiz, el("span", { text: " 확인 퀴즈 초안도 만들기 (문제가 아직 없는 주차만 · 비공개)" })]),
+      el("div", { class: "row-actions" }, [go]), msg]);
+    close.addEventListener("click", () => dlg.close());
+    dlg.addEventListener("close", () => dlg.remove());
+    go.addEventListener("click", async () => {
+      go.disabled = true; over.disabled = true; withQuiz.disabled = true;
+      let made = 0, skipped = 0, quizzes = 0, quizKept = 0; const fails = [];
+      try {
+        const have = new Map((await Server.courseWeeks(c.id)).map(r => [r.week_no, r]));
+        for (const x of plan.rows) {
+          if (!x.lesson) { skipped++; continue; }
+          const cur = have.get(x.n);
+          if (cur && cur.title && !over.checked) { skipped++; continue; }
+          msg.textContent = x.n + "주차 만드는 중… (" + made + "/" + plan.rows.length + ")";
+          try {
+            await Server.saveCourseWeek(lessonRow(c.id, x.n, x.lesson)); made++;
+            if (withQuiz.checked) { const q = await saveLessonQuiz(c.id, x.n, x.lesson); if (q > 0) quizzes++; else if (q < 0) quizKept++; }
+          } catch (e) { fails.push(x.n + "주차: " + (e.message || e)); }
+        }
+        msg.textContent = made + "개 주차의 강의자료를 만들었습니다" + (quizzes ? " · 퀴즈 초안 " + quizzes + "주" : "") + (quizKept ? " · 이미 문제가 있던 " + quizKept + "주는 퀴즈를 그대로 둠" : "") + (skipped ? " · 건너뜀 " + skipped + "주" : "") + "." + (fails.length ? " 실패: " + fails.join(" / ") : " 각 주차 [발표]로 바로 수업할 수 있습니다(아직 비공개).");
+        if (done) done();
+      } catch (e) { msg.textContent = "만들지 못했습니다: " + (e.message || e); }
+      go.disabled = false; over.disabled = false; withQuiz.disabled = false; go.textContent = "다시 만들기";
+    });
+    document.body.appendChild(dlg); dlg.showModal();
+  }
+  // 슬라이드 · 강의 페이지용 서식: ## 소제목 · - 목록 · > 베트남어 || 한국어 · ? 질문 · **강조**
+  function richNodes(text, pfx) {
+    const out = []; let list = null;
+    const inline = (s) => { const parts = String(s).split(/\*\*(.+?)\*\*/g); return parts.map((p, i) => i % 2 ? el("b", { class: pfx + "-em", text: p }) : document.createTextNode(p)); };
+    String(text || "").split(/\n/).forEach(raw => {
+      const line = raw.trim(); if (!line) { list = null; return; }
+      if (line.startsWith("- ")) { if (!list) { list = el("ul", { class: pfx + "-ul" }); out.push(list); } list.appendChild(el("li", null, inline(line.slice(2)))); return; }
+      list = null;
+      if (line.startsWith("## ")) out.push(el("h3", { class: pfx + "-h3" }, inline(line.slice(3))));
+      else if (line.startsWith("> ")) { const [vi, ko] = line.slice(2).split(" || "); out.push(el("div", { class: pfx + "-ex" }, [el("span", { class: "vi", lang: "vi" }, inline(vi)), ko ? el("span", { class: "ko", text: ko }) : null])); }
+      else if (line.startsWith("? ")) out.push(el("p", { class: pfx + "-q" }, inline(line.slice(2))));
+      else out.push(el("p", { class: pfx + "-p" }, inline(line)));
+    });
+    return out;
+  }
+  /* ----- 24단계: 노래 고르기 창(버튼으로 넣기 · 바꾸기) · 주차 노래 여러 곡(대표 곡 + 함께 들을 노래) ----- */
+  let extraSongsOK = null;   // 서버에 class_weeks.extra_songs 칸이 있는가(24단계 SQL). null = 아직 모름
+  function weekSongIds(r) {
+    const extra = Array.isArray(r && r.extra_songs) ? r.extra_songs.map(Number).filter(Boolean) : [];
+    return [r && r.song_id ? Number(r.song_id) : null].concat(extra).filter((v, i, a) => v && a.indexOf(v) === i);
+  }
+  function pickableSongs() {
+    return Repo.getSongs().filter(s => !s.deletedAt).slice()
+      .sort((a, b) => (b.status === "ready") - (a.status === "ready") || (a.chartRank || 999) - (b.chartRank || 999) || a.id - b.id);
+  }
+  // opts: { title, hint, have:[곡 번호], actionText, onPick(song) → Promise(성공하면 창을 닫음) }
+  function openSongPicker(opts) {
+    const have = new Set((opts.have || []).map(Number));
+    const all = pickableSongs();
+    const q = el("input", { type: "search", class: "sp-q", placeholder: "곡명 · 가수로 찾기", "aria-label": "곡 찾기" });
+    const onlyReady = el("input", { type: "checkbox" }); onlyReady.checked = true;
+    const list = el("ul", { class: "sp-list" }), cnt = el("span", { class: "small muted" }), msg = el("p", { class: "small", role: "status" });
+    const close = el("button", { type: "button", class: "small-btn", text: "닫기" });
+    const dlg = el("dialog", { class: "sp-dlg", "aria-label": opts.title || "노래 고르기" }, [
+      el("div", { class: "sp-head" }, [el("h3", { text: opts.title || "노래 고르기" }), close]),
+      opts.hint ? el("p", { class: "sp-hint" }, [el("b", { text: "이 주차 노래(수업 계획): " }), el("span", { lang: "vi", text: opts.hint })]) : null,
+      el("div", { class: "sp-tools" }, [q, el("label", { class: "check" }, [onlyReady, el("span", { text: " 가사 있는 곡만" })]), cnt]), msg, list]);
+    function draw() {
+      const qq = q.value.trim().toLowerCase();
+      const found = all.filter(s => (!onlyReady.checked || s.status === "ready") && (!qq || (s.title + " " + (s.artist || "")).toLowerCase().includes(qq)));
+      cnt.textContent = found.length + "곡" + (found.length > 80 ? " (앞 80곡 표시 — 검색으로 좁혀 주세요)" : "");
+      list.replaceChildren(...found.slice(0, 80).map(s => {
+        const inIt = have.has(s.id);
+        const b = el("button", { type: "button", class: "small-btn" + (inIt ? "" : " primary"), text: inIt ? "들어 있음" : (opts.actionText || "넣기"), "aria-label": s.title + " " + (opts.actionText || "넣기") });
+        b.disabled = inIt;
+        b.addEventListener("click", async () => {
+          b.disabled = true; msg.textContent = "저장하는 중…";
+          try { await opts.onPick(s); dlg.close(); }
+          catch (e) { b.disabled = false; msg.textContent = "넣지 못했습니다: " + (e.message || e); }
+        });
+        return el("li", { class: "sp-row" + (inIt ? " on" : "") }, [
+          el("span", { class: "sp-t" }, [el("b", { lang: "vi", text: s.title }), el("span", { class: "muted", lang: "vi", text: s.artist || "" })]),
+          el("span", { class: "tag" + (s.status === "ready" ? " ok" : ""), text: s.status === "ready" ? "가사 " + (s.lineCount || Repo.getLyrics(s.id).length) + "줄" : "준비 중" }),
+          s.chartRank ? el("span", { class: "small muted", text: "차트 " + s.chartRank + "위" }) : el("span"), b]);
+      }));
+    }
+    q.addEventListener("input", draw); onlyReady.addEventListener("change", draw);
+    close.addEventListener("click", () => dlg.close());
+    dlg.addEventListener("close", () => dlg.remove());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    document.body.appendChild(dlg); draw(); dlg.showModal(); q.focus();
+  }
+  // 주차의 곡만 저장(다른 칸은 건드리지 않음). extra_songs 칸이 없으면 대표 곡만 저장하고 알린다.
+  async function saveWeekSongs(cid, n, songId, extra) {
+    const row = { class_id: cid, week_no: n, song_id: songId || null, updated_at: new Date().toISOString() };
+    if (extraSongsOK !== false) row.extra_songs = (extra || []).filter(x => x && x !== songId);
+    try { await Server.saveCourseWeek(row); if ("extra_songs" in row) extraSongsOK = true; return { extraSaved: "extra_songs" in row, needSql: !("extra_songs" in row) && (extra || []).length > 0 }; }
+    catch (e) {
+      if (!/extra_songs/.test(String(e.message || e))) throw e;
+      extraSongsOK = false; delete row.extra_songs; await Server.saveCourseWeek(row);
+      return { extraSaved: false, needSql: (extra || []).length > 0 };
+    }
+  }
+  const NEED_SQL_MSG = "대표 곡만 저장했습니다. '함께 들을 노래'를 쓰려면 Supabase에서 supabase_24단계_주차노래.sql을 한 번 실행해 주세요.";
   /* ----- 17단계: 교과목(반) 정보 · 주차별 강의 ----- */
   const TERMS = ["", "1학기", "2학기", "여름학기", "겨울학기"];
   function courseLabel(c) { return [c.year ? c.year + "년" : "", c.term || ""].filter(Boolean).join(" ") ; }
@@ -8293,9 +8855,35 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       } catch (e) { msg.textContent = "가져오지 못했습니다: " + e.message; }
       copy.disabled = false;
     });
+    // 24단계: 카드에서 바로 노래 넣기 · 바꾸기 · 빼기
+    function weekSongBlock(n, r) {
+      const ids = weekSongIds(r), main = ids[0] ? Repo.getSong(ids[0]) : null;
+      const b = (t, f, cls, lab) => { const x = el("button", { type: "button", class: "small-btn" + (cls ? " " + cls : ""), text: t, "aria-label": n + "주차 " + (lab || t) }); x.addEventListener("click", f); return x; };
+      const put = (slot) => openSongPicker({ title: n + "주차 " + (slot === 0 ? "대표 곡" : "함께 들을 노래"), hint: weekHint(c, n), have: ids,
+        actionText: slot === 0 && ids.length ? "이 곡으로" : "넣기",
+        onPick: async (song) => {
+          const next = ids.slice(); if (slot === 0) { if (next.length) next[0] = song.id; else next.push(song.id); } else { if (next.length >= 6) throw new Error("한 주에 최대 6곡까지 넣을 수 있습니다."); next.push(song.id); }
+          if (slot === 1 && extraSongsOK === false) throw new Error("'함께 들을 노래'는 아직 쓸 수 없습니다. Supabase에서 supabase_24단계_주차노래.sql을 한 번 실행해 주세요.");
+          const res = await saveWeekSongs(cid, n, next[0], next.slice(1));
+          msg.textContent = res.needSql && slot === 1 ? "'" + song.title + "'은(는) 저장되지 않았습니다. " + NEED_SQL_MSG : n + "주차에 '" + song.title + "'을(를) 넣었습니다." + (res.needSql ? " " + NEED_SQL_MSG : ""); draw();
+        } });
+      const out = async () => {
+        if (!main || !window.confirm(n + "주차에서 '" + main.title + "'을(를) 뺄까요?" + (ids.length > 1 ? "\n(다음 곡이 대표 곡이 됩니다)" : ""))) return;
+        try { const rest = ids.slice(1); await saveWeekSongs(cid, n, rest[0] || null, rest.slice(1)); msg.textContent = n + "주차에서 '" + main.title + "'을(를) 뺐습니다."; draw(); }
+        catch (e) { msg.textContent = "빼지 못했습니다: " + e.message; }
+      };
+      return el("div", { class: "cw-songs" }, [
+        el("p", { class: "cw-song", lang: "vi", text: main ? "♪ " + main.title + " — " + main.artist : "곡 미지정" }),
+        ids.length > 1 ? el("p", { class: "small muted", text: "+ 함께 들을 노래 " + (ids.length - 1) + "곡" }) : null,
+        el("div", { class: "cw-song-acts" }, ids.length ? [b("바꾸기", () => put(0), "", "대표 곡 바꾸기"), b("＋ 추가", () => put(1), "", "함께 들을 노래 추가"), b("빼기", out, "danger", "대표 곡 빼기")]
+          : [b("♪ 노래 넣기", () => put(0), "primary")])]);
+    }
+    const buildBtn = el("button", { type: "button", class: "primary", text: "♪ " + Math.min(15, c.weeks_count || 15) + "주 강의자료 만들기 (" + KIND_NAME[courseKind(c)] + ")" });
+    buildBtn.addEventListener("click", () => openCourseBuilder(c, () => draw()));
     setView([back, el("p", { class: "kicker", text: (courseLabel(c) || "교과목") + " · " + (c.weeks_count || 15) + "주" }), el("h2", { text: c.name + " — 주차별 강의" }),
       el("p", { class: "small muted", text: "주차마다 강의 제목 · 학습 목표 · 노래(185곡 중 선택) · 핵심 어휘 · 발음 · 성조 설명을 정하고 [게시]하면 수강생에게 보입니다." }),
-      el("div", { class: "row-actions" }, [el("a", { class: "btn primary", href: "#/course/" + cid + "/dash", text: "교과목 대시보드" }), copy]), msg, box], "lectures");
+      el("p", { class: "small muted", text: "한 주에 노래 한 곡으로 수업합니다. [강의자료 만들기]를 누르면 15주의 강의 · 발표 슬라이드 · 퀴즈 초안이 한 번에 만들어지고, 각 주차 [발표]로 바로 수업할 수 있습니다." }),
+      el("div", { class: "row-actions" }, [buildBtn, el("a", { class: "btn", href: "#/course/" + cid + "/dash", text: "교과목 대시보드" }), copy]), msg, box], "lectures");
     async function draw() {
       let rows = [], qsum = [];
       try { [rows, qsum] = await Promise.all([Server.courseWeeks(cid), Server.quizCourseSummary(cid).catch(() => [])]); } catch (e) { fill(box, el("p", { class: "bad", text: "불러오지 못했습니다: " + e.message })); return; }
@@ -8305,7 +8893,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         return el("article", { class: "card cw-card" + (r.published ? " is-pub" : "") }, [
           el("div", { class: "st-head" }, [el("span", { class: "st-n", text: String(n) }), el("span", { class: "st-t" }, [el("span", { class: "wk-no", text: n + "주차" }), el("span", { class: "cw-state " + (r.published ? "on" : "off"), text: r.published ? "게시됨" : "비공개" })]), stepIco(n)]),
           el("p", { class: "cw-title", text: r.title || "(강의 제목 없음)" }),
-          el("p", { class: "cw-song", lang: "vi", text: s ? "♪ " + s.title + " — " + s.artist : "곡 미지정" }),
+          weekSongBlock(n, r),
           qby.get(n) ? el("p", { class: "cw-quiz" }, [el("span", { text: "퀴즈 " + qby.get(n).questions + "문항" + (qby.get(n).published ? "" : " (비공개)") + " · 제출 " + qby.get(n).submitted + "/" + qby.get(n).members + "명" + (qby.get(n).avg_pct != null ? " · 평균 " + qby.get(n).avg_pct + "%" : "") + (qby.get(n).review ? " · 채점 대기 " + qby.get(n).review : "") }),
             el("a", { href: "#/course/" + cid + "/week/" + n + "/quiz", text: "결과" })]) : null,
           r.rec_enabled ? el("p", { class: "cw-quiz" }, [el("span", { text: "녹음 과제" + (r.rec_due ? " · 마감 " + fmtWhen(r.rec_due) : "") }), el("a", { href: "#/course/" + cid + "/week/" + n + "/rec", text: "녹음" })]) : null,
@@ -8326,25 +8914,46 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       try { r = (await Server.courseWeek(cid, n))[0] || {}; } catch (e) { fill(box, el("p", { class: "bad", text: "불러오지 못했습니다: " + e.message })); return; }
       const ta = (id, label, val, max, ph, rows) => { const x = el("textarea", { id, maxlength: String(max), rows: String(rows || 4), placeholder: ph || "" }); x.value = val || ""; return [el("label", { for: id, text: label }), x]; };
       const title = el("input", { type: "text", id: "we-title", maxlength: "120", placeholder: "예: 그리움을 노래하는 표현 — nhớ, đợi", value: r.title || "" });
-      const songs = Repo.getSongs().slice().sort((a, b) => (b.status === "ready") - (a.status === "ready") || (a.chartRank || 999) - (b.chartRank || 999));
-      const q = el("input", { type: "search", id: "we-song-q", placeholder: "곡명 · 가수로 찾기" });
-      const sel = el("select", { id: "we-song", size: "7" });
-      const songInfo = el("p", { class: "small", role: "status" });
-      function fillSongs() {
-        const qq = q.value.trim().toLowerCase();
-        const list = songs.filter(s => !qq || (s.title + " " + s.artist).toLowerCase().includes(qq));
-        sel.replaceChildren(el("option", { value: "", text: "— 곡을 정하지 않음 —" }), ...list.map(s => el("option", { value: String(s.id), lang: "vi", text: s.title + " — " + s.artist + (s.status === "ready" ? "" : "  (가사 준비 중)") })));
-        if (r.song_id && !list.some(s => s.id === r.song_id)) { const cs = Repo.getSong(r.song_id); if (cs) sel.insertBefore(el("option", { value: String(cs.id), lang: "vi", text: "✓ " + cs.title + " — " + cs.artist + " (선택한 곡)" }), sel.children[1] || null); }
-        sel.value = r.song_id ? String(r.song_id) : "";
+      // 24단계: 이번 주 노래 — 버튼으로 넣기 · 바꾸기 · 빼기 · 순서 바꾸기(대표 곡 1곡 + 함께 들을 노래)
+      if ("extra_songs" in r) extraSongsOK = true;
+      let songIds = weekSongIds(r);
+      const hintText = weekHint(c, n);
+      const songBox = el("div", { class: "ws-box" }), songMsg = el("p", { class: "small", role: "status" });
+      function songCard(id, i) {
+        const s = Repo.getSong(id), main = i === 0;
+        const btn = (t, f, cls, lab) => { const b = el("button", { type: "button", class: "small-btn" + (cls ? " " + cls : ""), text: t, "aria-label": lab || t }); b.addEventListener("click", f); return b; };
+        const acts = [];
+        if (main) acts.push(btn("바꾸기", () => pick(0), "", "대표 곡 바꾸기"));
+        else acts.push(btn("대표로", () => { songIds.splice(i, 1); songIds.unshift(id); drawSongs(); }, "", (s ? s.title : id) + " 대표 곡으로"));
+        if (i > 1) acts.push(btn("↑", () => { [songIds[i - 1], songIds[i]] = [songIds[i], songIds[i - 1]]; drawSongs(); }, "", "위로"));
+        if (i > 0 && i < songIds.length - 1) acts.push(btn("↓", () => { [songIds[i + 1], songIds[i]] = [songIds[i], songIds[i + 1]]; drawSongs(); }, "", "아래로"));
+        acts.push(btn("빼기", () => { songIds.splice(i, 1); drawSongs(); songMsg.textContent = "뺐습니다. [저장]을 눌러야 반영됩니다."; }, "danger", (s ? s.title : id) + " 빼기"));
+        return el("li", { class: "ws-row" + (main ? " main" : "") }, [
+          el("span", { class: "ws-badge", text: main ? "대표 곡" : "함께 듣기" }),
+          el("span", { class: "ws-t" }, s ? [el("a", { href: "#/song/" + s.id, lang: "vi", text: s.title }), el("span", { class: "muted", lang: "vi", text: " — " + (s.artist || "") }),
+            el("span", { class: "small muted", text: s.status === "ready" ? " · 가사 " + (s.lineCount || Repo.getLyrics(s.id).length) + "줄" : " · 가사 준비 중" })] : [el("span", { class: "muted", text: "(삭제된 곡 #" + id + ")" })]),
+          el("span", { class: "ws-acts" }, acts)]);
       }
-      function showSong() {
-        const s = r.song_id ? Repo.getSong(r.song_id) : null;
-        songInfo.replaceChildren(...(s ? [el("span", { class: "we-chosen" }, [el("b", { text: "✓ 선택한 곡: " }), el("span", { lang: "vi", text: s.title + " — " + s.artist })]),
-          el("span", { class: "small muted", text: s.status === "ready" ? " 가사 " + Repo.getLyrics(s.id).length + "줄 · 번역 · 성조 정보가 강의에 자동으로 들어갑니다." : " 이 곡은 아직 가사가 없어 강의에 가사가 표시되지 않습니다." })]
-          : [el("span", { class: "small muted", text: "아직 곡을 정하지 않았습니다. 위 목록에서 곡을 눌러 고르세요." })]));
+      function pick(slot) {
+        openSongPicker({ title: slot === 0 ? n + "주차 대표 곡 고르기" : n + "주차에 함께 들을 노래 넣기", hint: hintText, have: songIds, actionText: slot === 0 && songIds.length ? "이 곡으로" : "넣기",
+          onPick: async (song) => {
+            if (slot === 0) { if (songIds.length) songIds[0] = song.id; else songIds.unshift(song.id); }
+            else { if (songIds.length >= 6) throw new Error("한 주에 최대 6곡까지 넣을 수 있습니다."); songIds.push(song.id); }
+            songIds = songIds.filter((v, k, a) => a.indexOf(v) === k);
+            drawSongs(); songMsg.textContent = "'" + song.title + "'을(를) 넣었습니다. [저장]을 눌러야 반영됩니다.";
+          } });
       }
-      q.addEventListener("input", fillSongs); sel.addEventListener("change", () => { r.song_id = sel.value ? Number(sel.value) : null; showSong(); });
-      fillSongs(); showSong();
+      function drawSongs() {
+        r.song_id = songIds[0] || null;
+        const addMain = el("button", { type: "button", class: "primary", text: "＋ 노래 넣기" }); addMain.addEventListener("click", () => pick(0));
+        const addExtra = el("button", { type: "button", text: "＋ 함께 들을 노래 넣기" }); addExtra.addEventListener("click", () => pick(1));
+        addExtra.disabled = !songIds.length || songIds.length >= 6;
+        fill(songBox, songIds.length ? el("ol", { class: "ws-list" }, songIds.map(songCard)) : el("p", { class: "muted small", text: "아직 이 주차에 노래가 없습니다." }),
+          el("div", { class: "row-actions" }, [songIds.length ? null : addMain, addExtra]),
+          hintText ? el("p", { class: "ws-hint small" }, [el("b", { text: "이 과목 " + n + "주차 노래: " }), el("span", { lang: "vi", text: hintText })]) : null,
+          extraSongsOK === false && songIds.length > 1 ? el("p", { class: "small bad", text: NEED_SQL_MSG }) : null);
+      }
+      drawSongs();
       const goals = ta("we-goals", "학습 목표", r.goals, 2000, "한 줄에 하나씩 적으면 목록으로 보입니다.", 3);
       const intro = ta("we-intro", "가수 및 곡 소개", r.song_intro, 3000, "", 4);
       const vocab = ta("we-vocab", "핵심 어휘와 표현", r.vocab, 4000, "한 줄에 하나씩: nhớ - 그리워하다", 6);
@@ -8373,7 +8982,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
           kids.push(el("span", { class: "sl-acts" }, [up, dn, del]));
           return el("li", { class: "sl-row" }, kids);
         }));
-        const missing = SLIDE_DEFS.filter(([k]) => !slides.some(s => s.k === k));
+        const missing = SLIDE_DEFS.concat([["board", "판서 칠판"]]).filter(([k]) => !slides.some(s => s.k === k));
         addSel.replaceChildren(el("option", { value: "", text: missing.length ? "지운 기본 슬라이드 다시 넣기…" : "기본 슬라이드가 모두 들어 있습니다" }), ...missing.map(([k, n]) => el("option", { value: k, text: n })));
         addSel.disabled = !missing.length;
       }
@@ -8386,13 +8995,20 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       const msg = el("p", { role: "status" });
       const save = el("button", { type: "button", class: "primary", text: "저장" });
       save.addEventListener("click", async () => {
-        const row = { class_id: cid, week_no: n, title: title.value.trim() || null, song_id: r.song_id || null,
+        const row = { class_id: cid, week_no: n, title: title.value.trim() || null, song_id: songIds[0] || null,
           goals: goals[1].value.trim() || null, song_intro: intro[1].value.trim() || null, vocab: vocab[1].value.trim() || null,
           pron_notes: pron[1].value.trim() || null, summary: summ[1].value.trim() || null, published: pub.checked, updated_at: new Date().toISOString(),
           slides: slides.map(s => s.k === "custom" ? { k: "custom", title: String(s.title || "").slice(0, 80), body: String(s.body || "").slice(0, 2000) } : { k: s.k }),
           auto_sec: Math.max(5, Math.min(300, parseInt(autoSec.value, 10) || 20)) };
         save.disabled = true; msg.textContent = "저장하는 중…";
-        try { await Server.saveCourseWeek(row); r = row; msg.textContent = "저장했습니다." + (row.published ? " 수강생에게 게시되었습니다." : " (비공개 — 수강생에게는 아직 보이지 않습니다)"); }
+        if (extraSongsOK !== false) row.extra_songs = songIds.slice(1);
+        let note = "";
+        try {
+          try { await Server.saveCourseWeek(row); if ("extra_songs" in row) extraSongsOK = true; }
+          catch (e) { if (!/extra_songs/.test(String(e.message || e))) throw e; extraSongsOK = false; delete row.extra_songs; await Server.saveCourseWeek(row); if (songIds.length > 1) note = " " + NEED_SQL_MSG; }
+          r = Object.assign(r, row); drawSongs(); songMsg.textContent = "";
+          if (pendingQuiz) { try { const q = await saveLessonQuiz(cid, n, pendingQuiz); note += q > 0 ? " 퀴즈 초안 " + q + "문항을 넣었습니다(비공개) — 아래 퀴즈 카드는 새로고침하면 보입니다." : q < 0 ? " 이미 퀴즈 문제가 있어 퀴즈는 그대로 두었습니다." : ""; } catch (e) { note += " 퀴즈 초안은 넣지 못했습니다: " + e.message; } pendingQuiz = null; }
+          msg.textContent = "저장했습니다." + (row.published ? " 수강생에게 게시되었습니다." : " (비공개 — 수강생에게는 아직 보이지 않습니다)") + note; }
         catch (e) { msg.textContent = "저장하지 못했습니다: " + e.message; }
         save.disabled = false;
       });
@@ -8400,13 +9016,30 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       saveTop.addEventListener("click", () => save.click());
       new MutationObserver(() => { msgTop.textContent = msg.textContent; saveTop.disabled = save.disabled; }).observe(msg, { childList: true, characterData: true, subtree: true });
       new MutationObserver(() => { saveTop.disabled = save.disabled; }).observe(save, { attributes: true, attributeFilter: ["disabled"] });
+      // 24단계: 이 주차의 설계안 초안을 '비어 있는 칸에만' 넣는다(저장은 교수자가 직접)
+      // 25단계: 지금 대표 곡으로 이 주차 강의자료(내용 · 슬라이드 · 퀴즈 초안)를 만든다 — 저장은 교수자가
+      let pendingQuiz = null;
+      const planBtn = el("button", { type: "button", text: "♪ 이 노래로 강의자료 만들기" });
+      planBtn.addEventListener("click", () => {
+        const song = songIds[0] ? Repo.getSong(songIds[0]) : null;
+        const L = buildLessonFor(c, n, song);
+        if (!L) { msg.textContent = "먼저 [＋ 노래 넣기]로 이번 주 대표 곡을 정해 주세요."; return; }
+        const filled = [title, goals[1], vocab[1], pron[1], summ[1]].some(f => f.value.trim());
+        if (filled && !window.confirm("'" + (song ? song.title : n + "주차") + "'(" + KIND_NAME[courseKind(c)] + ")으로 강의 제목 · 목표 · 소개 · 어휘 · 발음 · 정리 · 슬라이드를 새로 채울까요?\n지금 쓴 내용은 [저장] 전까지 바뀌지 않습니다.")) return;
+        title.value = L.title; goals[1].value = L.goals || ""; intro[1].value = L.song_intro || ""; vocab[1].value = L.vocab || ""; pron[1].value = L.pron_notes || ""; summ[1].value = L.summary || "";
+        if (!songIds.length && L.song_id) { songIds = [L.song_id]; drawSongs(); }
+        slides = normSlides(L.slides); drawSlides(); pendingQuiz = L;
+        msg.textContent = "강의자료를 채웠습니다(" + L.note + "). 확인 · 수정한 뒤 [저장]을 누르세요." + (L.quiz && L.quiz.length ? " 저장할 때 퀴즈 초안 " + L.quiz.length + "문항도 넣습니다(이미 문제가 있으면 그대로 둠)." : "");
+      });
       fill(box, el("section", { class: "card we-form" }, [
-        el("div", { class: "we-savebar" }, [saveTop, el("a", { class: "btn", href: "#/lecture/" + cid + "/" + n, text: "미리보기" }), msgTop]),
+        el("div", { class: "we-savebar" }, [saveTop, el("a", { class: "btn", href: "#/lecture/" + cid + "/" + n, text: "미리보기" }), planBtn, msgTop]),
         el("label", { for: "we-title", text: "강의 제목" }), title,
-        el("label", { for: "we-song-q", text: "오늘의 노래 (185곡에서 선택)" }), q, sel, songInfo,
+        el("h3", { class: "we-sl-h", text: "이번 주 노래" }),
+        el("p", { class: "small muted", text: "[＋ 노래 넣기]로 곡을 고르고, [바꾸기] · [빼기] · [대표로]로 정리합니다. 대표 곡의 가사 · 번역 · 성조가 강의와 프레젠테이션에 들어가고, 함께 들을 노래는 강의 페이지에 목록으로 보입니다." }),
+        songBox, songMsg,
         ...goals, ...intro, ...vocab, ...pron, ...summ,
         el("h3", { class: "we-sl-h", text: "프레젠테이션 슬라이드" }),
-        el("p", { class: "small muted", text: "강의실 화면에 띄울 순서입니다. ↑ ↓로 순서를 바꾸고, 필요 없는 슬라이드는 지우고, 직접 만든 슬라이드를 더할 수 있습니다." }),
+        el("p", { class: "small muted", text: "강의실 화면에 띄울 순서입니다. ↑ ↓로 순서를 바꾸고, 필요 없는 슬라이드는 지우고, 직접 만든 슬라이드를 더할 수 있습니다. 직접 만든 슬라이드 서식: '## 소제목', '- 목록', '> 베트남어 || 한국어'(예문), '? 질문', '**강조**'. 발표 중 [✎ 판서](D 키)로 슬라이드 위에 쓸 수 있습니다." }),
         slideBox, el("div", { class: "row-actions" }, [addSel, addCustom, resetSl]),
         el("label", { for: "we-auto", text: "자동 넘김 간격(초) — 기본은 수동 넘김, 자동은 프레젠테이션 화면에서 켭니다" }), autoSec,
         el("label", { class: "check we-pub" }, [pub, el("span", { text: " 게시 — 수강생에게 이 강의를 보여 줍니다" })]),
@@ -8434,11 +9067,16 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       if (r.goals) nodes.push(sec("학습 목표", [el("ul", { class: "lec-list" }, lines(r.goals).map(x => el("li", { text: x })))]));
       if (s) nodes.push(sec("오늘의 노래", [el("p", { class: "lec-song", lang: "vi", text: s.title }), el("p", { class: "muted", lang: "vi", text: s.artist + (s.chartRank ? " · 차트 " + s.chartRank + "위" : "") }),
         el("div", { class: "row-actions" }, [el("a", { class: "btn primary", href: "#/song/" + s.id, text: "노래 듣고 학습하기 →" }), s.status === "ready" ? el("a", { class: "btn", href: "#/words/" + s.id, text: "핵심 단어 연습" }) : null].filter(Boolean))]));
+      // 24단계: 함께 들을 노래
+      const extraSongs = weekSongIds(r).slice(1).map(id => Repo.getSong(id)).filter(x => x && !x.deletedAt);
+      if (extraSongs.length) nodes.push(sec("함께 들을 노래", [el("ul", { class: "lec-extra" }, extraSongs.map(x => el("li", null, [el("a", { href: "#/song/" + x.id, lang: "vi", text: x.title }), el("span", { class: "muted", lang: "vi", text: " — " + (x.artist || "") })])))]));
       if (r.song_intro) nodes.push(sec("가수 및 곡 소개", [el("p", { class: "lec-text", text: r.song_intro })]));
       if (s) nodes.push(sec("가사와 한국어 번역", lyr.length ? [el("ol", { class: "lec-lyrics" }, lyr.map(l => el("li", null, [el("span", { class: "vi", lang: "vi", text: l.vietnamese }), el("span", { class: "ko", text: l.korean || "" })])))]
         : [el("p", { class: "muted", text: "이 곡은 아직 가사가 준비되지 않았습니다." })]));
       if (r.vocab) nodes.push(sec("핵심 어휘와 표현", [el("ul", { class: "lec-vocab" }, lines(r.vocab).map(x => { const k = x.split(/\s+[-–—:]\s+/); return el("li", null, [el("b", { lang: "vi", text: k[0] }), k[1] ? el("span", { text: k.slice(1).join(" - ") }) : null].filter(Boolean)); }))]));
       if (r.pron_notes) nodes.push(sec("성조 및 발음", [el("p", { class: "lec-text", text: r.pron_notes })]));
+      // 25단계: 강의 슬라이드(문법 설명 · 문화 포인트 · 말하기 활동 등)를 강의 페이지에도 보여 준다
+      normSlides(r.slides).filter(x => x.k === "custom" && String(x.body || "").trim()).forEach(x => nodes.push(sec(x.title || "강의 내용", richNodes(x.body, "lec"))));
       nodes.push(lectureQuizSection(cid, n, manage));
       if (r.rec_enabled || manage) nodes.push(lectureRecSection(cid, n, manage, r, s, lyr));
       if (r.summary) nodes.push(sec("학습 정리", [el("p", { class: "lec-text", text: r.summary })]));
@@ -8453,6 +9091,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   const SLIDE_DEFS = [["goals", "오늘의 학습 목표"], ["song", "오늘의 노래 소개"], ["listen", "노래 듣기"], ["lyrics", "베트남어 가사"], ["translation", "가사와 한국어 번역"],
     ["vocab", "핵심 어휘"], ["tones", "성조 및 발음 분석"], ["shadow", "따라 부르기 · 쉐도잉"], ["quiz", "확인 퀴즈"], ["summary", "학습 정리"]];
   const SLIDE_NAME = Object.fromEntries(SLIDE_DEFS);
+  SLIDE_NAME.board = "판서 칠판";   // 25단계: 빈 칠판(기본 10장에는 넣지 않음)
   const TONE_KO = { ngang: "평평하게(성조 부호 없음)", huyền: "낮게 내려가며", sắc: "높게 올라가며", hỏi: "내렸다가 올리며(물음표 모양)", ngã: "꺾이듯 올리며(물결 모양)", nặng: "낮고 짧게 끊으며" };
   function normSlides(v) {
     const arr = Array.isArray(v) ? v.filter(s => s && (SLIDE_NAME[s.k] || s.k === "custom")).map(s => Object.assign({}, s)) : [];
@@ -8500,9 +9139,44 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const bFull = el("button", { type: "button", class: "pz-b", text: "⛶ 전체 화면", "aria-label": "전체 화면(F)" });
     const bExit = el("button", { type: "button", class: "pz-b", text: "✕ 나가기", "aria-label": "프레젠테이션 나가기(Esc)" });
     const toast = el("p", { class: "pz-toast", role: "status" });
-    const bar = el("div", { class: "pz-bar" }, [bPrev, counter, bNext, jump, bPlay, bMode, el("span", { class: "pz-secw" }, [secIn, el("span", { text: "초" })]), bFull, bExit]);
+    // 25단계: 판서(슬라이드 위에 펜으로 쓰기) — 슬라이드마다 따로 남고, 발표를 닫으면 지워진다
+    const ink = el("canvas", { class: "pz-ink", "aria-hidden": "true" });
+    const inkSaved = new Map();
+    const pen = { on: false, color: "#E11D48", size: 4, erase: false, drawing: false, last: null };
+    const bPen = el("button", { type: "button", class: "pz-b pz-pen", text: "✎ 판서", "aria-pressed": "false", "aria-label": "판서 켜기 · 끄기(D)" });
+    const penTools = el("span", { class: "pz-pentools hide" });
+    [["#1F2937", "검정"], ["#E11D48", "빨강"], ["#2563EB", "파랑"], ["#16A34A", "초록"]].forEach(([c, nm]) => {
+      const b = el("button", { type: "button", class: "pz-dot", title: nm, "aria-label": nm + " 펜" }); b.style.setProperty("background", c, "important");
+      b.addEventListener("click", () => { pen.color = c; pen.erase = false; markTools(); }); b.dataset.c = c; penTools.appendChild(b);
+    });
+    const bErase = el("button", { type: "button", class: "pz-b", text: "지우개" }), bClear = el("button", { type: "button", class: "pz-b", text: "모두 지우기" });
+    bErase.addEventListener("click", () => { pen.erase = !pen.erase; markTools(); });
+    bClear.addEventListener("click", () => { const g = ink.getContext("2d"); g.clearRect(0, 0, ink.width, ink.height); inkSaved.delete(st.i); });
+    penTools.append(bErase, bClear);
+    function markTools() { [...penTools.querySelectorAll(".pz-dot")].forEach(b => b.classList.toggle("on", !pen.erase && b.dataset.c === pen.color)); bErase.setAttribute("aria-pressed", String(pen.erase)); }
+    function sizeInk() {
+      const r = stage.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+      const prev = ink.width ? ink.toDataURL() : null;
+      Object.assign(ink.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+      ink.width = Math.round(r.width * d); ink.height = Math.round(r.height * d);
+      if (prev) { const im = new Image(); im.onload = () => ink.getContext("2d").drawImage(im, 0, 0, ink.width, ink.height); im.src = prev; }
+    }
+    function saveInk(i) { if (!ink.width) return; const g = ink.getContext("2d"), px = g.getImageData(0, 0, ink.width, ink.height).data; let any = false; for (let k = 3; k < px.length; k += 64) if (px[k]) { any = true; break; } if (any) inkSaved.set(i, ink.toDataURL()); else inkSaved.delete(i); }
+    function loadInk(i) { const g = ink.getContext("2d"); g.clearRect(0, 0, ink.width, ink.height); const u = inkSaved.get(i); if (u) { const im = new Image(); im.onload = () => g.drawImage(im, 0, 0, ink.width, ink.height); im.src = u; } }
+    function setPen(on) { pen.on = on; ink.classList.toggle("on", on); penTools.classList.toggle("hide", !on); bPen.setAttribute("aria-pressed", String(on)); markTools(); }
+    function inkPt(ev) { const r = ink.getBoundingClientRect(), d = ink.width / r.width; return [(ev.clientX - r.left) * d, (ev.clientY - r.top) * d]; }
+    ink.addEventListener("pointerdown", ev => { if (!pen.on) return; ev.preventDefault(); ink.setPointerCapture(ev.pointerId); pen.drawing = true; pen.last = inkPt(ev); });
+    ink.addEventListener("pointermove", ev => {
+      if (!pen.drawing) return; const p = inkPt(ev), g = ink.getContext("2d"), d = window.devicePixelRatio || 1;
+      g.globalCompositeOperation = pen.erase ? "destination-out" : "source-over"; g.strokeStyle = pen.color; g.lineWidth = (pen.erase ? 28 : pen.size * (ev.pressure && ev.pointerType === "pen" ? 0.6 + ev.pressure : 1)) * d;
+      g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); g.moveTo(pen.last[0], pen.last[1]); g.lineTo(p[0], p[1]); g.stroke(); pen.last = p;
+    });
+    const endInk = () => { pen.drawing = false; };
+    ink.addEventListener("pointerup", endInk); ink.addEventListener("pointercancel", endInk);
+    bPen.addEventListener("click", () => setPen(!pen.on));
+    const bar = el("div", { class: "pz-bar" }, [bPrev, counter, bNext, jump, bPlay, bPen, penTools, bMode, el("span", { class: "pz-secw" }, [secIn, el("span", { text: "초" })]), bFull, bExit]);
     const root = el("div", { class: "pz", role: "dialog", "aria-modal": "true", "aria-label": c.name + " " + n + "주차 프레젠테이션" }, [
-      el("div", { class: "pz-top" }, [el("span", { class: "pz-course", text: c.name + " · " + n + "주차" }), el("span", { class: "pz-ltitle", text: r.title || "" })]), stage, dock, prog, bar, toast]);
+      el("div", { class: "pz-top" }, [el("span", { class: "pz-course", text: c.name + " · " + n + "주차" }), el("span", { class: "pz-ltitle", text: r.title || "" })]), stage, dock, prog, bar, toast, ink]);
     document.body.appendChild(root); document.body.classList.add("presenting");
     // --- 영상
     function ensurePlayer() {
@@ -8604,7 +9278,8 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         }
       }
       else if (s.k === "summary") body = [H("학습 정리"), r.summary ? el("p", { class: "pz-text", text: r.summary }) : el("p", { class: "pz-muted", text: "학습 정리가 아직 없습니다." })];
-      else body = [H(s.title || "슬라이드"), el("p", { class: "pz-text", text: s.body || "" })];
+      else if (s.k === "board") body = [el("p", { class: "pz-muted small pz-board-tip", text: "판서 칠판 — 아래 [✎ 판서]가 켜져 있습니다. 마우스 · 펜 · 손가락으로 쓰세요." })];
+      else body = [H(s.title || "슬라이드")].concat(richNodes(s.body || "", "pz"));
       stage.replaceChildren(el("section", { class: "pz-slide k-" + s.k }, body));
       counter.textContent = (st.i + 1) + " / " + slides.length; jump.value = String(st.i);
       prog.firstChild.style.width = ((st.i + 1) / slides.length * 100) + "%";
@@ -8614,7 +9289,9 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     }
     function go(k, fromAuto) {
       if (!fromAuto && st.auto) setAuto(false, "직접 조작해서 자동 넘김을 멈추고 수동으로 바꿨습니다.");
-      st.i = Math.max(0, Math.min(slides.length - 1, k)); st.start = Date.now(); draw();
+      saveInk(st.i);
+      st.i = Math.max(0, Math.min(slides.length - 1, k)); st.start = Date.now(); draw(); loadInk(st.i);
+      if (slides[st.i].k === "board") setPen(true);
     }
     function setAuto(on, why) {
       st.auto = on; st.start = Date.now();
@@ -8638,12 +9315,16 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       else if ((ev.key === "ArrowDown" || ev.key === "ArrowUp") && stage._lyrMove) { ev.preventDefault(); stage._lyrMove(ev.key === "ArrowDown" ? 1 : -1); }
       else if (ev.key === "p" || ev.key === "P") { ev.preventDefault(); togglePlay(); }
       else if (ev.key === "f" || ev.key === "F") { ev.preventDefault(); bFull.click(); }
+      else if (ev.key === "d" || ev.key === "D") { ev.preventDefault(); setPen(!pen.on); }
       else if (ev.key === "Escape" && !document.fullscreenElement) { ev.preventDefault(); location.hash = back; }
     }
     document.addEventListener("keydown", onKey);
     presentCleanup = () => { clearInterval(poll); document.removeEventListener("keydown", onKey); try { if (st.player && st.player.destroy) st.player.destroy(); } catch (e) {}
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); root.remove(); document.body.classList.remove("presenting"); };
     setAuto(false); draw(); bNext.focus();
+    sizeInk(); const onResize = () => sizeInk(); window.addEventListener("resize", onResize); document.addEventListener("fullscreenchange", onResize);
+    const prevCleanup = presentCleanup; presentCleanup = () => { window.removeEventListener("resize", onResize); document.removeEventListener("fullscreenchange", onResize); prevCleanup(); };
+    if (slides[0] && slides[0].k === "board") setPen(true);
   }
 
   /* ----- 19단계: 확인 퀴즈 ----- */
