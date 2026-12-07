@@ -4480,7 +4480,7 @@
   .sp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .sp-tools .sp-q { flex: 1 1 260px; min-height: 40px; padding: 0 12px; border: 1px solid #D7DEEA; border-radius: 10px; font-size: 15px; }
   .sp-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; min-height: 120px; border-top: 1px solid #ECEFF5; }
-  .sp-row { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 10px; padding: 9px 4px; border-bottom: 1px solid #F1F3F8; }
+  .sp-row { display: grid; grid-template-columns: auto 1fr auto auto auto; align-items: center; gap: 10px; padding: 9px 4px; border-bottom: 1px solid #F1F3F8; }
   .sp-row.on { background: #F6F7FB; }
   .sp-t { display: flex; flex-direction: column; min-width: 0; }
   .sp-t b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -4495,7 +4495,7 @@
   .cw-songs { display: flex; flex-direction: column; gap: 6px; }
   .cw-songs p { margin: 0; }
   .lec-extra { margin: 0; padding-left: 20px; line-height: 1.9; }
-  @media (max-width: 560px) { .sp-row { grid-template-columns: 1fr auto; } .sp-row > .small { display: none; } }
+  @media (max-width: 560px) { .sp-row { grid-template-columns: auto 1fr auto; } .sp-row > .small { display: none; } }
   /* 25단계: 강의자료 서식(## 소제목 · - 목록 · > 예문 || 번역 · ? 질문 · **강조**) · 판서 */
   .pz-h3 { margin: 1.2vh 0 0; font-size: 1.45em; font-weight: 800; color: #5B50C6; }
   .pz-p { margin: 0; font-size: 1.3em; line-height: 1.7; }
@@ -4520,6 +4520,231 @@
   dialog.cb-dlg { width: min(1100px, 96vw); }
   .cb-tbl { max-height: 48vh; overflow: auto; }
   .cb-tbl td { vertical-align: top; font-size: 14px; }
+  /* 26단계: 썸네일(주차 카드 · 편집 · 곡 고르기 · 강의 페이지) */
+  .cw-cover { display: block; text-decoration: none; }
+  .cw-thumb { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #E9EDF4; position: relative; }
+  .cw-thumb img, .ws-thumb img, .sp-thumb img, .lec-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cw-thumb .ph, .cw-nothumb { display: grid; place-items: center; width: 100%; height: 100%; font-size: 34px; font-weight: 800; color: #8A94A8; }
+  .ws-thumb { flex: none; width: 72px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #E9EDF4; display: grid; place-items: center; }
+  .sp-thumb { width: 64px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #E9EDF4; display: grid; place-items: center; }
+  .ws-thumb .ph, .sp-thumb .ph { font-weight: 800; color: #8A94A8; }
+  .lec-hero { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .lec-thumb { flex: none; width: 200px; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #E9EDF4; display: grid; place-items: center; }
+  .lec-thumb .ph { font-size: 34px; font-weight: 800; color: #8A94A8; }
+  /* 26단계: 학생 승인 · 정보 번호 표 */
+  .ut-wrap { overflow-x: auto; margin: 8px 0 18px; }
+  .ut-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 760px; }
+  .ut-table th { text-align: left; font-size: 12.5px; font-weight: 700; color: #6B7487; padding: 8px 10px; border-bottom: 2px solid #DCE2EC; white-space: nowrap; position: sticky; top: 0; background: inherit; }
+  .ut-wrap .ut-table td { padding: 6px 8px !important; border-bottom: 1px solid #E6EAF1; vertical-align: middle; font-size: 13.5px; line-height: 1.35; }
+  .ut-wrap .ut-table th { padding: 8px 8px !important; }
+  .ut-table td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ut-row:hover td { background: rgba(120,140,175,.06); }
+  .ut-pend td { background: #FFF8E8; }
+  .ut-num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #EEF1F6; font-weight: 800; font-size: 12.5px; color: #5A6478; }
+  .ut-name { font-weight: 700; white-space: nowrap; }
+  .ut-mail { color: #5A6478; font-size: 13px; white-space: nowrap; }
+  .ut-cls { white-space: nowrap; max-width: 130px; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+  .ut-sm { font-size: 13px; white-space: nowrap; color: #5A6478; }
+  .ut-role { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #E5F2FB; color: #1F6FA6; white-space: nowrap; }
+  .ut-role.r-teacher { background: #E6F5EA; color: #227A3E; } .ut-role.r-admin { background: #F2ECFC; color: #6B3FB0; } .ut-role.r-pending { background: #FFF1D6; color: #8A5A00; }
+  .ut-menu { position: relative; } .ut-menu > summary { cursor: pointer; list-style: none; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 10px; border: 1px solid #DCE2EC; white-space: nowrap; }
+  .ut-menu > summary::-webkit-details-marker { display: none; }
+  .ut-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; background: #fff; border: 1px solid #DCE2EC; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 200px; box-shadow: 0 12px 28px rgba(60,75,100,.18); }
+  .ut-inline { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  /* 26단계: 가사 파일 넣기 */
+  .lf-box { padding: 12px 4px; } .lf-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
+  .lf-table { min-width: 0; } .lf-table td { font-size: 13.5px; }
+  .lf-bulk { margin: 10px 0 14px; } .lf-bulk > summary { cursor: pointer; font-weight: 700; }
+  .lf-tr > td { background: #F6F8FB; }
+  .ld-step h3 { display: flex; align-items: center; gap: 10px; } .ld-pre { white-space: pre-wrap; font-size: 13px; background: #F6F8FB; border-radius: 12px; padding: 12px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view table.ut-table :is(th, td) { padding: 6px 9px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view table.ut-table tr.ut-pend td { background: #FFF8E8 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view table.ut-table tr.ut-row:hover td { background: rgba(120,140,175,.07) !important; }
+  .ut-menu > summary { min-height: 0 !important; line-height: 1.2 !important; padding: 5px 12px !important; margin: 0 !important; }
+
+  /* ===================== 시안: 파스텔 클레이(수업 입장 · 로그인 후 · 풋터) — 명암 한 단계 낮춤 ===================== */
+  html body:not(.anon):not(.v2x) { --pc-bg: #E6E9EE; --pc-hi: rgba(255,255,255,.78); --pc-lo: rgba(158,170,190,.34); --pc-pk: #F1C6C3; --pc-pk2: #E3A3A0; --pc-pkt: #84413E;
+    --pc-bl: #94AAD3; --pc-bl2: #7891C4; --pc-blt: #2C3B63; --pc-tx: #3A3E49; --pc-tx2: #737985;
+    --pc-up: 5px 6px 14px var(--pc-lo), -5px -5px 12px var(--pc-hi); --pc-up-s: 3px 4px 8px var(--pc-lo), -3px -3px 7px var(--pc-hi);
+    --pc-in: inset 2px 2px 5px var(--pc-lo), inset -2px -2px 5px var(--pc-hi); background: var(--pc-bg) !important; color: var(--pc-tx); }
+  html body:not(.anon):not(.v2x) #diamondStrip { display: none !important; }
+  html body:not(.anon):not(.v2x) > header, html body:not(.anon):not(.v2x) header .top-row { background: transparent !important; box-shadow: none !important; border: 0 !important; }
+  html body:not(.anon):not(.v2x) header .brand-link, html body:not(.anon):not(.v2x) header .brand-link * { color: var(--pc-tx) !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox input#top-search { background: var(--pc-bg) !important; border: 0 !important; box-shadow: var(--pc-in) !important; border-radius: 999px !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-prof { background: var(--pc-bg) !important; border: 0 !important; box-shadow: var(--pc-up-s) !important; border-radius: 999px !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-prof .tp-ava { background: var(--pc-pk) !important; color: var(--pc-pkt) !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-prof .tp-text { background: transparent !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-prof button { background: var(--pc-bg) !important; box-shadow: var(--pc-up-s) !important; border: 0 !important; }
+  html body:not(.anon):not(.v2x) nav#mainNav#mainNav#mainNav#mainNav { background: var(--pc-bg) !important; border: 0 !important; border-radius: 30px !important; box-shadow: var(--pc-up) !important; }
+  html body:not(.anon):not(.v2x) nav#mainNav#mainNav#mainNav#mainNav .nav-course { background: var(--pc-bg) !important; border: 0 !important; border-radius: 20px !important; box-shadow: var(--pc-in) !important; padding: 12px 14px !important; margin: 4px 6px 14px !important; }
+  html body:not(.anon):not(.v2x) nav#mainNav#mainNav#mainNav#mainNav a.big-item, html body:not(.anon):not(.v2x) nav#mainNav#mainNav#mainNav#mainNav a.sub-item { color: var(--pc-tx) !important; background: transparent !important; border-radius: 16px !important; }
+  html body:not(.anon):not(.v2x) nav#mainNav#mainNav#mainNav#mainNav a.big-item:hover, html body:not(.anon):not(.v2x) nav#mainNav#mainNav#mainNav#mainNav a.sub-item:hover { background: rgba(255,255,255,.45) !important; }
+  html body:not(.anon):not(.v2x) nav#mainNav#mainNav#mainNav#mainNav a[aria-current=page] { background: var(--pc-bg) !important; box-shadow: var(--pc-in) !important; color: var(--pc-blt) !important; font-weight: 800 !important; }
+  html body:not(.anon):not(.v2x) .layout > div.content.content.content { background: transparent !important; box-shadow: none !important; border: 0 !important; overflow: visible !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view { background: transparent !important; border: 0 !important; box-shadow: none !important; overflow: visible !important; padding-right: 14px !important; padding-bottom: 20px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view :is(h2, h3) { color: var(--pc-tx) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .course-head { background: var(--pc-bg) !important; border: 0 !important; border-radius: 30px !important; box-shadow: var(--pc-up) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .course-head::before, html body:not(.anon):not(.v2x) main#view#view#view#view#view .course-head::after { display: none !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ch-label { background: var(--pc-pk) !important; color: var(--pc-pkt) !important; border-radius: 999px !important; padding: 4px 12px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ch-name { color: var(--pc-tx) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view :is(.btn, button.small-btn, a.small-btn, .ch-switch) { background: var(--pc-bg) !important; color: var(--pc-tx) !important; border: 0 !important; border-radius: 16px !important; box-shadow: var(--pc-up-s) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view :is(.btn, .small-btn):active { box-shadow: var(--pc-in) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view :is(.btn.primary, button.primary) { background: var(--pc-bl2) !important; color: #fff !important; box-shadow: 4px 6px 12px rgba(120,135,175,.38), inset 0 2px 3px rgba(255,255,255,.3) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat-grid { gap: 20px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat { background: var(--pc-bg) !important; border: 0 !important; border-radius: 26px !important; box-shadow: var(--pc-up) !important; text-align: center !important; padding: 16px 12px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat .small { color: var(--pc-tx2) !important; font-weight: 700 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat strong { display: inline-block !important; margin-top: 8px !important; padding: 6px 18px !important; border-radius: 18px !important; background: var(--pc-bl) !important; color: #fff !important; box-shadow: inset 2px 2px 4px rgba(80,100,150,.25) !important; font-weight: 600 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat:first-child strong { background: var(--pc-pk) !important; color: var(--pc-pkt) !important; box-shadow: inset 2px 2px 4px rgba(190,120,118,.25) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .cal { background: var(--pc-bg) !important; border: 0 !important; border-radius: 30px !important; box-shadow: var(--pc-up) !important; padding: 20px 22px !important; gap: 10px 8px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .cal-month { position: static !important; grid-column: 1 / -1 !important; margin: 0 0 6px !important; font-size: 18px !important; color: var(--pc-tx) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .cal-h { color: var(--pc-tx2) !important; font-weight: 700 !important; background: transparent !important; border: 0 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .cal-c { background: var(--pc-bg) !important; border: 0 !important; border-radius: 50% !important; aspect-ratio: 1 !important; width: min(52px, 100%) !important; min-height: 0 !important; height: auto !important; margin: 0 auto !important;
+    box-shadow: var(--pc-in) !important; color: #8E949E !important; display: grid !important; place-items: center !important; position: relative !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .cal-c.empty { box-shadow: none !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .cal-c.on { background: var(--pc-bl) !important; color: #fff !important; box-shadow: inset 2px 2px 4px rgba(80,100,150,.25) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .cal-c.today { background: var(--pc-pk) !important; color: var(--pc-pkt) !important; box-shadow: var(--pc-up-s) !important; font-weight: 800 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .cal-c .cal-ck { position: absolute !important; right: -2px !important; bottom: -2px !important; width: 18px !important; height: 18px !important; border-radius: 50% !important; background: #fff !important; color: var(--pc-bl2) !important; display: grid !important; place-items: center !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .cal-c .cal-ck svg { width: 12px !important; height: 12px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .cal-note { color: var(--pc-tx2) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .cards { gap: 22px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .card { background: var(--pc-bg) !important; border: 0 !important; border-radius: 28px !important; box-shadow: var(--pc-up) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .card-title { color: var(--pc-tx) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .card .small { color: var(--pc-tx2) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .todo-cards .card:nth-child(odd) .btn { background: var(--pc-pk) !important; color: var(--pc-pkt) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .todo-cards .card:nth-child(even) .btn { background: var(--pc-bl) !important; color: #fff !important; }
+  /* 수업 입장하기 */
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-topbar { background: transparent !important; border: 0 !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-brand, html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-brand * { color: var(--pc-tx) !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-logo { width: 44px !important; height: 44px !important; border-radius: 15px !important; display: inline-grid !important; place-items: center !important; background: var(--pc-bg) !important; color: var(--pc-bl2) !important; box-shadow: var(--pc-up-s) !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-out { background: var(--pc-bg) !important; border: 0 !important; color: var(--pc-tx) !important; border-radius: 999px !important; box-shadow: var(--pc-up-s) !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-uname { color: var(--pc-tx2) !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-hero { background: transparent !important; }
+  html body.lobby main#view::before, html body.lobby main#view::after, html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-hero::before, html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-hero::after { display: none !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-hero h2 { color: var(--pc-tx) !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-hero .kicker { display: inline-block !important; padding: 8px 18px !important; border-radius: 999px !important; background: var(--pc-pk) !important; color: var(--pc-pkt) !important; font-weight: 700 !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-grid { gap: 28px !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-card { background: var(--pc-bg) !important; border: 0 !important; border-radius: 32px !important; box-shadow: var(--pc-up) !important; backdrop-filter: none !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-ico { width: 58px !important; height: 58px !important; border-radius: 20px !important; background: #DCE3F1 !important; color: var(--pc-bl2) !important; box-shadow: var(--pc-up-s) !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-card:nth-child(2) .lb-ico { background: #F6DEDC !important; color: #C8706C !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-card:nth-child(3) .lb-ico { background: #E3E9DA !important; color: #7C9A62 !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-ico svg { width: 28px !important; height: 28px !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-chip { background: var(--pc-pk) !important; color: var(--pc-pkt) !important; border-radius: 999px !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-name { color: var(--pc-tx) !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-desc, html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-meta { color: var(--pc-tx2) !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-meta { display: inline-block !important; padding: 5px 14px !important; border-radius: 999px !important; background: var(--pc-bg) !important; box-shadow: var(--pc-in) !important; font-weight: 700 !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-open, html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-enter { background: var(--pc-bl2) !important; color: #fff !important; border: 0 !important; border-radius: 20px !important; box-shadow: 4px 6px 12px rgba(120,135,175,.38), inset 0 2px 3px rgba(255,255,255,.3) !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-card.joined .lb-open { background: var(--pc-pk2) !important; box-shadow: 4px 6px 12px rgba(200,140,138,.38), inset 0 2px 3px rgba(255,255,255,.3) !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-code { background: var(--pc-bg) !important; border: 0 !important; border-radius: 16px !important; box-shadow: var(--pc-in) !important; color: var(--pc-blt) !important; font-weight: 800 !important; letter-spacing: .2em !important; }
+  /* 풋터: 파스텔 파랑 물결 + 클레이 판 */
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter { background: var(--pc-bl) !important; color: #22304F !important; border: 0 !important; box-shadow: none !important; max-width: none !important; margin: 110px 0 0 !important; padding: 26px clamp(16px, 3.6vw, 56px) 26px !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter::before { content: "" !important; display: block !important; position: absolute !important; left: 0 !important; right: 0 !important; top: -38px !important; height: 40px !important; background: var(--pc-bl) !important;
+    -webkit-mask: radial-gradient(60px 38px at 60px 40px, #000 98%, transparent) repeat-x 0 0 / 120px 40px !important; mask: radial-gradient(60px 38px at 60px 40px, #000 98%, transparent) repeat-x 0 0 / 120px 40px !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter::after { display: none !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-in { max-width: 1320px !important; margin: 0 auto !important; align-items: center !important; padding: 18px 24px !important; border-radius: 28px !important; background: var(--pc-bg) !important;
+    box-shadow: 4px 5px 12px rgba(60,80,130,.18), inset 0 2px 3px rgba(255,255,255,.7) !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-brand { color: var(--pc-tx) !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-logo-wave { width: 38px !important; height: 38px !important; padding: 8px !important; border-radius: 13px !important; background: var(--pc-bg) !important; color: var(--pc-bl2) !important; box-shadow: var(--pc-up-s) !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-desc { color: var(--pc-tx2) !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-contact { align-items: center !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-contact dt { color: var(--pc-tx2) !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-contact dd { padding: 5px 14px !important; border-radius: 999px !important; background: var(--pc-bg) !important; box-shadow: var(--pc-in) !important; color: var(--pc-tx) !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-contact a { color: var(--pc-blt) !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-copy { border-top: 0 !important; color: #2C3B63 !important; text-align: center !important; margin-top: 16px !important; padding-top: 0 !important; }
+
+  /* ----- 로그인 후 머리 = 풋터처럼 ----- */
+  html body:not(.anon):not(.v2x) > header { background: var(--pc-bl) !important; padding: 12px 0 14px !important; }
+  html body:not(.anon):not(.v2x) > header::after { content: "" !important; display: block !important; position: absolute !important; left: 0 !important; right: 0 !important; bottom: -26px !important; height: 28px !important; background: var(--pc-bl) !important; pointer-events: none !important;
+    -webkit-mask: radial-gradient(60px 28px at 60px 0, #000 98%, transparent) repeat-x 0 0 / 120px 28px !important; mask: radial-gradient(60px 28px at 60px 0, #000 98%, transparent) repeat-x 0 0 / 120px 28px !important; }
+  html body:not(.anon):not(.v2x) > header .top-row { background: var(--pc-bg) !important; border-radius: 24px !important; padding: 10px 14px 10px 18px !important; box-shadow: 4px 5px 12px rgba(60,80,130,.18), inset 0 2px 3px rgba(255,255,255,.7) !important; }
+  html body:not(.anon):not(.v2x) > header + div, html body:not(.anon):not(.v2x) > div.layout { margin-top: 40px !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-topbar { background: var(--pc-bl) !important; position: relative !important; margin-bottom: 50px !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -26px; height: 28px; background: var(--pc-bl); pointer-events: none;
+    -webkit-mask: radial-gradient(60px 28px at 60px 0, #000 98%, transparent) repeat-x 0 0 / 120px 28px; mask: radial-gradient(60px 28px at 60px 0, #000 98%, transparent) repeat-x 0 0 / 120px 28px; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-brand { background: var(--pc-bg) !important; padding: 6px 18px 6px 6px !important; border-radius: 20px !important; box-shadow: 3px 4px 10px rgba(60,80,130,.18) !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-user { background: var(--pc-bg) !important; padding: 6px 6px 6px 16px !important; border-radius: 999px !important; box-shadow: 3px 4px 10px rgba(60,80,130,.18) !important; }
+
+  /* ===== 시안 C: 로그인 후 · 수업 입장 — 완만한 물결 · 레퍼런스 색 더하기 ===== */
+  html body:not(.anon):not(.v2x) { --pc-bl: #94ABD6; --pc-bl2: #6A82BC; --pc-li: #B9AEDB; --pc-pe: #F3D2C6; }
+  html body:not(.anon):not(.v2x) > header::after { -webkit-mask: none !important; mask: none !important; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'><path fill='%2394ABD6' d='M0 0H1440V14C1180 34 960 36 720 26S260 4 0 20Z'/></svg>") no-repeat 0 0 / 100% 100% !important; bottom: -22px !important; height: 24px !important; }
+  html body:not(.anon):not(.v2x) > header .top-row { box-shadow: 0 6px 16px rgba(60,80,130,.14) !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-topbar::after { -webkit-mask: none !important; mask: none !important; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'><path fill='%2394ABD6' d='M0 0H1440V14C1180 34 960 36 720 26S260 4 0 20Z'/></svg>") no-repeat 0 0 / 100% 100% !important; bottom: -22px !important; height: 24px !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-brand, html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-user { box-shadow: 0 6px 16px rgba(60,80,130,.14) !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter::before { -webkit-mask: none !important; mask: none !important; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path fill='%2394ABD6' d='M0 34C220 6 470 8 720 28S1210 52 1440 22V60H0Z'/></svg>") no-repeat 0 0 / 100% 100% !important; top: -48px !important; height: 50px !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-in { box-shadow: 0 6px 16px rgba(60,80,130,.14) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat:nth-child(3) strong { background: var(--pc-li) !important; color: #fff !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat:nth-child(4) strong { background: var(--pc-bl2) !important; color: #fff !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .todo-cards .card:nth-child(3) .btn { background: var(--pc-li) !important; color: #fff !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .todo-cards .card:nth-child(4) .btn { background: var(--pc-pe) !important; color: #8A4E36 !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-card:nth-child(3) .lb-ico { background: #E4DFF4 !important; color: #8574BD !important; }
+
+  /* ===== 시안 F: 받은 팔레트(로그인 후 · 수업 입장) ===== */
+  html body:not(.anon):not(.v2x) { --pc-bg: #E8EAE5; --pc-hi: rgba(247,249,247,.9); --pc-lo: rgba(200,204,197,.75); --pc-pk: #EFC9C4; --pc-pk2: #DDA29C; --pc-pkt: #8E5A54;
+    --pc-bl: #95ADCF; --pc-bl2: #536B88; --pc-blt: #3E5068; --pc-li: #B4B5D4; --pc-pe: #E6D9CB; --pc-tx: #373835; --pc-tx2: #555D62; }
+  html body:not(.anon):not(.v2x) > header { background: #95ADCF !important; }
+  html body:not(.anon):not(.v2x) > header::after { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'><path fill='%2395ADCF' d='M0 0H1440V14C1180 34 960 36 720 26S260 4 0 20Z'/></svg>") no-repeat 0 0 / 100% 100% !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-topbar { background: #95ADCF !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-topbar::after { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'><path fill='%2395ADCF' d='M0 0H1440V14C1180 34 960 36 720 26S260 4 0 20Z'/></svg>") no-repeat 0 0 / 100% 100% !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter { background: #95ADCF !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter::before { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path fill='%2395ADCF' d='M0 34C220 6 470 8 720 28S1210 52 1440 22V60H0Z'/></svg>") no-repeat 0 0 / 100% 100% !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-copy { color: #26303F !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .todo-cards .card:nth-child(4) .btn { background: #EDE0B9 !important; color: #6E5C2E !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-card:nth-child(3) .lb-ico { background: #CFDFD8 !important; color: #5F7A62 !important; }
+
+  /* 시안 G: 위 · 아래 물결 없앰(곧은 띠) */
+  html body:not(.anon):not(.v2x) > header::after, html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-topbar::after, html body:not(.anon):not(.v2x) > footer.app-footer#appFooter::before { display: none !important; background: none !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter { margin-top: 70px !important; }
+
+  /* ===== 시안 H: 덧씌운 판 없앰(머리 · 수업 입장 · 풋터) · 풋터 물결 · 검색 말풍선 ===== */
+  html body:not(.anon):not(.v2x) > header .top-row { background: transparent !important; box-shadow: none !important; padding: 4px 0 !important; border-radius: 0 !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-brand, html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-user { background: transparent !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-logo { box-shadow: none !important; background: transparent !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-uname { color: #2F3A4C !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-in { background: transparent !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-logo-wave { background: transparent !important; box-shadow: none !important; padding: 0 !important; color: #2F3A4C !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-brand, html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-contact dd, html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-contact a { color: #26303F !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-desc, html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-contact dt { color: #3B4A60 !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-contact dd { background: transparent !important; box-shadow: none !important; padding: 0 !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter { margin-top: 110px !important; padding-top: 30px !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter::before { content: "" !important; display: block !important; position: absolute !important; left: 0 !important; right: 0 !important; top: -48px !important; height: 50px !important;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path fill='%2395ADCF' d='M0 34C220 6 470 8 720 28S1210 52 1440 22V60H0Z'/></svg>") no-repeat 0 0 / 100% 100% !important; -webkit-mask: none !important; mask: none !important; }
+  /* 검색: 분홍 테두리 알약 + 왼쪽 아이콘 칸 + 말풍선 결과 창 */
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-search { position: relative !important; display: flex !important; align-items: stretch !important; border-radius: 999px !important; background: #FFF7F6 !important; box-shadow: 0 0 0 2px #DDA29C, 0 6px 14px -6px rgba(170,110,104,.45) !important; overflow: visible !important; min-height: 44px !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-search .ts-ico { position: static !important; display: grid !important; place-items: center !important; width: 52px !important; flex: none !important; border-radius: 999px 0 0 999px !important; background: #EFC9C4 !important; color: #FFFFFF !important; transform: none !important; cursor: pointer; clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-search .ts-ico svg { width: 20px !important; height: 20px !important; stroke-width: 2.6 !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox input#top-search { background: transparent !important; background-image: none !important; box-shadow: none !important; border: 0 !important; padding: 0 18px 0 10px !important; min-height: 44px !important; color: #373835 !important; width: clamp(220px, 24vw, 330px) !important; outline: none !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-pop { position: absolute; left: 0; right: 0; top: calc(100% + 16px); z-index: 80; padding: 10px; border-radius: 22px; background: #FFF9F8; box-shadow: 0 0 0 2px #DDA29C, 0 18px 34px -14px rgba(140,90,85,.45); }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-pop::before { content: ""; position: absolute; left: 34px; top: -11px; width: 20px; height: 20px; background: #FFF9F8; border-left: 2px solid #DDA29C; border-top: 2px solid #DDA29C; transform: rotate(45deg); border-radius: 4px 0 0 0; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-pop[hidden] { display: none !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-hit { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 14px; color: #373835 !important; text-decoration: none !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-hit:hover, html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-hit:focus { background: #F7E3E0; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-th { flex: none; width: 56px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #C3D3E6; display: grid; place-items: center; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-th img { width: 100%; height: 100%; object-fit: cover; } html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-th .ph { color: #536B88; font-weight: 800; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-tx { display: grid; min-width: 0; } html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-tx b { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-tx small { font-size: 12.5px; color: #555D62; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-none { margin: 8px 10px; color: #555D62; font-size: 14px; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-all { display: block; width: 100%; margin-top: 6px; padding: 10px; border: 0 !important; border-radius: 14px !important; background: #95ADCF !important; color: #fff !important; font-weight: 800; box-shadow: none !important; }
+
+  /* 시안 I: 로고 아이콘 노란색 통일 */
+  html body:not(.anon):not(.v2x) > header .top-row h1 a.brand-link::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E2B93B' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M3 10v4M7 7v10M11 4v16M15 8v8M19 10.5v3'/%3E%3C/svg%3E") !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-logo, html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-logo * { color: #E2B93B !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-logo-wave, html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-logo-wave * { color: #E2B93B !important; }
+
+  /* ===== 캔디 레트로: 수업 입장 · 학습자 · 교사 · 관리자 화면 띠 · 풋터 통일 ===== */
+  html body:not(.anon):not(.v2x) > header { background: #95ADCF !important; }
+  html body:not(.anon):not(.v2x) > header .top-row h1 a.brand-link, html body:not(.anon):not(.v2x) > header .top-row h1 a.brand-link * { color: #2F3A4C !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-topbar { background: #95ADCF !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-brand, html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-brand *, html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-uname { color: #2F3A4C !important; }
+  html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-brand .lb-logo, html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-brand .lb-logo * { color: #E2B93B !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter { background: #95ADCF !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter::before { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path fill='%2395ADCF' d='M0 34C220 6 470 8 720 28S1210 52 1440 22V60H0Z'/></svg>") no-repeat 0 0 / 100% 100% !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-brand, html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-desc, html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-contact dt, html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-contact dd, html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-contact a, html body:not(.anon):not(.v2x) > footer.app-footer#appFooter .af-copy { color: #2F3A4C !important; }
+
+  /* ===== 확정: 클라우드 그레이 — 내부 바탕 · 강조색 ===== */
+  html:root body:not(.anon):not(.v2x) { --pc-bg: #F5F6F7 !important; --pc-pk: #E6DDE6 !important; --pc-bl2: #66677F !important; background: #F5F6F7 !important; }
+  html:root body:not(.anon):not(.v2x) main#view#view#view#view#view .stat:nth-child(4) strong { background: #66677F !important; }
+  html:root body:not(.anon):not(.v2x) main#view#view#view#view#view .stat:nth-child(3) strong { background: #D7AFC8 !important; color: #fff !important; }
+  html:root body:not(.anon):not(.v2x) main#view#view#view#view#view .todo-cards .card:nth-child(3) .btn { background: #E7EAF0 !important; color: #45465A !important; }
+  html:root body:not(.anon):not(.v2x) main#view#view#view#view#view .todo-cards .card:nth-child(4) .btn { background: #EEEBEF !important; color: #45465A !important; }
+  html:root body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-open { background: #66677F !important; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -5372,6 +5597,18 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         if (Object.keys(times).length) await this.setSync(songId, times);
         return list.length;
       },
+      // 26단계: 가사 파일 넣기 — 한국어가 있으면 함께 저장('검수 완료'), 줄별 시간도 함께. rows = [{ vi, ko, verse, t }]
+      async importLyrics(songId, rows) {
+        const list = rows.map((r, i) => { const ko = String(r.ko || "").trim(); return { lineId: newLineId(), verse: r.verse || 1, vietnamese: String(r.vi).trim(), korean: ko, translationStatus: ko ? "검수 완료" : null, lineNumber: i + 1 }; })
+          .filter(l => l.vietnamese);
+        if (!list.length) throw new Error("넣을 가사가 없습니다.");
+        await Server.saveLyrics(songId, list.map(l => ({ lineId: l.lineId, verse: l.verse, vietnamese: l.vietnamese, korean: l.korean, translationStatus: l.translationStatus })), []);
+        try { await Server.insertOriginals(list.map(l => ({ line_id: l.lineId, song_id: songId, line_number: l.lineNumber, verse: l.verse, vietnamese: l.vietnamese, korean: l.korean, translation_status: l.translationStatus }))); } catch (e) { /* 원문 기록은 실패해도 가사는 그대로 */ }
+        await reloadSong(songId);
+        const times = {}; list.forEach((l, i) => { if (typeof rows[i].t === "number") times[l.lineId] = rows[i].t; });
+        if (Object.keys(times).length) await this.setSync(songId, times);
+        return { lines: list.length, ko: list.filter(l => l.korean).length, timed: Object.keys(times).length };
+      },
       // 38단계: 번역 초안 넣기 — map = { lineId: 한국어 }. 비어 있던 줄에만, 'AI 번역'으로 표시(검수 대상)
       async applyTranslations(songId, map) {
         const cur = this.getLyrics(songId);
@@ -6063,22 +6300,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     }
     return box;
   }
-  // 24단계: 누를 때만 반짝 — 누른 자리에서 작은 ✦ 몇 개가 퍼졌다 사라진다
-  (function () {
-    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-    document.addEventListener("pointerdown", e => {
-      const t = e.target.closest && e.target.closest("button, a.btn, .diamond, a.big-item, a.pcard, a.song, .login-tabs a");
-      if (!t) return;
-      for (let k = 0; k < 6; k++) {
-        const s = document.createElement("span"); s.className = "tap-spark"; s.textContent = "✦"; s.setAttribute("aria-hidden", "true");
-        const a = (Math.PI * 2 * k) / 6 + Math.random() * 0.6, r = 18 + Math.random() * 16;
-        s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px";
-        s.style.setProperty("--dx", Math.round(Math.cos(a) * r) + "px"); s.style.setProperty("--dy", Math.round(Math.sin(a) * r) + "px");
-        document.body.appendChild(s); setTimeout(() => s.remove(), 700);
-      }
-    }, { passive: true });
-  })();
+  // (누를 때 ✦ 반짝임 효과는 26단계에서 없앰)
   const CLEF_SVG = '<svg fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="100 -920 462 1231"><path transform="scale(1,-1)" d="M434 2Q464 -103 464 -170Q464 -223 427.0 -257.0Q390 -291 337 -291Q287 -291 250.0 -261.5Q213 -232 213 -190Q213 -160 233.5 -133.5Q254 -107 283.5 -107.0Q313 -107 331.5 -128.5Q350 -150 350 -178Q350 -240 280 -240Q298 -268 338 -268Q353 -268 368.5 -263.5Q384 -259 401.0 -248.0Q418 -237 428.5 -213.5Q439 -190 439 -157Q439 -136 411 -6Q389 -12 356 -12Q259 -12 189.5 60.0Q120 132 120 232Q120 267 131.5 303.0Q143 339 157.5 366.5Q172 394 200.5 428.5Q229 463 248.5 483.5Q268 504 303 539Q280 621 280 689Q280 779 313.0 839.5Q346 900 379 900Q389 900 401.5 887.0Q414 874 426.0 851.0Q438 828 446.5 790.5Q455 753 455 710Q455 551 342 447L368 329Q384 332 397 332Q458 332 500.0 282.5Q542 233 542 162Q542 44 434 2ZM426 746Q426 801 394 801Q358 801 333.0 748.0Q308 695 308 630Q308 588 321 557Q359 580 392.5 639.5Q426 699 426 746ZM498 128Q498 183 466.0 216.0Q434 249 383 249L428 23Q498 52 498 128ZM407 17 361 247Q334 241 311.5 214.0Q289 187 289 158Q289 143 295.0 128.5Q301 114 309.5 104.0Q318 94 327.0 86.0Q336 78 342.0 74.5Q348 71 348 71L340 66Q307 75 277.5 106.0Q248 137 248 184Q248 231 277.5 270.5Q307 310 343 323L325 430Q168 299 168 177Q168 104 223.0 55.0Q278 6 348 6Q365 6 407 17Z"/></svg>';
   const GOOGLE_LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 
@@ -7409,6 +7631,326 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     .hp .hp-tl ol::before { right: calc(100% - (100% + 10px) * 6 / 7 - 8px) !important; }
   }
   @media (min-width: 981px) and (max-width: 1180px) { .hp .hp-tl ol::before { right: calc((100% - 48px) / 5 - 8px) !important; } }
+  /* ===== 시안: 구글 로그인 — 하얀 클레이 알약 ===== */
+  .hp .hp-glogin { padding: 11px 22px !important; border-radius: 999px !important; border: 0 !important; background: radial-gradient(120% 140% at 30% 15%, #FFFFFF 0%, #F8F9FB 55%, #ECEFF4 100%) !important; color: #1F2433 !important; font-weight: 800 !important; font-size: 15px !important;
+    box-shadow: 0 8px 18px rgba(110,125,160,.18), inset 0 -3px 6px rgba(170,180,205,.25), inset 0 2px 3px #fff !important; }
+  .hp .hp-glogin svg { width: 20px !important; height: 20px !important; }
+  /* ===== 시안: 학습 방법 — 핀 꽂은 포스터 ===== */
+  .hp .hp-method { background-color: #FBFBFC !important; background-image: linear-gradient(#ECEEF2 1px, transparent 1px), linear-gradient(90deg, #ECEEF2 1px, transparent 1px) !important; background-size: 56px 56px !important; }
+  .hp .hp-pboard { position: relative; margin: 46px 0 30px; }
+  .hp .hp-pdash { position: absolute; left: -2%; right: -2%; top: 10px; height: 280px; pointer-events: none; }
+  .hp .hp-pdash svg { width: 100%; height: 100%; }
+  .hp .hp-posters { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  .hp .hp-poster { position: relative; padding: 9px; border-radius: 20px; background: var(--fr); box-shadow: 0 16px 28px -10px rgba(110,120,150,.30); }
+  .hp .hp-poster:nth-child(even) { margin-top: 56px; }
+  .hp .hp-pin-in { position: relative; display: grid; gap: 6px; align-content: start; min-height: 168px; padding: 18px 14px 16px; border-radius: 13px; background: #fff; }
+  .hp .hp-pin { position: absolute; left: 50%; top: -20px; transform: translateX(-50%); width: 30px; height: 40px; z-index: 2; }
+  .hp .hp-pin::before { content: ""; position: absolute; left: 2px; top: 0; width: 26px; height: 26px; border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%, rgba(255,255,255,.95) 0 3px, transparent 4px), radial-gradient(circle at 50% 50%, var(--pin) 0 58%, color-mix(in srgb, var(--pin) 68%, #000) 100%); box-shadow: 0 6px 8px rgba(0,0,0,.18); }
+  .hp .hp-pin::after { content: ""; position: absolute; left: 7px; top: 19px; width: 16px; height: 12px; border-radius: 0 0 8px 8px; background: color-mix(in srgb, var(--pin) 78%, #000); }
+  .hp .hp-pico { position: absolute; right: 12px; top: 14px; width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--ac); color: #fff; }
+  .hp .hp-pico .hp-ico { width: 22px !important; height: 22px !important; color: #fff !important; }
+  .hp .hp-pno { font-size: 34px; line-height: 1; font-weight: 500; letter-spacing: -.02em; color: var(--ac); }
+  .hp .hp-poster b { margin-top: 10px; font-size: 16px; font-weight: 800; color: #1F2433; word-break: keep-all; }
+  .hp .hp-pp { font-size: 13.5px; line-height: 1.55; color: #4A5163; word-break: keep-all; }
+  .hp .hp-poster:hover { transform: translateY(-4px); transition: transform .25s ease; }
+  @media (max-width: 1180px) { .hp .hp-posters { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 40px; } .hp .hp-pdash { display: none; } }
+  @media (max-width: 620px) { .hp .hp-posters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hp .hp-poster:nth-child(even) { margin-top: 30px; } }
+
+  /* ===== 시안 B: 대문 파스텔 클레이(살짝) ===== */
+  .hp { --pb: #E6E9EE; --pk: #F1C6C3; --pkt: #84413E; --bl: #94AAD3; --bl2: #7891C4;
+    --up: 5px 6px 14px rgba(158,170,190,.32), -5px -5px 12px rgba(255,255,255,.78); --up-s: 3px 4px 8px rgba(158,170,190,.30), -3px -3px 7px rgba(255,255,255,.78);
+    --in: inset 2px 2px 5px rgba(158,170,190,.32), inset -2px -2px 5px rgba(255,255,255,.78); background: var(--pb) !important; }
+  .hp .hp-head { background: var(--pb) !important; }
+  .hp .hp-hero::before { background: var(--pb) !important; }
+  .hp .hp-head .hp-mlink.on { background: var(--pb) !important; box-shadow: var(--in) !important; border-radius: 999px !important; }
+  .hp .hp-btn, .hp .hp-btn-line { background: var(--bl2) !important; color: #fff !important; border: 0 !important; box-shadow: 5px 7px 14px rgba(120,135,175,.38), inset 0 2px 3px rgba(255,255,255,.3) !important; }
+  .hp .hp-btn .hp-ico { color: #fff !important; }
+  .hp .hp-kick, .hp .hp-skick { color: #C8706C !important; }
+  .hp .hp-panel { background: var(--pb) !important; border: 0 !important; box-shadow: var(--up) !important; }
+  .hp .hp-method { background-color: var(--pb) !important; background-image: linear-gradient(rgba(255,255,255,.55) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.55) 1px, transparent 1px) !important; }
+  .hp .hp-feats .hp-feat .hp-fico, .hp .hp-goal .hp-fico, .hp .hp-gi .hp-gico { background: var(--pb) !important; box-shadow: var(--up-s) !important; border-radius: 14px !important; }
+  .hp .hp-feats .hp-feat:nth-child(odd) .hp-ico, .hp .hp-gi:nth-child(odd) .hp-gico .hp-ico { color: var(--bl2) !important; }
+  .hp .hp-feats .hp-feat:nth-child(even) .hp-ico, .hp .hp-gi:nth-child(even) .hp-gico .hp-ico { color: #D07F7A !important; }
+  .hp .hp-card { background: var(--pb) !important; border: 0 !important; box-shadow: var(--up) !important; border-radius: 22px !important; }
+  .hp .hp-card .hp-pic { box-shadow: var(--in) !important; }
+  .hp .hp-poster { box-shadow: var(--up-s) !important; }
+  .hp .hp-tl ol::before { background: linear-gradient(90deg, var(--pk), var(--bl)) !important; }
+  .hp .hp-tl .tl-dot { background: var(--pb) !important; border-color: var(--bl2) !important; box-shadow: var(--up-s) !important; }
+  .hp .hp-tl li.ev .tl-dot { background: var(--pk) !important; border-color: #D07F7A !important; }
+  .hp .hp-foot { background: var(--bl) !important; }
+  .hp .hp-foot, .hp .hp-foot * { color: #22304F !important; }
+  .hp .hp-foot .hp-copyr { color: #33436A !important; border-top-color: rgba(255,255,255,.35) !important; }
+  .hp .hp-foot::before { background: var(--bl) !important; -webkit-mask: radial-gradient(60px 36px at 60px 72px, #000 98%, transparent) repeat-x 0 0 / 120px 72px !important; mask: radial-gradient(60px 36px at 60px 72px, #000 98%, transparent) repeat-x 0 0 / 120px 72px !important; }
+
+  /* ----- 시안 B+: 머리 = 풋터처럼(파스텔 파랑 띠 + 아래 물결 + 클레이 판) ----- */
+  .hp > .hp-head, .hp .hp-head { background: var(--bl) !important; box-shadow: none !important; backdrop-filter: none !important; padding: 12px clamp(12px, 2.4vw, 32px) 14px !important; position: sticky !important; }
+  .hp .hp-head { overflow: visible !important; }
+  .hp.hp .hp-head.hp-head::after { content: "" !important; display: block !important; position: absolute !important; left: 0 !important; right: 0 !important; top: auto !important; bottom: -26px !important; height: 28px !important; background: var(--bl) !important; pointer-events: none !important;
+    -webkit-mask: radial-gradient(60px 28px at 60px 0, #000 98%, transparent) repeat-x 0 0 / 120px 28px; mask: radial-gradient(60px 28px at 60px 0, #000 98%, transparent) repeat-x 0 0 / 120px 28px; pointer-events: none; }
+  .hp .hp-head-in { max-width: 1320px !important; margin: 0 auto !important; height: 64px !important; border-radius: 24px !important; background: var(--pb) !important; padding: 0 14px 0 18px !important;
+    box-shadow: 4px 5px 12px rgba(60,80,130,.18), inset 0 2px 3px rgba(255,255,255,.7) !important; }
+  .hp .hp-hero { margin-top: 30px !important; }
+  /* ----- 학습 목표(하얀 판) · 학습 방법(연한 라벤더 판)으로 구역 구분 ----- */
+  .hp .hp-goals.hp-panel { background: #F8F9FB !important; }
+  .hp .hp-method { background-color: #E9ECF6 !important; background-image: linear-gradient(rgba(255,255,255,.7) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.7) 1px, transparent 1px) !important; }
+  .hp .hp-method .hp-skick { color: #6E7FB8 !important; }
+  /* ----- V-POP: 갈색 무대 · 조명 · 객석 없앰, 필름은 남기고 차가운 남색 + 파스텔 장면 ----- */
+  .hp .hp-cinema { background: #EEF1F5 !important; color: #2F3647 !important; box-shadow: var(--up) !important; padding-bottom: 70px !important; }
+  .hp .hp-cinema::before, .hp .hp-cinema::after, .hp .cn-lights, .hp .cn-seats { display: none !important; }
+  .hp .cn-k { color: #C8706C !important; }
+  .hp .cn-big { color: #3A4256 !important; text-shadow: none !important; }
+  .hp .cn-sub { color: #5B6478 !important; }
+  .hp .cn-h { color: #3A4256 !important; font-weight: 600 !important; }
+  .hp .cn-h::after { background: var(--bl) !important; }
+  .hp .cn-bubble { background: #FFFFFF !important; color: #2F3647 !important; box-shadow: var(--up-s) !important; }
+  .hp .hp-film { background: linear-gradient(180deg, #34405C, #3D4A68 50%, #34405C) !important; box-shadow: 0 18px 30px -16px rgba(52,64,92,.45) !important; }
+  .hp .hp-frame + .hp-frame { border-left-color: #29324A !important; }
+  .hp .hp-cinema .f1 .hp-shot { background: linear-gradient(160deg, #8EA3D4 0%, #6F84B8 55%, #55678F 100%) !important; }
+  .hp .hp-cinema .f2 .hp-shot { background: linear-gradient(160deg, #DE9D9B 0%, #BE7778 55%, #93575F 100%) !important; }
+  .hp .hp-cinema .f3 .hp-shot { background: linear-gradient(160deg, #9DBBA7 0%, #77997F 55%, #587A66 100%) !important; }
+  .hp .hp-cinema .f4 .hp-shot { background: linear-gradient(160deg, #AD9FD8 0%, #8A7ABD 55%, #675A92 100%) !important; }
+  .hp .hp-filmwrap::before { background: repeating-linear-gradient(90deg, rgba(120,145,196,.4) 0 14px, transparent 14px 26px) !important; }
+  .hp .hp-cinema .hp-key { background: var(--pb) !important; border: 0 !important; box-shadow: var(--up-s) !important; }
+  .hp .hp-cinema .hp-key h4 { color: #2F3647 !important; }
+  .hp .hp-cinema .hp-key p:last-child { color: #5B6478 !important; }
+  .hp .hp-cinema .hp-ken { color: var(--bl2) !important; }
+
+  /* ===== 시안 C: 레퍼런스 톤 정리 ===== */
+  .hp { --bl: #94ABD6; --bl2: #6A82BC; --bl3: #5A72AC; --pk: #F2C5C3; --pkt: #8A4744; --li: #B9AEDB; --pe: #F3D2C6; --ink: #3A4257; }
+  /* 머리: 흰 줄 없앰 · 커튼 대신 아주 완만한 곡선 */
+  .hp .hp-head-in { border: 0 !important; box-shadow: 0 6px 16px rgba(60,80,130,.14) !important; }
+  .hp .hp-head { padding-bottom: 12px !important; border: 0 !important; }
+  .hp.hp .hp-head.hp-head::after { -webkit-mask: none !important; mask: none !important; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'><path fill='%2394ABD6' d='M0 0H1440V14C1180 34 960 36 720 26S260 4 0 20Z'/></svg>") no-repeat 0 0 / 100% 100% !important; bottom: -22px !important; height: 24px !important; }
+  /* 기능 줄: 아이콘 뒤 튀어나온 배경 없앰 */
+  .hp .hp-feats .hp-feat .hp-fico { background: none !important; box-shadow: none !important; }
+  .hp .hp-feats .hp-feat:nth-child(1) .hp-ico { color: var(--bl2) !important; } .hp .hp-feats .hp-feat:nth-child(2) .hp-ico { color: #C9746F !important; }
+  .hp .hp-feats .hp-feat:nth-child(3) .hp-ico { color: #8574BD !important; } .hp .hp-feats .hp-feat:nth-child(4) .hp-ico { color: #6A957F !important; }
+  /* 아티스트 · 인기 노래 카드: 하얀색 */
+  .hp .hp-card { background: #FFFFFF !important; box-shadow: 0 8px 20px -10px rgba(90,105,140,.30) !important; }
+  .hp .hp-card .hp-pic { box-shadow: none !important; }
+  /* 학습 방법 알아보기: 더 진한 파랑 */
+  .hp .hp-btn, .hp .hp-btn-line { background: var(--bl3) !important; box-shadow: 0 8px 18px -6px rgba(70,90,150,.55) !important; }
+  /* 학습 목표: 하얀 판 · 학습 방법: 모눈 없이 분홍→라일락 은은한 판 */
+  .hp .hp-method { background: linear-gradient(135deg, #F8EEEE 0%, #F1EEF8 50%, #E9EEF8 100%) !important; background-image: linear-gradient(135deg, #F8EEEE 0%, #F1EEF8 50%, #E9EEF8 100%) !important; }
+  .hp .hp-method .hp-skick { color: #8574BD !important; }
+  .hp .hp-goals .hp-skick { color: #C9746F !important; }
+  .hp .hp-goals .hp-gi .hp-gico { background: none !important; box-shadow: none !important; }
+  .hp .hp-pdash path { stroke: #C3BED6 !important; }
+  .hp .hp-tl ol::before { background: linear-gradient(90deg, var(--pk), var(--li), var(--bl)) !important; }
+  .hp .hp-tl .tl-dot { border-color: var(--bl2) !important; }
+  .hp .hp-tl li.ev:nth-child(3) .tl-dot { background: #C9746F !important; border-color: #C9746F !important; }
+  .hp .hp-tl li.ev:nth-child(5) .tl-dot { background: var(--li) !important; border-color: #8574BD !important; }
+  /* V-POP: 남색 필름 + 파스텔 장면은 유지, 글자색만 정리 */
+  .hp .cn-k { color: #8574BD !important; }
+  .hp .cn-h::after { background: var(--li) !important; }
+  .hp .hp-cinema .hp-key:nth-child(5n+1) .hp-ken { color: var(--bl2) !important; } .hp .hp-cinema .hp-key:nth-child(5n+2) .hp-ken { color: #C9746F !important; }
+  .hp .hp-cinema .hp-key:nth-child(5n+3) .hp-ken { color: #8574BD !important; } .hp .hp-cinema .hp-key:nth-child(5n+4) .hp-ken { color: #CF845D !important; } .hp .hp-cinema .hp-key:nth-child(5n) .hp-ken { color: #6A957F !important; }
+  /* 풋터: 커튼 대신 부드러운 물결 */
+  .hp .hp-foot { background: var(--bl) !important; }
+  .hp .hp-foot::before { -webkit-mask: none !important; mask: none !important; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path fill='%2394ABD6' d='M0 34C220 6 470 8 720 28S1210 52 1440 22V60H0Z'/></svg>") no-repeat 0 0 / 100% 100% !important; top: -48px !important; height: 50px !important; }
+
+  /* 시안 D: 배너 안 흰 타원 판 없앰 — 파랑 띠 위에 바로(구글 버튼만 흰색) */
+  .hp.hp .hp-head .hp-head-in { background: transparent !important; box-shadow: none !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .hp .hp-head :is(.hp-brand, .hp-brand *, .hp-bname) { color: #22304F !important; }
+  .hp .hp-head .hp-logo-wave, .hp .hp-head .hp-logo-wave * { color: #FFFFFF !important; }
+  .hp .hp-head .hp-mlink { color: #2A3858 !important; background: transparent !important; box-shadow: none !important; }
+  .hp .hp-head .hp-mlink.on { background: transparent !important; box-shadow: none !important; color: #16213D !important; font-weight: 800 !important; text-decoration: underline 2px #FFFFFF; text-underline-offset: 8px; }
+
+  /* 시안 E: 배너 규격 · 글씨 크기 맞춤 */
+  .hp > .hp-head, .hp .hp-head { padding: 6px clamp(16px, 3vw, 40px) 4px !important; }
+  .hp.hp .hp-head .hp-head-in { height: 62px !important; padding: 0 !important; align-items: center !important; }
+  .hp .hp-head .hp-brand { font-size: 21px !important; font-weight: 800 !important; gap: 10px !important; letter-spacing: -0.02em !important; }
+  .hp .hp-head .hp-logo-wave { width: 24px !important; height: 24px !important; }
+  .hp .hp-head .hp-menu { gap: 34px !important; }
+  .hp .hp-head .hp-mlink { font-size: 16px !important; font-weight: 600 !important; padding: 6px 2px !important; line-height: 1.2 !important; }
+  .hp .hp-head .hp-mlink.on { text-underline-offset: 7px !important; }
+  .hp .hp-glogin { height: 42px !important; padding: 0 20px !important; font-size: 15px !important; display: inline-flex !important; align-items: center !important; gap: 9px !important; }
+  .hp .hp-glogin svg { width: 18px !important; height: 18px !important; }
+  .hp.hp .hp-head.hp-head::after { bottom: -18px !important; height: 20px !important; }
+
+  .hp.hp .hp-head .hp-head-in > * { align-self: center !important; display: flex !important; align-items: center !important; height: 62px !important; margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  .hp.hp .hp-head .hp-menu .hp-mlink, .hp.hp .hp-head .hp-brand { display: inline-flex !important; align-items: center !important; margin: 0 !important; }
+
+  .hp.hp .hp-head .hp-gwrap { margin: 0 !important; }
+
+  /* ===== 시안 F: 받은 팔레트 적용 · 구역 상자 없앰 · 15주 흐름 대칭 ===== */
+  .hp { --background: #E8EAE5; --surface: #F0F0EA; --highlight: #F7F9F7; --primary: #95ADCF; --primary-light: #C3D3E6; --primary-dark: #536B88;
+    --pink: #EFC9C4; --rose: #DDA29C; --green: #ABBDA8; --mint: #CFDFD8; --lavender: #B4B5D4; --yellow: #EDE0B9; --beige: #E6D9CB; --brown: #BEA89B;
+    --text-primary: #373835; --text-secondary: #555D62; --shadow-dark: #C8CCC5; --shadow-light: #F7F9F7;
+    --pb: var(--background); --bl: var(--primary); --bl2: var(--primary-dark); --bl3: var(--primary-dark);
+    --up: 5px 6px 14px rgba(200,204,197,.75), -5px -5px 12px rgba(247,249,247,.9); --up-s: 3px 4px 9px rgba(200,204,197,.75), -3px -3px 8px rgba(247,249,247,.9);
+    --in: inset 2px 2px 5px rgba(200,204,197,.8), inset -2px -2px 5px rgba(247,249,247,.9);
+    background: var(--background) !important; color: var(--text-primary) !important; }
+  .hp .hp-hero::before { background: var(--background) !important; }
+  .hp .hp-head { background: var(--primary) !important; }
+  .hp.hp .hp-head.hp-head::after { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'><path fill='%2395ADCF' d='M0 0H1440V14C1180 34 960 36 720 26S260 4 0 20Z'/></svg>") no-repeat 0 0 / 100% 100% !important; }
+  .hp .hp-head :is(.hp-brand, .hp-brand *, .hp-bname), .hp .hp-head .hp-mlink { color: #2F3A4C !important; }
+  .hp .hp-head .hp-mlink.on { color: #1F2733 !important; text-decoration-color: var(--highlight) !important; }
+  .hp .hp-glogin { background: var(--highlight) !important; color: var(--text-primary) !important; }
+  .hp :is(h1, h2, h3, h4, .hp-title, .hp-sh) { color: var(--text-primary) !important; }
+  .hp :is(.hp-lede, .hp-pp, .st-p, .hp-gi p, .hp-feat p, .hp-tl span:not(.tl-dot)) { color: var(--text-secondary) !important; }
+  .hp .hp-kick { color: var(--rose) !important; }
+  .hp .hp-btn, .hp .hp-btn-line { background: var(--primary-dark) !important; color: #fff !important; box-shadow: 0 8px 18px -6px rgba(83,107,136,.55) !important; }
+  .hp .hp-feats .hp-feat:nth-child(1) .hp-ico { color: var(--primary-dark) !important; } .hp .hp-feats .hp-feat:nth-child(2) .hp-ico { color: var(--rose) !important; }
+  .hp .hp-feats .hp-feat:nth-child(3) .hp-ico { color: #7F80AE !important; } .hp .hp-feats .hp-feat:nth-child(4) .hp-ico { color: #7E9A7B !important; }
+  .hp .hp-card { background: var(--highlight) !important; box-shadow: 0 8px 20px -12px rgba(120,126,116,.45) !important; }
+  /* 구역 상자 없앰: 학습 목표 · 학습 방법 · V-POP을 바탕 위에 바로 */
+  .hp .hp-panel, .hp .hp-goals.hp-panel, .hp .hp-method, .hp .hp-cinema { background: transparent !important; background-image: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; }
+  .hp .hp-goals, .hp .hp-method { padding-left: 0 !important; padding-right: 0 !important; }
+  .hp .hp-goals.hp-panel, .hp .hp-method.hp-panel { margin-top: 96px !important; }
+  .hp .hp-cinema { margin-top: 80px !important; }
+  .hp .hp-skick { letter-spacing: .18em !important; }
+  .hp .hp-goals .hp-skick { color: var(--rose) !important; } .hp .hp-method .hp-skick { color: #7F80AE !important; }
+  .hp .hp-phead { position: relative; padding-bottom: 18px; border-bottom: 1px solid rgba(85,93,98,.14); }
+  .hp .hp-gi { border-color: rgba(85,93,98,.14) !important; }
+  .hp .hp-goals .hp-gi .hp-gico { background: none !important; box-shadow: none !important; }
+  .hp .hp-poster { box-shadow: 0 14px 26px -14px rgba(120,126,116,.55) !important; }
+  .hp .hp-pin-in { background: var(--highlight) !important; }
+  .hp .hp-poster b { color: var(--text-primary) !important; }
+  .hp .hp-pdash path { stroke: #BFC4BB !important; }
+  /* 15주 수업 흐름: 점 · 글씨를 칸 가운데로, 선은 첫 점부터 끝 점까지 */
+  .hp .hp-tl h3 { text-align: center !important; }
+  .hp .hp-tl ol { gap: 12px !important; }
+  .hp .hp-tl li { justify-items: center !important; text-align: center !important; }
+  .hp .hp-tl .tl-dot { left: 50% !important; transform: translateX(-50%) !important; }
+  .hp .hp-tl ol::before { left: calc((100% - 48px) / 10) !important; right: calc((100% - 48px) / 10) !important; background: linear-gradient(90deg, var(--pink), var(--lavender), var(--primary)) !important; }
+  .hp .hp-tl .tl-dot { background: var(--highlight) !important; border-color: var(--primary-dark) !important; }
+  .hp .hp-tl li.ev:nth-child(3) .tl-dot { background: var(--rose) !important; border-color: var(--rose) !important; }
+  .hp .hp-tl li.ev:nth-child(5) .tl-dot { background: var(--lavender) !important; border-color: #7F80AE !important; }
+  .hp .hp-tl b, .hp .hp-tl li.ev b { color: var(--text-primary) !important; }
+  /* V-POP(제안 확정 전 · 상자만 없앰) */
+  .hp .cn-big { color: var(--text-primary) !important; } .hp .cn-sub { color: var(--text-secondary) !important; } .hp .cn-k { color: #7F80AE !important; }
+  .hp .cn-bubble { background: var(--highlight) !important; }
+  .hp .hp-cinema .hp-key { background: var(--highlight) !important; box-shadow: 0 8px 20px -12px rgba(120,126,116,.45) !important; }
+  .hp .hp-foot { background: var(--primary) !important; }
+  .hp .hp-foot::before { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path fill='%2395ADCF' d='M0 34C220 6 470 8 720 28S1210 52 1440 22V60H0Z'/></svg>") no-repeat 0 0 / 100% 100% !important; }
+  .hp .hp-foot, .hp .hp-foot * { color: #26303F !important; }
+
+  .hp.hp .hp-tl ol { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  .hp.hp .hp-tl li { width: auto !important; min-width: 0 !important; }
+
+  /* ===== 시안 G: 구역마다 다른 배경 · 스크롤 모션 · 물결 없앰 · 필름 C ===== */
+  /* 위 · 아래 물결 없앰(곧은 띠) */
+  .hp.hp .hp-head.hp-head::after, .hp .hp-foot::before, .hp .hp-foot::after { display: none !important; background: none !important; }
+  .hp .hp-foot { margin-top: 0 !important; }
+  .hp .hp-phead { border-bottom: 0 !important; padding-bottom: 0 !important; }
+  /* 구역 배경: 화면 끝까지 꽉 차게 */
+  .hp .hp-hero, .hp .hp-feats, .hp .hp-vpop, .hp .hp-goals, .hp .hp-method, .hp .hp-cinema { position: relative; isolation: isolate; }
+  .hp { background: #F7F1E8 !important; }
+  .hp .hp-hero::before { background: #F7F1E8 !important; }
+  .hp .hp-hero::after { opacity: .55 !important; }
+  .hp .hp-feats, .hp .hp-vpop { box-shadow: 0 0 0 100vmax #F7F1E8 !important; clip-path: inset(0 -100vmax); }
+  .hp .hp-hero { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300'><path d='M-10 260 C120 120 260 300 380 160 S560 40 620 80' fill='none' stroke='%23C9A96A' stroke-width='1.6' opacity='.7'/></svg>") !important; background-repeat: no-repeat !important; background-position: 0 100% !important; background-size: 46% auto !important; }
+  .hp .hp-goals.hp-panel { background: #F5E4D9 !important; box-shadow: 0 0 0 100vmax #F5E4D9 !important; clip-path: inset(0 -100vmax); margin-top: 90px !important; padding-top: 90px !important; padding-bottom: 110px !important; }
+  .hp .hp-method.hp-panel { background: #E4E8DC !important; background-image: none !important; box-shadow: 0 0 0 100vmax #E4E8DC !important; clip-path: inset(0 -100vmax); margin-top: 0 !important; padding-top: 90px !important; padding-bottom: 110px !important; }
+  .hp .hp-cinema { background: #E5E9F3 !important; box-shadow: 0 0 0 100vmax #E5E9F3 !important; clip-path: inset(0 -100vmax); margin-top: 0 !important; padding-top: 90px !important; padding-bottom: 110px !important; }
+  .hp .hp-warm { margin-top: 0 !important; padding-top: 0 !important; }
+  .hp .sx-deco.dg1 { position: absolute; right: -40px; top: 30px; width: 220px; height: 220px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><g fill='%2396A08A' opacity='.35'><path d='M100 190 C98 140 100 80 120 20' stroke='%2396A08A' stroke-width='2' fill='none'/><ellipse cx='88' cy='150' rx='16' ry='7' transform='rotate(-35 88 150)'/><ellipse cx='114' cy='130' rx='16' ry='7' transform='rotate(30 114 130)'/><ellipse cx='96' cy='105' rx='15' ry='6' transform='rotate(-40 96 105)'/><ellipse cx='122' cy='84' rx='15' ry='6' transform='rotate(28 122 84)'/><ellipse cx='108' cy='58' rx='13' ry='5' transform='rotate(-38 108 58)'/></g></svg>") no-repeat center / contain; pointer-events: none; z-index: -1; }
+  /* 스크롤 모션 */
+  .hp .sx { opacity: 0; transform: translateY(56px); transition: opacity .9s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+  .hp .sx.sx-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .hp .sx { opacity: 1; transform: none; transition: none; } }
+  /* 학습 목표: 마스킹테이프 붙인 종이 노트 */
+  .hp .hp-goals .hp-grow { gap: 26px !important; }
+  .hp .hp-goals .hp-gi { position: relative; border: 0 !important; padding: 30px 22px 24px !important; background: #FBF8F3 !important; box-shadow: 0 10px 22px -12px rgba(120,96,80,.35) !important; border-radius: 4px !important; }
+  .hp .hp-goals .hp-gi:nth-child(1) { background: #DCE7F5 !important; border-radius: 16px !important; transform: rotate(-1.2deg); }
+  .hp .hp-goals .hp-gi:nth-child(2) { background: #E8E6E1 !important; transform: rotate(.8deg); }
+  .hp .hp-goals .hp-gi:nth-child(3) { background: #FBF8F3 !important; background-image: repeating-linear-gradient(transparent 0 25px, rgba(120,130,150,.18) 25px 26px) !important; transform: rotate(-.6deg); }
+  .hp .hp-goals .hp-gi:nth-child(4) { background: #D6DEEA !important; transform: rotate(1.1deg); }
+  .hp .hp-goals .hp-gi::before { content: ""; position: absolute; left: 50%; top: -12px; width: 78px; height: 24px; transform: translateX(-50%) rotate(-3deg); background: rgba(240,234,220,.88); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .hp .hp-goals .hp-gi:nth-child(2)::before { background: rgba(201,194,226,.85); } .hp .hp-goals .hp-gi:nth-child(4)::before { background: rgba(190,213,236,.9); }
+  .hp .hp-goals .hp-gi + .hp-gi { border-left: 0 !important; }
+  /* 학습 방법(세이지 판 위 포스터) */
+  .hp .hp-pin-in { background: #FCFBF7 !important; }
+  .hp .hp-pdash path { stroke: #AEB7A2 !important; }
+  /* V-POP 필름 C: 진한 남색 띠 + 크림 장면 + 시대 색 띠 */
+  .hp .hp-film { background: #536B88 !important; }
+  .hp .hp-frame + .hp-frame { border-left-color: #465C77 !important; }
+  .hp .hp-shot, .hp .hp-cinema .f1 .hp-shot, .hp .hp-cinema .f2 .hp-shot, .hp .hp-cinema .f3 .hp-shot, .hp .hp-cinema .f4 .hp-shot { background: #F7F9F7 !important; color: #373835 !important; border-top: 9px solid var(--k) !important; filter: none !important; }
+  .hp .hp-cinema .f1 { --k: #C3D3E6; } .hp .hp-cinema .f2 { --k: #EFC9C4; } .hp .hp-cinema .f3 { --k: #CFDFD8; } .hp .hp-cinema .f4 { --k: #EDE0B9; }
+  .hp .hp-shot::before, .hp .hp-shot::after { display: none !important; }
+  .hp .hp-shot h3 { color: #373835 !important; }
+  .hp .hp-shot :is(p, .hp-ftext) { color: #555D62 !important; }
+  .hp .hp-shot .hp-fyr { background: none !important; color: #373835 !important; font-weight: 800 !important; } .hp .hp-shot .hp-ftag { background: var(--k) !important; color: #373835 !important; border: 0 !important; }
+  .hp .hp-shot .hp-fno { color: rgba(55,56,53,.16) !important; }
+  /* 장르 카드: 수채 붓자국 머리 */
+  .hp .hp-cinema .hp-key { position: relative; background: #FBFCFD !important; overflow: hidden; padding-top: 74px !important; box-shadow: 0 10px 22px -14px rgba(83,107,136,.45) !important; }
+  .hp .hp-cinema .hp-key::before { content: ""; position: absolute; left: 10px; right: 10px; top: 14px; height: 46px; background: var(--bs); -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 80' preserveAspectRatio='none'><path d='M6 22 C40 8 90 14 140 10 S260 6 330 12 S392 10 396 20 L392 30 L398 38 L390 48 L396 58 C360 70 300 66 240 70 S120 74 60 70 S14 72 8 64 L12 54 L4 44 L10 34 Z' fill='black'/></svg>") no-repeat 0 0 / 100% 100%; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 80' preserveAspectRatio='none'><path d='M6 22 C40 8 90 14 140 10 S260 6 330 12 S392 10 396 20 L392 30 L398 38 L390 48 L396 58 C360 70 300 66 240 70 S120 74 60 70 S14 72 8 64 L12 54 L4 44 L10 34 Z' fill='black'/></svg>") no-repeat 0 0 / 100% 100%; opacity: .85; }
+  .hp .hp-cinema .hp-key .hp-ken { position: absolute; left: 22px; top: 28px; color: #3E4A3C !important; }
+  .hp .hp-cinema .hp-key:nth-child(1) { --bs: #F2D3A6; } .hp .hp-cinema .hp-key:nth-child(2) { --bs: #CBD5B5; } .hp .hp-cinema .hp-key:nth-child(3) { --bs: #D8C8E8; }
+  .hp .hp-cinema .hp-key:nth-child(4) { --bs: #F3CACA; } .hp .hp-cinema .hp-key:nth-child(5) { --bs: #C9DCF0; }
+  .hp .hp-cinema .hp-key :is(.hp-ken) { color: #4A4A44 !important; }
+
+  .hp.hp .hp-cinema .hp-shot { box-shadow: none !important; background-image: none !important; } .hp.hp .hp-cinema .hp-frame::before, .hp.hp .hp-cinema .hp-frame::after { display: none !important; }
+
+  /* ===== 시안 H: 처음 화면 색은 변수(--first)로 · 풋터 물결 다시 ===== */
+  .hp { --first: #F7F1E8; background: var(--first) !important; }
+  .hp .hp-hero::before { background: var(--first) !important; }
+  .hp .hp-feats, .hp .hp-vpop { box-shadow: 0 0 0 100vmax var(--first) !important; }
+  .hp .hp-foot { position: relative !important; overflow: visible !important; margin-top: 60px !important; }
+  .hp.hp .hp-foot::before { content: "" !important; display: block !important; position: absolute !important; left: 0 !important; right: 0 !important; top: -48px !important; height: 50px !important;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path fill='%2395ADCF' d='M0 34C220 6 470 8 720 28S1210 52 1440 22V60H0Z'/></svg>") no-repeat 0 0 / 100% 100% !important; -webkit-mask: none !important; mask: none !important; }
+  .hp .hp-cinema { padding-bottom: 150px !important; }
+
+  /* ===== 시안 I: V-POP이란? · 기울어진 메모지 · 머리 살짝 안쪽 ===== */
+  .hp.hp.hp .hp-head .hp-head-in { padding: 0 28px !important; }
+  .hp .hp-head .hp-logo-wave, .hp .hp-head .hp-logo-wave * { color: #E2B93B !important; }
+  .hp .cn-big { font-size: clamp(46px, 5.6vw, 82px) !important; font-weight: 300 !important; letter-spacing: -.02em !important; line-height: 1.1 !important; }
+  .hp .cn-big .cn-q { font-size: .5em; font-weight: 600; margin-left: .18em; color: #555D62; letter-spacing: 0; }
+  .hp .cn-bubble { position: relative !important; z-index: 0; background: transparent !important; box-shadow: none !important; border-radius: 0 !important; max-width: 820px !important; margin-left: auto !important; margin-right: auto !important;
+    padding: 46px 52px 40px !important; transform: rotate(-2.2deg); filter: drop-shadow(0 16px 22px rgba(70,80,100,.18)) drop-shadow(0 2px 3px rgba(70,80,100,.10)); }
+  .hp .cn-bubble::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #FBF5EC; -webkit-mask: radial-gradient(circle 7px at 9px 0, transparent 97%, #000 100%) 0 0 / 18px 100% repeat-x; mask: radial-gradient(circle 7px at 9px 0, transparent 97%, #000 100%) 0 0 / 18px 100% repeat-x; }
+  .hp .cn-bubble::after { content: ""; position: absolute; left: -26px; top: 2px; width: 120px; height: 34px; transform: rotate(-38deg); background: rgba(222,150,152,.78);
+    -webkit-mask: radial-gradient(circle 4px at 0 50%, transparent 97%, #000) 0 0 / 100% 10px repeat-y, linear-gradient(#000, #000); -webkit-mask-composite: source-in; }
+  .hp .cn-bubble p { color: #45484A !important; line-height: 1.95 !important; font-size: 16px !important; }
+  .hp .cn-bubble.rv, .hp .cn-bubble.rv.in { rotate: 0deg; }
+
+  .hp.hp .hp-cinema .cn-bubble { rotate: -2.2deg !important; filter: drop-shadow(0 16px 22px rgba(70,80,100,.20)) drop-shadow(0 2px 3px rgba(70,80,100,.10)) !important; overflow: visible !important; }
+  .hp.hp .hp-cinema .cn-bubble::after { content: "" !important; display: block !important; position: absolute !important; left: -30px !important; top: -4px !important; width: 130px !important; height: 34px !important;
+    transform: rotate(-38deg) !important; background: rgba(222,150,152,.80) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; opacity: 1 !important; z-index: 2 !important;
+    -webkit-mask: radial-gradient(circle 4px at 0 50%, transparent 97%, #000) left / 51% 10px repeat-y, radial-gradient(circle 4px at 100% 50%, transparent 97%, #000) right / 51% 10px repeat-y !important;
+    mask: radial-gradient(circle 4px at 0 50%, transparent 97%, #000) left / 51% 10px repeat-y, radial-gradient(circle 4px at 100% 50%, transparent 97%, #000) right / 51% 10px repeat-y !important; }
+
+  /* 시안 J: V-POP 앞 레트로 LP(재킷 + 판, 천천히 회전) */
+  .hp { --band: #95ADCF; --lbl: #E76F51; }
+  .hp .cn-big { display: flex !important; align-items: center !important; justify-content: center !important; gap: .28em !important; }
+  .hp .cn-rec { position: relative; display: inline-block; width: 1.72em; height: 1.05em; flex: none; margin-right: .1em; }
+  .hp .cn-sleeve { position: absolute; left: 0; top: 0; width: 1.05em; height: 1.05em; border-radius: .05em; z-index: 2;
+    background: linear-gradient(180deg, transparent 0 58%, var(--lbl) 58% 64%, transparent 64% 68%, var(--band) 68% 74%, transparent 74% 78%, #E9C46A 78% 84%, transparent 84%), #F6EFE2;
+    box-shadow: 0 .06em .12em rgba(40,40,40,.22), inset 0 0 0 .012em rgba(0,0,0,.06); }
+  .hp .cn-sleeve::after { content: "V"; position: absolute; left: .1em; top: .06em; font-size: .3em; font-weight: 900; color: #3A3A36; letter-spacing: -.02em; }
+  .hp .cn-disc { position: absolute; left: .68em; top: .025em; width: 1em; height: 1em; border-radius: 50%; z-index: 1;
+    background: conic-gradient(from 20deg, rgba(255,255,255,.18), transparent 12%, transparent 45%, rgba(255,255,255,.14) 55%, transparent 68%), repeating-radial-gradient(circle, #1E1E22 0 .012em, #2B2B31 .012em .024em);
+    box-shadow: 0 .05em .12em rgba(0,0,0,.28); animation: cnspin 7s linear infinite; }
+  .hp .cn-lbl { position: absolute; inset: 34%; border-radius: 50%; background: radial-gradient(circle, #222 0 9%, var(--lbl) 10% 100%); }
+  @keyframes cnspin { to { transform: rotate(360deg); } }
+  .hp .cn-big .cn-q { margin-left: -.12em !important; }
+  @media (prefers-reduced-motion: reduce) { .hp .cn-disc { animation: none; } }
+
+  /* ===== 캔디 레트로(확정 시안) ===== */
+  .hp.hp.hp { --first: #F5F2EE !important; --band: #95ADCF !important; --lbl: #F2C14E !important; }
+  .hp.hp.hp .hp-head { background: #95ADCF !important; }
+  .hp.hp.hp .hp-head :is(.hp-brand, .hp-brand *, .hp-bname), .hp.hp.hp .hp-head .hp-mlink { color: #2F3A4C !important; }
+  .hp.hp.hp .hp-head .hp-mlink.on { color: #2F3A4C !important; text-decoration-color: #2F3A4C !important; }
+  .hp.hp.hp .hp-head .hp-logo-wave, .hp.hp.hp .hp-head .hp-logo-wave * { color: #E2B93B !important; }
+  .hp.hp.hp .hp-goals.hp-panel { background: #FCEBC2 !important; box-shadow: 0 0 0 100vmax #FCEBC2 !important; }
+  .hp.hp.hp .hp-method.hp-panel { background: #C9E6DE !important; box-shadow: 0 0 0 100vmax #C9E6DE !important; }
+  .hp.hp.hp .hp-cinema { background: #DCE3F5 !important; box-shadow: 0 0 0 100vmax #DCE3F5 !important; }
+  .hp.hp.hp :is(.hp-btn, .hp-btn-line) { background: #C94F6D !important; box-shadow: 0 8px 18px -6px rgba(201,79,109,.5) !important; }
+  .hp.hp.hp .hp-film { background: #3D4A7A !important; }
+  .hp.hp.hp .hp-foot { background: #95ADCF !important; }
+  .hp.hp.hp .hp-foot::before { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path fill='%2395ADCF' d='M0 34C220 6 470 8 720 28S1210 52 1440 22V60H0Z'/></svg>") no-repeat 0 0 / 100% 100% !important; }
+  .hp.hp.hp .hp-foot, .hp.hp.hp .hp-foot * { color: #2F3A4C !important; }
+
+  /* ===== 확정: 클라우드 그레이 (띠 · 풋터 #95ADCF) ===== */
+  .hp.hp.hp { --first: #F5F6F7 !important; --lbl: #D7AFC8 !important; }
+  .hp.hp.hp .hp-goals.hp-panel { background: #EEEBEF !important; box-shadow: 0 0 0 100vmax #EEEBEF !important; }
+  .hp.hp.hp .hp-method.hp-panel { background: #E7EAF0 !important; box-shadow: 0 0 0 100vmax #E7EAF0 !important; }
+  .hp.hp.hp .hp-cinema { background: #ECEEEA !important; box-shadow: 0 0 0 100vmax #ECEEEA !important; }
+  .hp.hp.hp :is(.hp-btn, .hp-btn-line) { background: #66677F !important; box-shadow: 0 8px 18px -6px rgba(102,103,127,.5) !important; }
+  .hp.hp.hp .hp-film { background: #45465A !important; }
+
 `;
   // 이미지 우선순위: 관리자가 올린 그림 → 관리자가 적은 URL → (노래만) 유튜브 미리보기 이미지 → 기본 그림
   function mediaSrc(path, url, videoId) {
@@ -7818,7 +8360,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       ["g_tone", "성조와 발음의 정확성 향상", "여섯 성조의 높낮이를 듣고 따라 하며, 녹음으로 내 발음을 확인합니다."],
       ["g_words", "어휘 및 일상 표현 습득", "가사 속 자주 쓰는 단어와 표현을 뜻 · 예문과 함께 익힙니다."],
       ["g_culture", "노래를 통한 문화 이해", "가사에 담긴 사랑 · 가족 · 일상의 정서로 현대 베트남 문화를 이해합니다."]];
-    const goals = el("section", { class: "hp-sec hp-goals hp-panel pv-ivory", id: "hp-goals" }, [
+    const goals = el("section", { class: "hp-sec hp-goals hp-panel pv-ivory", id: "hp-goals" }, [el("span", { class: "sx-deco dg1", "aria-hidden": "true" }), 
       el("div", { class: "hp-phead rv", "data-rv": "up" }, [el("div", null, [el("p", { class: "hp-skick", text: "LEARNING GOALS" }), el("h2", { class: "hp-sh hp-shi" }, [shIco("goal"), el("span", { text: "학습 목표" })])])]),
       el("div", { class: "hp-gwrap" }, [
         el("div", { class: "hp-grow" }, GOALS.map(([ic, h, p], k) => el("article", { class: "hp-gi rv", "data-rv": "up", style: "--d:" + (k * 0.09) + "s" }, [
@@ -7828,8 +8370,15 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const WEEKS = [["1주", "오리엔테이션 · 수준 진단"], ["2~7주", "주차별 노래 학습 · 퀴즈 · 녹음 과제"], ["8주", "중간평가"], ["9~14주", "노래 학습 · 응용 활동 · 피드백"], ["15주", "기말평가 · 학습 성과 발표"]];
     const method = el("section", { class: "hp-sec hp-method hp-panel pv-sand", id: "hp-method" }, [
       el("div", { class: "hp-phead rv", "data-rv": "up" }, [el("div", null, [el("p", { class: "hp-skick", text: "HOW IT WORKS" }), el("h2", { class: "hp-sh hp-shi" }, [shIco("method"), el("span", { text: "학습 방법" })])])]),
-      el("ol", { class: "hp-steps" }, flow.map(([ic, h, p], k) => el("li", { class: "rv", "data-rv": "left", style: "--d:" + (k * 0.07) + "s" }, [
-        el("span", { class: "st-no", text: String(k + 1).padStart(2, "0") }), el("b", { text: h }), el("span", { class: "st-p", text: p }), el("span", { class: "st-ico" }, [hpIco(ic)])]))),
+      (() => { // 시안: 핀 꽂은 포스터
+        const PC = [["#C3D3E6", "#95ADCF", "#536B88"], ["#EFC9C4", "#DDA29C", "#A6706A"], ["#CFDFD8", "#ABBDA8", "#5F7A62"], ["#DADBEB", "#B4B5D4", "#6B6D9A"],
+          ["#EDE0B9", "#D6C38A", "#8C7642"], ["#E6D9CB", "#BEA89B", "#7E665A"], ["#F4DEDA", "#DDA29C", "#A6706A"]];
+        const dash = el("span", { class: "hp-pdash", "aria-hidden": "true" });
+        dash.innerHTML = '<svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M-10 150 C 120 40, 220 260, 360 170 S 560 60, 640 150 S 860 280, 960 160 S 1120 60, 1210 140" fill="none" stroke="#B9BEC9" stroke-width="2" stroke-dasharray="9 9"/></svg>';
+        return el("div", { class: "hp-pboard" }, [dash, el("ol", { class: "hp-posters" }, flow.map(([ic, h, p], k) => el("li", { class: "hp-poster rv", "data-rv": "up",
+          style: "--d:" + (k * 0.07) + "s;--fr:" + PC[k][0] + ";--pin:" + PC[k][1] + ";--ac:" + PC[k][2] }, [el("span", { class: "hp-pin", "aria-hidden": "true" }),
+          el("div", { class: "hp-pin-in" }, [el("span", { class: "hp-pico" }, [hpIco(ic)]), el("span", { class: "hp-pno", text: String(k + 1).padStart(2, "0") }), el("b", { text: h }), el("span", { class: "hp-pp", text: p })])])))]);
+      })(),
       el("div", { class: "hp-tl rv", "data-rv": "draw" }, [el("h3", { text: "15주 수업 흐름" }), el("ol", null, WEEKS.map(([w, x], k) =>
         el("li", { class: k === 2 || k === 4 ? "ev" : "", style: "--d:" + (0.25 + k * 0.12) + "s" }, [el("span", { class: "tl-dot", "aria-hidden": "true" }), el("b", { text: w }), el("span", { text: x })])))])]);
     /* 58단계: V-POP 소개(메뉴 V-POP → 이 구역) — 흐름은 필름 스트립으로 */
@@ -7853,7 +8402,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       el("div", { class: "cn-lights", "aria-hidden": "true" }, [1, 2, 3, 4].map(k => el("span", { class: "cn-lamp l" + k }, [el("i", { class: "cn-beam" })]))),
       el("div", { class: "cn-inner" }, [
         el("p", { class: "cn-k rv", "data-rv": "up", text: "NOW SHOWING · V-POP" }),
-        el("h2", { class: "cn-big rv", "data-rv": "title", "aria-label": "V-POP" }, ["V-POP"]),
+        el("h2", { class: "cn-big rv", "data-rv": "title", "aria-label": "V-POP이란?" }, [el("span", { class: "cn-rec", "aria-hidden": "true" }, [el("span", { class: "cn-sleeve" }), el("span", { class: "cn-disc" }, [el("span", { class: "cn-lbl" })])]), "V-POP", el("span", { class: "cn-q", text: "이란?" })]),
         el("p", { class: "cn-sub rv", "data-rv": "up", text: "베트남의 음악, 시대를 노래하다" }),
         el("div", { class: "cn-bubble rv", "data-rv": "pop" }, [el("p", { text: "베트남의 대중음악은 전통 음악문화와 서구 대중음악의 영향, 그리고 디지털 음악산업의 발전 속에서 다양한 모습으로 변화해 왔습니다. 오늘날 V-POP(Vietnamese Pop)은 발라드와 팝을 넘어 랩 · 힙합 · R&B · 인디 · EDM까지 아우르며, 젊은 음악가들은 세계적인 흐름을 받아들이면서도 베트남 고유의 언어와 문화, 전통 선율을 작품에 담아냅니다. 그래서 베트남 대중음악을 살펴보는 일은 노래 감상을 넘어, 베트남 사회와 젊은 세대의 감수성을 이해하는 한 가지 방법이 됩니다." })]),
         el("h3", { class: "cn-h rv", "data-rv": "up", text: "베트남 대중음악의 흐름" }),
@@ -7873,6 +8422,13 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     shadow = host.attachShadow({ mode: "open" });
     const defs = el("div", { "aria-hidden": "true", style: "position:absolute;width:0;height:0;overflow:hidden" }); defs.innerHTML = '<svg width="0" height="0"><defs><linearGradient id="hpIcoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9A27A"/><stop offset="1" stop-color="#5A4433"/></linearGradient></defs></svg>';
     shadow.append(el("style", { text: HP_CSS }), defs, hpRoot);
+    try { // 시안 G: 구역이 화면에 들어오면 떠오르며 나타남
+      const sxs = hpRoot.querySelectorAll(".hp-feats, .hp-vpop, .hp-goals, .hp-method, .hp-cinema");
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("sx-in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+      sxs.forEach(x => { x.classList.add("sx"); io.observe(x); });
+      const deco = hpRoot.querySelectorAll(".sx-deco");
+      window.addEventListener("scroll", () => { const y = window.scrollY; deco.forEach((d, i) => { d.style.transform = "translateY(" + Math.round(y * (i % 2 ? -0.06 : 0.05)) + "px)"; }); }, { passive: true });
+    } catch (e) { /* 모션 없이도 그대로 보인다 */ }
     setView([host], "cover");
     drawPause(); drawCopy(); drawSong(); drawLesson(false); drawVpop();
     // 메뉴 밑줄: 지금 보고 있는 구역
@@ -8258,12 +8814,19 @@ if (typeof module !== "undefined") module.exports = UploadKit;
           try { await Repo.trashSong(s.id); msg.textContent = "'" + s.title + "' 곡을 삭제했습니다."; renderAdminSongs(); }
           catch (e) { del.disabled = false; msg.textContent = "삭제하지 못했습니다: " + (e.message || e); }
         });
+        const lf = el("button", { type: "button", class: "small-btn", text: "가사 파일", "aria-expanded": "false" });
+        lf.addEventListener("click", () => {
+          const open = tr.nextSibling && tr.nextSibling.classList && tr.nextSibling.classList.contains("lf-tr");
+          if (open) { tr.nextSibling.remove(); lf.setAttribute("aria-expanded", "false"); return; }
+          lf.setAttribute("aria-expanded", "true");
+          tr.after(el("tr", { class: "lf-tr" }, [el("td", { colspan: "6" }, [lyricsFileBox(s.id, () => { view(); })])]));
+        });
         const vid = youtubeId(s.videoUrl || "");
         tr.replaceChildren(el("td", { class: "num", text: String(s.id) }),
           el("td", null, [el("a", { href: "#/song/" + s.id, lang: "vi", text: s.title })]), el("td", { lang: "vi", text: s.artist || "" }),
           el("td", null, [el("span", { class: "tag" + (s.status === "ready" ? " ok" : ""), text: s.status === "ready" ? "가사 " + (s.lineCount || Repo.getLyrics(s.id).length) + "줄" : "준비 중" })]),
           el("td", null, [vid ? el("a", { href: canonicalVideoUrl(vid), target: "_blank", rel: "noopener", text: "영상" }) : el("span", { class: "muted", text: "없음" })]),
-          el("td", { class: "as-act" }, [edit, del]));
+          el("td", { class: "as-act" }, [lf, edit, del]));
       };
       const editMode = () => {
         const ti = el("input", { type: "text", lang: "vi", value: s.title || "", "aria-label": "곡명" }), ar = el("input", { type: "text", lang: "vi", value: s.artist || "", "aria-label": "가수" });
@@ -8291,9 +8854,10 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       tbody.replaceChildren(...list.map(row));
     }
     draw();
-    setView([el("p", { class: "kicker", text: "관리자 설정" }), el("h2", { text: "곡 수정 · 삭제" }),
+    setView([el("p", { class: "kicker", text: "관리자 설정" }), el("h2", { text: "곡 추가 · 수정 · 가사 파일" }),
       el("p", { class: "hint", text: "곡명 · 가수 · 영상 주소를 고치거나, 맞지 않는 곡을 삭제합니다. 삭제한 곡은 목록에서 사라지고 학생 기록은 남으며, 아래에서 되살릴 수 있습니다. 새 곡은 [URL으로 곡 추가하기]에서 올리세요." }),
       el("div", { class: "add-row as-tools" }, [search, sel, count, el("a", { class: "btn primary", href: "#/add", text: "URL으로 곡 추가하기 →" })]), msg,
+      lyricsBulkBox(() => draw()),
       el("div", { class: "tbl-wrap" }, [el("table", { class: "qz-table as-table" }, [el("thead", null, [el("tr", null, ["번호", "곡명", "가수", "가사", "영상", ""].map(h => el("th", { text: h })))]), tbody])]),
       deletedSongsBox()], "admin-songs");
     window.scrollTo(0, 0);
@@ -8786,6 +9350,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
           catch (e) { b.disabled = false; msg.textContent = "넣지 못했습니다: " + (e.message || e); }
         });
         return el("li", { class: "sp-row" + (inIt ? " on" : "") }, [
+          thumbNode(s, "sp-thumb"),
           el("span", { class: "sp-t" }, [el("b", { lang: "vi", text: s.title }), el("span", { class: "muted", lang: "vi", text: s.artist || "" })]),
           el("span", { class: "tag" + (s.status === "ready" ? " ok" : ""), text: s.status === "ready" ? "가사 " + (s.lineCount || Repo.getLyrics(s.id).length) + "줄" : "준비 중" }),
           s.chartRank ? el("span", { class: "small muted", text: "차트 " + s.chartRank + "위" }) : el("span"), b]);
@@ -8841,20 +9406,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const back = el("a", { class: "btn", href: "#/class/" + cid, text: "← 교과목" });
     if (!c || !canManageCourse(cid)) { setView([back, el("p", { class: "bad", text: "이 교과목을 관리할 권한이 없습니다." })], "lectures"); return; }
     const box = el("div", { class: "cw-grid" }, [el("p", { class: "muted", text: "불러오는 중…" })]), msg = el("p", { role: "status", class: "small" });
-    const copy = el("button", { type: "button", text: "기본 노래표 가져오기" });
-    copy.addEventListener("click", async () => {
-      copy.disabled = true; msg.textContent = "가져오는 중…";
-      try {
-        const [base, mine] = await Promise.all([Server.weeks(), Server.courseWeeks(cid)]);
-        const have = new Map(mine.map(r => [r.week_no, r]));
-        const rows = base.filter(b => b.song_id && b.week_no <= (c.weeks_count || 15) && !(have.get(b.week_no) || {}).song_id)
-          .map(b => Object.assign({}, have.get(b.week_no) || { class_id: cid, week_no: b.week_no, published: false }, { class_id: cid, week_no: b.week_no, song_id: b.song_id }));
-        if (rows.length) await Server.saveCourseWeeks(rows.map(r => { const o = Object.assign({}, r); delete o.updated_at; delete o.updated_by; return o; }));
-        msg.textContent = rows.length ? rows.length + "개 주차에 기본 노래표의 곡을 넣었습니다(이미 곡이 있는 주차는 그대로)." : "새로 넣을 곡이 없습니다(이미 곡이 정해져 있거나 기본 노래표가 비어 있음).";
-        draw();
-      } catch (e) { msg.textContent = "가져오지 못했습니다: " + e.message; }
-      copy.disabled = false;
-    });
+    // 26단계: '기본 노래표 가져오기'는 없앰 — 곡은 [전체 곡]에서 추가 · 수정하고 주차 카드의 [노래 넣기]로 고른다
     // 24단계: 카드에서 바로 노래 넣기 · 바꾸기 · 빼기
     function weekSongBlock(n, r) {
       const ids = weekSongIds(r), main = ids[0] ? Repo.getSong(ids[0]) : null;
@@ -8883,7 +9435,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     setView([back, el("p", { class: "kicker", text: (courseLabel(c) || "교과목") + " · " + (c.weeks_count || 15) + "주" }), el("h2", { text: c.name + " — 주차별 강의" }),
       el("p", { class: "small muted", text: "주차마다 강의 제목 · 학습 목표 · 노래(185곡 중 선택) · 핵심 어휘 · 발음 · 성조 설명을 정하고 [게시]하면 수강생에게 보입니다." }),
       el("p", { class: "small muted", text: "한 주에 노래 한 곡으로 수업합니다. [강의자료 만들기]를 누르면 15주의 강의 · 발표 슬라이드 · 퀴즈 초안이 한 번에 만들어지고, 각 주차 [발표]로 바로 수업할 수 있습니다." }),
-      el("div", { class: "row-actions" }, [buildBtn, el("a", { class: "btn", href: "#/course/" + cid + "/dash", text: "교과목 대시보드" }), copy]), msg, box], "lectures");
+      el("div", { class: "row-actions" }, [buildBtn, el("a", { class: "btn", href: "#/learn", text: "전체 곡 (곡 추가 · 수정)" }), el("a", { class: "btn", href: "#/course/" + cid + "/dash", text: "교과목 대시보드" })]), msg, box], "lectures");
     async function draw() {
       let rows = [], qsum = [];
       try { [rows, qsum] = await Promise.all([Server.courseWeeks(cid), Server.quizCourseSummary(cid).catch(() => [])]); } catch (e) { fill(box, el("p", { class: "bad", text: "불러오지 못했습니다: " + e.message })); return; }
@@ -8892,6 +9444,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         const n = i + 1, r = by.get(n) || {}, s = r.song_id ? Repo.getSong(r.song_id) : null;
         return el("article", { class: "card cw-card" + (r.published ? " is-pub" : "") }, [
           el("div", { class: "st-head" }, [el("span", { class: "st-n", text: String(n) }), el("span", { class: "st-t" }, [el("span", { class: "wk-no", text: n + "주차" }), el("span", { class: "cw-state " + (r.published ? "on" : "off"), text: r.published ? "게시됨" : "비공개" })]), stepIco(n)]),
+          el("a", { class: "cw-cover", href: "#/course/" + cid + "/week/" + n, "aria-label": n + "주차 편집" }, [s ? thumbNode(s, "cw-thumb") : el("span", { class: "cw-thumb cw-nothumb", "aria-hidden": "true", text: "♪" })]),
           el("p", { class: "cw-title", text: r.title || "(강의 제목 없음)" }),
           weekSongBlock(n, r),
           qby.get(n) ? el("p", { class: "cw-quiz" }, [el("span", { text: "퀴즈 " + qby.get(n).questions + "문항" + (qby.get(n).published ? "" : " (비공개)") + " · 제출 " + qby.get(n).submitted + "/" + qby.get(n).members + "명" + (qby.get(n).avg_pct != null ? " · 평균 " + qby.get(n).avg_pct + "%" : "") + (qby.get(n).review ? " · 채점 대기 " + qby.get(n).review : "") }),
@@ -8929,6 +9482,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         if (i > 0 && i < songIds.length - 1) acts.push(btn("↓", () => { [songIds[i + 1], songIds[i]] = [songIds[i], songIds[i + 1]]; drawSongs(); }, "", "아래로"));
         acts.push(btn("빼기", () => { songIds.splice(i, 1); drawSongs(); songMsg.textContent = "뺐습니다. [저장]을 눌러야 반영됩니다."; }, "danger", (s ? s.title : id) + " 빼기"));
         return el("li", { class: "ws-row" + (main ? " main" : "") }, [
+          s ? thumbNode(s, "ws-thumb") : null,
           el("span", { class: "ws-badge", text: main ? "대표 곡" : "함께 듣기" }),
           el("span", { class: "ws-t" }, s ? [el("a", { href: "#/song/" + s.id, lang: "vi", text: s.title }), el("span", { class: "muted", lang: "vi", text: " — " + (s.artist || "") }),
             el("span", { class: "small muted", text: s.status === "ready" ? " · 가사 " + (s.lineCount || Repo.getLyrics(s.id).length) + "줄" : " · 가사 준비 중" })] : [el("span", { class: "muted", text: "(삭제된 곡 #" + id + ")" })]),
@@ -9062,7 +9616,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       const lines = (x) => String(x || "").split(/\n+/).map(v => v.trim()).filter(Boolean);
       const sec = (title, kids) => el("section", { class: "card lec-sec" }, [el("h3", { text: title })].concat(kids));
       const s = r.song_id ? Repo.getSong(r.song_id) : null, lyr = s ? Repo.getLyrics(s.id) : [];
-      const nodes = [el("p", { class: "kicker", text: (c ? c.name + " · " : "") + n + "주차" }), el("h2", { text: r.title || n + "주차 강의" })];
+      const nodes = [el("div", { class: "lec-hero" }, [s ? thumbNode(s, "lec-thumb") : null, el("div", null, [el("p", { class: "kicker", text: (c ? c.name + " · " : "") + n + "주차" }), el("h2", { text: r.title || n + "주차 강의" })])])];
       if (manage && !r.published) nodes.push(el("p", { class: "notice", role: "status", text: "미리보기 — 비공개 상태라 수강생에게는 아직 보이지 않습니다." }));
       if (r.goals) nodes.push(sec("학습 목표", [el("ul", { class: "lec-list" }, lines(r.goals).map(x => el("li", { text: x })))]));
       if (s) nodes.push(sec("오늘의 노래", [el("p", { class: "lec-song", lang: "vi", text: s.title }), el("p", { class: "muted", lang: "vi", text: s.artist + (s.chartRank ? " · 차트 " + s.chartRank + "위" : "") }),
@@ -10067,7 +10621,10 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       sq.addEventListener("keydown", ev => { if (ev.key === "Enter") sb.click(); });
       sc.addEventListener("click", () => { songQuery = ""; renderList(); });
       nodes.push(el("div", { class: "add-row" }, [sq, sb, sc]), qn ? el("p", { class: "small", text: "'" + songQuery + "' 검색 결과 " + songs.length + "곡" }) : null,
-        el("div", { class: "row-actions" }, [el("a", { class: "btn small-btn", href: "#/popular", text: "주간 인기 곡 보기" })]));
+        el("div", { class: "row-actions" }, [
+          Server.isAdmin() ? el("a", { class: "btn primary", href: "#/add", text: "＋ 새 곡 추가" }) : null,
+          Server.isAdmin() ? el("a", { class: "btn", href: "#/admin/songs", text: "곡 수정 · 가사 파일 넣기" }) : null,
+          el("a", { class: "btn small-btn", href: "#/popular", text: "주간 인기 곡 보기" })].filter(Boolean)));
     }
     nodes.push(el("p", { class: "summary", text: "전체 " + songs.length + "곡 · 학습 가능 " + ready + "곡 · 준비 중 " + (songs.length - ready) + "곡" }));
     const sortBtn = (key, label) => {
@@ -10168,6 +10725,188 @@ if (typeof module !== "undefined") module.exports = UploadKit;
 
 
   /* ----- 37단계: 가사 자동 찾기(LRCLIB) — LRC(시간 가사) · 일반 가사 읽기, 지금 가사에 시간만 맞추기 ----- */
+  /* ----- 26단계: 가사 파일 넣기 -----
+   *  받는 파일: .txt .lrc .srt .vtt .csv .tsv (UTF-8, 엑셀 CSV는 'CSV UTF-8'로 저장)
+   *  · 한 줄에 "베트남어 || 한국어" 또는 "베트남어 | 한국어" 또는 탭으로 나누면 한국어 번역도 함께 들어간다
+   *  · [mm:ss.xx] (LRC) · 00:00:12,300 --> (SRT/VTT) · CSV의 time 열이 있으면 줄별 시간도 들어간다
+   *  · 빈 줄 = 다음 절,  # 로 시작하는 줄 = 메모(무시)
+   *  · CSV/TSV 머리줄: vi(또는 vietnamese, 베트남어) · ko(korean, 한국어) · time(시간) · verse(절) — 순서는 자유 */
+  function lfTime(x) {
+    const m = String(x || "").trim().match(/^(?:(\d+):)?(\d{1,2}):(\d{1,2}(?:[.,]\d{1,3})?)$/);
+    if (m) return Math.round(((Number(m[1] || 0) * 3600) + Number(m[2]) * 60 + Number(m[3].replace(",", "."))) * 100) / 100;
+    const n = Number(String(x || "").trim()); return x !== "" && x != null && isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : null;
+  }
+  function lfSplitKo(text) {
+    const t = String(text || "");
+    for (const sep of ["||", "\t", " | ", "|"]) { const i = t.indexOf(sep); if (i > 0) return { vi: t.slice(0, i).trim(), ko: t.slice(i + sep.length).trim() }; }
+    return { vi: t.trim(), ko: "" };
+  }
+  function lfCsvRows(txt, delim) {
+    const rows = []; let row = [], cell = "", q = false;
+    for (let i = 0; i < txt.length; i++) {
+      const ch = txt[i];
+      if (q) { if (ch === '"') { if (txt[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; continue; }
+      if (ch === '"') q = true; else if (ch === delim) { row.push(cell); cell = ""; } else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; } else cell += ch;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function parseLyricsFile(raw, name) {
+    const txt = String(raw || "").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+    const ext = (String(name || "").match(/\.([a-z0-9]+)$/i) || [, ""])[1].toLowerCase();
+    let rows = [], kind = "텍스트";
+    if (ext === "csv" || ext === "tsv") {
+      kind = ext.toUpperCase();
+      const all = lfCsvRows(txt, ext === "tsv" ? "\t" : (txt.split("\n")[0].includes(";") && !txt.split("\n")[0].includes(",") ? ";" : ","));
+      const head = (all[0] || []).map(h => h.trim().toLowerCase());
+      const col = keys => head.findIndex(h => keys.includes(h));
+      let iv = col(["vi", "vietnamese", "베트남어", "가사", "lyrics"]), ik = col(["ko", "korean", "한국어", "번역", "translation"]), it = col(["time", "t", "start", "시간", "start_time"]), iz = col(["verse", "절"]);
+      const hasHead = iv >= 0; if (!hasHead) { iv = 0; ik = 1; }
+      let lastVerse = 1, verse = 1, gap = false;
+      all.slice(hasHead ? 1 : 0).forEach(r => {
+        const vi = String(r[iv] || "").trim();
+        if (!vi) { gap = true; return; }
+        if (iz >= 0 && String(r[iz] || "").trim()) verse = Number(r[iz]) || verse; else if (gap && rows.length) verse = lastVerse + 1;
+        gap = false; lastVerse = verse;
+        rows.push({ vi, ko: ik >= 0 ? String(r[ik] || "").trim() : "", t: it >= 0 ? lfTime(r[it]) : null, verse });
+      });
+    } else if (ext === "srt" || ext === "vtt" || /\d\d:\d\d:\d\d[,.]\d{1,3}\s*-->/.test(txt)) {
+      kind = ext === "vtt" ? "VTT 자막" : "SRT 자막";
+      let verse = 1;
+      txt.replace(/^WEBVTT[^\n]*\n/, "").split(/\n\s*\n/).forEach(block => {
+        const lines = block.split("\n").map(x => x.trim()).filter(Boolean);
+        const ti = lines.findIndex(x => x.includes("-->")); if (ti < 0) return;
+        const t = lfTime(lines[ti].split("-->")[0].trim().replace(/\s.*$/, ""));
+        const body = lines.slice(ti + 1).filter(x => !/^NOTE\b/.test(x)).map(x => x.replace(/<[^>]+>/g, ""));
+        if (!body.length) { verse++; return; }
+        const sp = body.length >= 2 && !lfSplitKo(body[0]).ko && /[\uAC00-\uD7A3]/.test(body[1]) && !/[\uAC00-\uD7A3]/.test(body[0]) ? { vi: body[0], ko: body.slice(1).join(" ") } : lfSplitKo(body.join(" "));
+        rows.push({ vi: sp.vi, ko: sp.ko, t, verse });
+      });
+    } else {
+      const isLrc = /^\s*\[\d{1,3}:\d{1,2}/m.test(txt); kind = isLrc ? "LRC(시간 가사)" : "텍스트";
+      let verse = 1, gap = false;
+      txt.split("\n").forEach(line => {
+        if (/^\s*#/.test(line) || /^\s*\[(ti|ar|al|by|offset|length|re|ve):/i.test(line)) return;
+        const tags = [...line.matchAll(/\[(\d{1,3}):(\d{1,2}(?:[.:]\d{1,3})?)\]/g)];
+        const text = line.replace(/\[[^\]]*\]/g, "").trim();
+        if (!text) { gap = true; return; }
+        if (gap && rows.length) verse++; gap = false;
+        const sp = lfSplitKo(text);
+        if (tags.length) tags.forEach(m => rows.push({ vi: sp.vi, ko: sp.ko, t: Math.round((Number(m[1]) * 60 + Number(String(m[2]).replace(":", "."))) * 100) / 100, verse }));
+        else rows.push({ vi: sp.vi, ko: sp.ko, t: null, verse });
+      });
+      if (isLrc) rows.sort((a, b) => (a.t ?? 0) - (b.t ?? 0));
+    }
+    rows = rows.filter(r => r.vi);
+    normVerses(rows);
+    return { rows, kind, ko: rows.filter(r => r.ko).length, timed: rows.filter(r => typeof r.t === "number").length, verses: rows.length ? rows[rows.length - 1].verse : 0 };
+  }
+  function readTextFile(f) {
+    return new Promise((ok, no) => {
+      const r = new FileReader();
+      r.onload = () => {
+        const buf = new Uint8Array(r.result);
+        let t = new TextDecoder("utf-8").decode(buf);
+        if (t.includes("\uFFFD")) { try { t = new TextDecoder("euc-kr").decode(buf); } catch (e) { /* 그대로 */ } }
+        ok(t);
+      };
+      r.onerror = () => no(new Error("파일을 읽지 못했습니다."));
+      r.readAsArrayBuffer(f);
+    });
+  }
+  // 가사 파일 서식 예시(내려받기용) — 실제 가사 대신 서식만 보여 주는 견본
+  const LYRICS_TEMPLATE_TXT = "# 가사 파일 서식 (UTF-8로 저장)\n# 한 줄 = 가사 한 줄.  '베트남어 || 한국어' 로 적으면 번역도 함께 들어갑니다.\n# 빈 줄 = 다음 절.  [00:12.30] 처럼 앞에 시간을 붙이면 줄별 시간(싱크)도 들어갑니다.\n# '#'로 시작하는 줄은 메모라서 무시됩니다.\n\n[00:12.30] (1절 첫째 줄 베트남어) || (한국어 번역)\n[00:16.80] (1절 둘째 줄 베트남어) || (한국어 번역)\n\n[00:24.10] (후렴 첫째 줄 베트남어) || (한국어 번역)\n[00:28.50] (후렴 둘째 줄 베트남어)\n";
+  const LYRICS_TEMPLATE_CSV = "\uFEFFverse,time,vi,ko\n1,0:12.30,(1절 첫째 줄 베트남어),(한국어 번역)\n1,0:16.80,(1절 둘째 줄 베트남어),(한국어 번역)\n2,0:24.10,(후렴 첫째 줄 베트남어),(한국어 번역)\n2,,(시간 없는 줄도 됩니다),\n";
+  function downloadText(name, text, type) {
+    const a = el("a", { href: URL.createObjectURL(new Blob([text], { type: type || "text/plain;charset=utf-8" })), download: name });
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  // 한 곡에 가사 파일 넣기 상자 — 고르면 미리보기, [넣기]로 저장
+  function lyricsFileBox(songId, onDone) {
+    const inp = el("input", { type: "file", accept: ".txt,.lrc,.srt,.vtt,.csv,.tsv,text/plain,text/csv", "aria-label": "가사 파일 고르기" });
+    const info = el("p", { class: "small", role: "status" }), prev = el("div", { class: "lf-prev" });
+    const save = el("button", { type: "button", class: "primary small-btn", text: "이 가사 넣기" }); save.disabled = true;
+    const tTxt = el("button", { type: "button", class: "small-btn", text: "서식 예시 .txt" }), tCsv = el("button", { type: "button", class: "small-btn", text: "서식 예시 .csv" });
+    tTxt.addEventListener("click", () => downloadText("가사_서식_예시.txt", LYRICS_TEMPLATE_TXT));
+    tCsv.addEventListener("click", () => downloadText("가사_서식_예시.csv", LYRICS_TEMPLATE_CSV, "text/csv;charset=utf-8"));
+    let parsed = null;
+    inp.addEventListener("change", async () => {
+      const f = inp.files && inp.files[0]; parsed = null; save.disabled = true; prev.replaceChildren();
+      if (!f) return;
+      try {
+        parsed = parseLyricsFile(await readTextFile(f), f.name);
+        if (!parsed.rows.length) { info.textContent = "이 파일에서 가사 줄을 찾지 못했습니다. 서식 예시를 확인해 주세요."; return; }
+        info.textContent = parsed.kind + " · " + parsed.rows.length + "줄 · " + parsed.verses + "절 · 한국어 " + parsed.ko + "줄 · 시간 " + parsed.timed + "줄";
+        prev.replaceChildren(el("div", { class: "ut-wrap" }, [el("table", { class: "ut-table lf-table" }, [
+          el("thead", null, [el("tr", null, ["#", "절", "시간", "베트남어", "한국어"].map(h => el("th", { text: h })))]),
+          el("tbody", null, parsed.rows.slice(0, 40).map((r, i) => el("tr", null, [el("td", { class: "num", text: String(i + 1) }), el("td", { class: "num", text: String(r.verse) }),
+            el("td", { class: "ut-sm", text: typeof r.t === "number" ? fmtClock(r.t) : "—" }), el("td", { lang: "vi", text: r.vi }), el("td", { text: r.ko || "" })])))])]),
+          parsed.rows.length > 40 ? el("p", { class: "small muted", text: "… 외 " + (parsed.rows.length - 40) + "줄" }) : null);
+        save.disabled = false;
+      } catch (e) { info.textContent = e.message || String(e); }
+    });
+    save.addEventListener("click", async () => {
+      if (!parsed || !parsed.rows.length) return;
+      const have = Repo.getLyrics(songId).length;
+      if (have && !window.confirm("지금 가사 " + have + "줄을 이 파일의 가사(" + parsed.rows.length + "줄)로 바꿉니다. 지금 줄의 번역 · 시간은 파일 내용으로 바뀝니다. 바꿀까요?")) return;
+      save.disabled = true; info.textContent = "넣는 중…";
+      try {
+        const r = await Repo.importLyrics(songId, parsed.rows);
+        info.textContent = r.lines + "줄을 넣었습니다 (한국어 " + r.ko + "줄 · 시간 " + r.timed + "줄)." + (r.ko < r.lines ? " 빈 번역은 곡 화면의 [번역 초안 만들기 (AI)]로 채울 수 있습니다." : "");
+        prev.replaceChildren(); inp.value = ""; parsed = null;
+        if (onDone) onDone(r);
+      } catch (e) { info.textContent = "넣지 못했습니다: " + (e.message || e); save.disabled = false; }
+    });
+    return el("div", { class: "lf-box" }, [el("div", { class: "lf-row" }, [inp, save, tTxt, tCsv]),
+      el("p", { class: "small muted", text: "txt · lrc · srt · vtt · csv · tsv. '베트남어 || 한국어'로 적으면 번역도, [00:12.30] 같은 시간이 있으면 싱크도 함께 들어갑니다. 빈 줄은 절 구분입니다." }), info, prev]);
+  }
+  // 여러 곡 한꺼번에 — 파일 이름(확장자 뺀 것)이 곡명과 같거나 '곡명 - 가수'이면 그 곡에 넣는다
+  function lfNorm(x) { return String(x || "").normalize("NFC").toLowerCase().replace(/\.[a-z0-9]+$/i, "").replace(/[_\s]+/g, " ").replace(/[^\p{L}\p{N} -]/gu, "").trim(); }
+  function lfMatchSong(fileName) {
+    const n = lfNorm(fileName), songs = Repo.getSongs().filter(s => !s.deletedAt);
+    const idm = n.match(/^(\d+)\b/); if (idm) { const s = songs.find(x => String(x.id) === idm[1]); if (s) return s; }
+    return songs.find(s => lfNorm(s.title + " - " + (s.artist || "")) === n) || songs.find(s => lfNorm(s.title) === n)
+      || songs.find(s => n.startsWith(lfNorm(s.title) + " ")) || null;
+  }
+  function lyricsBulkBox(onDone) {
+    const inp = el("input", { type: "file", multiple: true, accept: ".txt,.lrc,.srt,.vtt,.csv,.tsv", "aria-label": "가사 파일 여러 개 고르기" });
+    const tbody = el("tbody"), info = el("p", { class: "small", role: "status" });
+    const go = el("button", { type: "button", class: "primary small-btn", text: "맞춘 곡에 모두 넣기" }); go.disabled = true;
+    let items = [];
+    inp.addEventListener("change", async () => {
+      items = []; tbody.replaceChildren(); go.disabled = true;
+      for (const f of Array.from(inp.files || [])) {
+        let p = null, err = ""; try { p = parseLyricsFile(await readTextFile(f), f.name); } catch (e) { err = e.message; }
+        const song = lfMatchSong(f.name);
+        const sel = el("select", { "aria-label": f.name + " 넣을 곡" }, [el("option", { value: "", text: "— 넣지 않음 —" })].concat(Repo.getSongs().filter(s => !s.deletedAt).map(s => el("option", { value: s.id, text: s.id + ". " + s.title + " — " + (s.artist || ""), selected: song && song.id === s.id }))));
+        const st = el("td", { class: "ut-sm", text: err || (p && p.rows.length ? p.rows.length + "줄 · 한국어 " + p.ko + " · 시간 " + p.timed : "가사 없음") });
+        items.push({ f, p, sel, st });
+        tbody.appendChild(el("tr", null, [el("td", { text: f.name }), el("td", null, [sel]), st]));
+      }
+      const n = items.filter(x => x.sel.value && x.p && x.p.rows.length).length;
+      info.textContent = items.length + "개 파일 중 " + n + "개를 곡과 맞췄습니다. 맞지 않은 파일은 곡을 직접 골라 주세요.";
+      go.disabled = !items.length;
+      items.forEach(x => x.sel.addEventListener("change", () => { go.disabled = !items.some(y => y.sel.value); }));
+    });
+    go.addEventListener("click", async () => {
+      const todo = items.filter(x => x.sel.value && x.p && x.p.rows.length);
+      if (!todo.length) { info.textContent = "넣을 파일이 없습니다."; return; }
+      const over = todo.filter(x => Repo.getLyrics(Number(x.sel.value)).length).length;
+      if (!window.confirm(todo.length + "곡에 가사를 넣습니다." + (over ? " 그중 " + over + "곡은 이미 가사가 있어 파일 내용으로 바뀝니다." : "") + " 계속할까요?")) return;
+      go.disabled = true; let ok = 0;
+      for (const x of todo) {
+        x.st.textContent = "넣는 중…";
+        try { const r = await Repo.importLyrics(Number(x.sel.value), x.p.rows); x.st.textContent = "완료 · " + r.lines + "줄"; ok++; }
+        catch (e) { x.st.textContent = "실패: " + (e.message || e); }
+      }
+      info.textContent = todo.length + "곡 중 " + ok + "곡에 가사를 넣었습니다.";
+      if (onDone) onDone();
+    });
+    return el("details", { class: "card lf-bulk" }, [el("summary", { text: "가사 파일 여러 개 한꺼번에 넣기" }),
+      el("p", { class: "small muted", text: "파일 이름을 '곡명.txt' · '곡명 - 가수.lrc' · '12 곡명.csv'(앞 숫자 = 곡 번호)처럼 지으면 곡을 자동으로 맞춥니다." }),
+      el("div", { class: "lf-row" }, [inp, go]), info,
+      el("div", { class: "ut-wrap" }, [el("table", { class: "ut-table" }, [el("thead", null, [el("tr", null, ["파일", "넣을 곡", "내용"].map(h => el("th", { text: h })))]), tbody])])]);
+  }
   function parseLRC(txt) {
     const out = []; let verse = 1;
     String(txt || "").replace(/\r\n?/g, "\n").split("\n").forEach(line => {
@@ -10412,6 +11151,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
           el("div", { class: "row-actions" }, [bPv, bAll, bTimes]), pv]);
       }
       // 40단계: LRCLIB에 없을 때 — 가사 붙여넣기(빈 줄 = 절, 시간 표시가 있으면 시간도)
+      const fileDetails = () => el("details", { class: "lrc-paste", open: true }, [el("summary", { text: "가사 파일로 넣기 (txt · lrc · srt · csv — 한국어 번역 · 시간 포함 가능)" }), lyricsFileBox(id, () => reopenSong())]);
       const pasteDetails = () => el("details", { class: "lrc-paste" }, [el("summary", { text: "LRCLIB에 없나요? 가사 직접 붙여넣기" }), pasteLyricsBox(async (rows, timed, btn) => {
         const have = Repo.getLyrics(id).length;
         if (have && !window.confirm("지금 가사 " + have + "줄을 붙여넣은 가사(" + rows.length + "줄)로 바꿉니다. 지금 줄의 한국어 번역은 사라집니다. 바꿀까요?")) return;
@@ -10423,7 +11163,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       [qt, qa].forEach(inp => inp.addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); search(); } }));
       fill(lrcPanel, el("h3", { text: "가사 자동 찾기 (LRCLIB · 교사용)" }),
         el("p", { class: "small muted", text: "무료 공개 가사 저장소에서 곡명 · 가수로 찾아 줄별 시간까지 한 번에 넣습니다. 이미 번역이 있는 곡은 [시간만 가져오기]로 번역을 그대로 두고 시간만 넣을 수 있습니다. 뮤직비디오가 음원보다 늦게 시작하면 [싱크 모드]의 전체 보정(±초)으로 맞추세요." }),
-        el("div", { class: "lrc-q" }, [el("label", { for: "lrc-t", text: "곡명" }), qt, el("label", { for: "lrc-a", text: "가수" }), qa, go]), msg, list, pasteDetails());
+        el("div", { class: "lrc-q" }, [el("label", { for: "lrc-t", text: "곡명" }), qt, el("label", { for: "lrc-a", text: "가수" }), qa, go]), fileDetails(), msg, list, pasteDetails());
     }
     return { lrcBtn, lrcPanel, drawLrc };
   }
@@ -13757,7 +14497,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   function renderAdminUsers() {
     const missBox = el("div"), approveBox = el("div"), listBox = el("div", null, [el("p", { class: "muted", text: "불러오는 중…" })]);
     const msg = el("div", { role: "status" });
-    setView([el("h2", { text: "사용자 관리" }),
+    setView([el("h2", { text: "학생 승인 · 정보" }),
       el("p", { class: "hint", text: "교사 승인과 역할 변경은 서버의 관리자 함수로만 바뀝니다. 이름을 누르면 학습 현황 상세를 봅니다. 비밀번호를 잊은 사용자는 Supabase 대시보드에서 처리합니다(안내서 참고)." }),
       msg, approveBox, missBox, listBox], "admin-users");
     const roleKey = p => p.role === "admin" ? "admin" : p.role === "teacher" ? "teacher" : p.teacher_status === "pending" ? "pending" : "learner";
@@ -13787,7 +14527,9 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         const by = { last: (a, b) => String(b.stats.last_studied_at || "").localeCompare(String(a.stats.last_studied_at || "")),
                      name: (a, b) => a.display_name.localeCompare(b.display_name), joined: (a, b) => String(b.created_at).localeCompare(String(a.created_at)) }[userFilter.sort];
         rows = rows.slice().sort((a, b) => by(a, b) || a.display_name.localeCompare(b.display_name));
-        fill(list, el("p", { class: "small muted", text: rows.length + "명 / 전체 " + people.length + "명" }), el("div", { class: "cards" }, rows.map(p => {
+        // 26단계: 카드 대신 번호 표(30명도 한눈에)
+        const head = el("tr", null, ["번호", "이름", "역할", "이메일", "반", "접속", "마지막 학습", "이번 주", "학습한 곡", "복습", "출석 주/학기", "관리"].map(h => el("th", { scope: "col", text: h })));
+        const body = rows.map((p, i) => {
           const s = p.stats, acts = [];
           if (p.user_id !== me) {
             if (p.teacher_status === "pending") {
@@ -13796,7 +14538,6 @@ if (typeof module !== "undefined") module.exports = UploadKit;
               no.addEventListener("click", () => act(() => Server.setTeacher(p.user_id, false)));
               acts.push(ok, no);
             }
-            // 반 넣기·빼기(관리자)
             const mine = new Set((p.classes || []).map(c => c.id));
             (p.classes || []).forEach(c => { const out = el("button", { type: "button", class: "small-btn", text: c.name + " 반에서 빼기" }); out.addEventListener("click", () => act(() => Server.classMember(p.user_id, c.id, false))); acts.push(out); });
             const addable = Repo.getClasses().filter(c => !c.archived && !mine.has(c.id));
@@ -13810,15 +14551,23 @@ if (typeof module !== "undefined") module.exports = UploadKit;
             ch.addEventListener("click", () => { if (rs.value !== p.role) act(() => Server.setRole(p.user_id, rs.value)); });
             acts.push(rs, ch);
           }
-          return el("div", { class: "card" }, [
-            el("p", { class: "card-title" }, [el("a", { href: "#/status/" + p.user_id, text: p.display_name }), p.user_id === me ? el("span", { class: "small muted", text: " (나)" }) : null]),
-            el("ul", { class: "kv" }, [kv("역할", ROLE_LABEL(p) + (p.learner_status === "pending" ? " · 승인 대기" : p.learner_status === "rejected" ? " · 가입 거부" : "")), kv("접속", presenceText(p.last_seen_at)), kv("이메일", p.email || "-"), kv("참여한 반", (p.classes || []).map(c => c.name).join(", ") || "없음"),
-              kv("가입일", fmtDate(p.created_at)), kv("마지막 학습", fmtDate(s.last_studied_at)), kv("이번 주 학습한 날", s.days_this_week + "일"),
-              kv("학습한 곡 / 학습 가능", s.songs_studied + " / " + s.songs_available), kv("오늘 남은 복습", s.due_today + "단어"),
-              kv("출석 도장 이번 주 / 학기", ((s.checkin || {}).week || 0) + "일 / " + ((s.checkin || {}).semester || 0) + "일"),
-              kv("학습한 날 이번 주 / 학기", ((s.attendance || {}).attend_week || 0) + "일 / " + ((s.attendance || {}).attend_semester || 0) + "일")]),
-            acts.length ? el("div", { class: "acts" }, acts) : null]);
-        })));
+          const rk = roleKey(p);
+          return el("tr", { class: "ut-row" + (p.teacher_status === "pending" ? " ut-pend" : "") }, [
+            el("td", { class: "ut-no" }, [el("span", { class: "ut-num", text: String(i + 1) })]),
+            el("td", { class: "ut-name" }, [el("a", { href: "#/status/" + p.user_id, text: p.display_name }), p.user_id === me ? el("span", { class: "small muted", text: " (나)" }) : null]),
+            el("td", null, [el("span", { class: "ut-role r-" + rk, text: ROLE_LABEL(p) + (p.learner_status === "pending" ? " · 대기" : p.learner_status === "rejected" ? " · 거부" : "") })]),
+            el("td", { class: "ut-mail", text: p.email || "-" }),
+            el("td", { class: "ut-cls", title: (p.classes || []).map(c => c.name).join(", "), text: (p.classes || []).map(c => c.name).join(", ") || "—" }),
+            el("td", { class: "ut-sm", text: presenceText(p.last_seen_at) }),
+            el("td", { class: "ut-sm", text: fmtDate(s.last_studied_at) }),
+            el("td", { class: "num", text: s.days_this_week + "일" }),
+            el("td", { class: "num", text: s.songs_studied + " / " + s.songs_available }),
+            el("td", { class: "num", text: s.due_today + "" }),
+            el("td", { class: "num", text: ((s.checkin || {}).week || 0) + " / " + ((s.checkin || {}).semester || 0) }),
+            el("td", { class: "ut-act" }, acts.length ? [el("details", { class: "ut-menu" }, [el("summary", { text: "관리" }), el("div", { class: "ut-pop" }, acts)])] : [])]);
+        });
+        fill(list, el("p", { class: "small muted", text: rows.length + "명 / 전체 " + people.length + "명" }),
+          rows.length ? el("div", { class: "ut-wrap" }, [el("table", { class: "ut-table" }, [el("thead", null, [head]), el("tbody", null, body)])]) : el("p", { class: "muted", text: "조건에 맞는 사람이 없습니다." }));
       }
       fill(listBox, el("h3", { text: "전체 사용자" }), filters, list);
       drawList();
@@ -13829,7 +14578,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       // 가입 승인 대기·거부 학생
       const waiting = all.filter(u => u.learner_status === "pending" && u.role !== "admin"), rejected = all.filter(u => u.learner_status === "rejected");
       const classes = Repo.getClasses().filter(c => !c.archived);
-      const pendCard = u => {
+      const pendRow = (u, i) => {
         const sel = el("select", { "aria-label": u.display_name + " 넣을 반" }, [el("option", { value: "", text: "반 없이 승인" })].concat(classes.map(c => el("option", { value: c.id, text: c.name + " 반에 넣기" }))));
         if (classes.length === 1) sel.value = classes[0].id;
         const ok = el("button", { type: "button", class: "primary small-btn", text: "학생으로 승인" }), no = el("button", { type: "button", class: "small-btn", text: "거부" });
@@ -13838,14 +14587,16 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         const acts = [sel, ok];
         if (u.teacher_status === "pending") { const tb = el("button", { type: "button", class: "small-btn", text: "교사로 승인" }); tb.addEventListener("click", () => act(() => Server.setTeacher(u.id, true))); acts.push(tb); }
         acts.push(no);
-        return el("div", { class: "card pending" }, [el("p", { class: "card-title", text: u.display_name + (u.teacher_status === "pending" ? " · 교사 신청" : "") }),
-          el("ul", { class: "kv" }, [kv("이메일", u.email), kv("가입 신청", fmtDateTime(u.created_at))]), el("div", { class: "acts" }, acts)]);
+        return el("tr", { class: "ut-row ut-pend" }, [el("td", { class: "ut-no" }, [el("span", { class: "ut-num", text: String(i + 1) })]),
+          el("td", { class: "ut-name", text: u.display_name + (u.teacher_status === "pending" ? " · 교사 신청" : "") }), el("td", { class: "ut-mail", text: u.email || "-" }),
+          el("td", { class: "ut-sm", text: fmtDateTime(u.created_at) }), el("td", { class: "ut-act" }, [el("div", { class: "ut-inline" }, acts)])]);
       };
+      const tbl = (heads, trs) => el("div", { class: "ut-wrap" }, [el("table", { class: "ut-table" }, [el("thead", null, [el("tr", null, heads.map(h => el("th", { scope: "col", text: h })))]), el("tbody", null, trs)])]);
       fill(approveBox, el("h3", { text: "가입 승인 대기 (" + waiting.length + ")" }),
-        waiting.length ? el("div", { class: "cards" }, waiting.map(pendCard)) : el("p", { class: "muted", text: "승인을 기다리는 사람이 없습니다." }),
-        rejected.length ? el("details", null, [el("summary", { text: "거부한 사람 " + rejected.length + "명" }), el("div", { class: "cards" }, rejected.map(u => {
+        waiting.length ? tbl(["번호", "이름", "이메일", "가입 신청", "승인"], waiting.map(pendRow)) : el("p", { class: "muted", text: "승인을 기다리는 사람이 없습니다." }),
+        rejected.length ? el("details", null, [el("summary", { text: "거부한 사람 " + rejected.length + "명" }), tbl(["번호", "이름", "이메일", ""], rejected.map((u, i) => {
           const re = el("button", { type: "button", class: "small-btn", text: "다시 승인" }); re.addEventListener("click", () => act(() => Server.setLearner(u.id, true, null)));
-          return el("div", { class: "card" }, [el("p", { class: "card-title", text: u.display_name }), el("p", { class: "small", text: u.email }), re]);
+          return el("tr", { class: "ut-row" }, [el("td", { class: "ut-no" }, [el("span", { class: "ut-num", text: String(i + 1) })]), el("td", { class: "ut-name", text: u.display_name }), el("td", { class: "ut-mail", text: u.email || "-" }), el("td", null, [re])]);
         }))]) : null);
       fill(missBox, miss.length ? el("div", { class: "card" }, [
         el("p", { class: "card-title", text: "프로필 없는 계정 (" + miss.length + ")" }),
@@ -13861,6 +14612,220 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     window.scrollTo(0, 0);
   }
 
+  /* ----- 26단계: 수업 데이터 추가(발표 내용 · 곡 데이터) -----
+   *  수업 데이터 파일(.txt, UTF-8) 서식 — 한 파일에 여러 주차를 넣을 수 있다:
+   *    === 3주차 ===            ← 주차 시작(1~15)
+   *    제목: …                  노래: 곡 번호 · 곡명 · '곡명 - 가수'
+   *    [학습 목표] [노래 소개] [핵심 어휘] [발음 노트] [학습 정리]   ← 칸 이름 다음 줄부터 내용
+   *    [슬라이드] 제목          ← 직접 만든 슬라이드(여러 장 가능). 본문에 ## 소제목 · - 목록 · > 베트남어 || 한국어 · **강조**
+   *    [퀴즈]                   ← 한 줄 한 문제:  객관식 | 질문 | 보기 | *정답 | 보기 | 보기 // 해설
+   *                                              OX | 질문 | O   ·   빈칸 | 질문 | 정답   ·   해석 | 문장 | 모범 답
+   *  비워 둔 칸은 지금 내용을 그대로 둔다(덮어쓰기를 고르면 빈 칸도 비운다). */
+  const LD_FIELDS = [["학습 목표", "goals"], ["노래 소개", "song_intro"], ["핵심 어휘", "vocab"], ["발음 노트", "pron_notes"], ["학습 정리", "summary"]];
+  const LD_QT = { "객관식": "mc", "뜻": "meaning", "단어 뜻": "meaning", "성조": "tone", "ox": "ox", "OX": "ox", "빈칸": "blank", "해석": "translate" };
+  const LD_QT_NAME = { mc: "객관식", meaning: "뜻", tone: "성조", ox: "OX", blank: "빈칸", translate: "해석" };
+  function ldFindSong(v) {
+    const t = String(v || "").trim(); if (!t) return null;
+    const songs = Repo.getSongs().filter(s => !s.deletedAt);
+    if (/^\d+$/.test(t)) return songs.find(s => String(s.id) === t) || null;
+    const n = lfNorm(t);
+    return songs.find(s => lfNorm(s.title + " - " + (s.artist || "")) === n) || songs.find(s => lfNorm(s.title) === n) || null;
+  }
+  function parseLessonData(raw) {
+    const txt = String(raw || "").replace(/^﻿/, "").replace(/\r\n?/g, "\n");
+    if (/^\s*[\[{]/.test(txt)) {   // JSON도 받는다: [{ week, title, song, goals, song_intro, vocab, pron_notes, summary, slides:[{title, body}], quiz:[…] }]
+      const arr = JSON.parse(txt); return (Array.isArray(arr) ? arr : arr.weeks || [arr]).map(w => ({ week: Number(w.week || w.week_no), title: w.title || "", song: w.song != null ? String(w.song) : "",
+        fields: Object.fromEntries(LD_FIELDS.map(([, k]) => [k, Array.isArray(w[k]) ? w[k].join("\n") : (w[k] || "")])),
+        slides: (w.slides || []).map(x => ({ k: "custom", title: String(x.title || "").slice(0, 80), body: String(x.body || "").slice(0, 2000) })), quiz: w.quiz || [], errors: [] }));
+    }
+    const weeks = []; let cur = null, sec = null, slide = null;
+    const flush = () => { if (slide) { slide.body = slide.body.replace(/\n+$/, ""); slide = null; } };
+    txt.split("\n").forEach((line, i) => {
+      const L = line.replace(/\s+$/, "");
+      const wk = L.match(/^===\s*(\d{1,2})\s*주차?\s*===\s*$/);
+      if (wk) { flush(); cur = { week: Number(wk[1]), title: "", song: "", fields: {}, slides: [], quiz: [], errors: [] }; weeks.push(cur); sec = null; return; }
+      if (!cur) return;   // 첫 주차 표시 전의 줄(설명 등)은 무시
+      if (/^\s*#/.test(L) && sec !== "slide") return;
+      const kv = !sec && L.match(/^(제목|노래)\s*[:：]\s*(.*)$/);
+      if (kv) { if (kv[1] === "제목") cur.title = kv[2].trim(); else cur.song = kv[2].trim(); return; }
+      const hd = L.match(/^\[(학습 목표|노래 소개|핵심 어휘|발음 노트|학습 정리|슬라이드|퀴즈)\]\s*(.*)$/);
+      if (hd) {
+        flush();
+        if (hd[1] === "슬라이드") { slide = { k: "custom", title: hd[2].trim() || "슬라이드", body: "" }; cur.slides.push(slide); sec = "slide"; }
+        else if (hd[1] === "퀴즈") sec = "quiz";
+        else { sec = LD_FIELDS.find(f => f[0] === hd[1])[1]; cur.fields[sec] = ""; }
+        return;
+      }
+      if (sec === "slide") { slide.body += (slide.body ? "\n" : "") + L; return; }
+      if (sec === "quiz") {
+        if (!L.trim()) return;
+        const [main, expl] = L.split(/\s\/\/\s/);
+        const parts = main.split("|").map(x => x.trim());
+        const qt = LD_QT[parts[0]] || LD_QT[parts[0].toLowerCase()];
+        if (!qt || parts.length < 3) { cur.errors.push((i + 1) + "번째 줄 퀴즈를 읽지 못했습니다: " + L.slice(0, 40)); return; }
+        const q = { qtype: qt, prompt: parts[1], options: [], answer: "", explanation: (expl || "").trim() };
+        if (qt === "ox") q.answer = /^x$/i.test(parts[2]) ? "X" : "O";
+        else if (qt === "blank" || qt === "translate") q.answer = parts.slice(2).join(" | ");
+        else {
+          const opts = parts.slice(2).filter(Boolean); let ans = opts.findIndex(o => o.startsWith("*"));
+          q.options = opts.map(o => o.replace(/^\*/, "").trim());
+          if (ans < 0 || q.options.length < 2) { cur.errors.push((i + 1) + "번째 줄: 정답 보기 앞에 * 를 붙여 주세요."); return; }
+          q.answer = String(ans);
+        }
+        cur.quiz.push(q); return;
+      }
+      if (sec) cur.fields[sec] += (cur.fields[sec] ? "\n" : "") + L;
+    });
+    flush();
+    weeks.forEach(w => { LD_FIELDS.forEach(([, k]) => { if (typeof w.fields[k] === "string") w.fields[k] = w.fields[k].replace(/^\n+|\n+$/g, ""); }); });
+    return weeks;
+  }
+  function lessonDataText(c, rows, quizzes) {
+    const songs = new Map(Repo.getSongs().map(x => [x.id, x]));
+    const out = ["# " + c.name + " — 수업 데이터 (UTF-8로 저장해서 [수업 데이터 추가]에서 올리세요)",
+      "# 서식: '=== n주차 ===' 다음에 제목 · 노래 · [칸 이름] 내용. [슬라이드] 제목 은 여러 장 넣을 수 있습니다.",
+      "# 슬라이드 본문: '## 소제목', '- 목록', '> 베트남어 || 한국어'(예문 상자), '**강조**'",
+      "# 퀴즈 한 줄 한 문제:  객관식 | 질문 | 보기 | *정답 | 보기 | 보기 // 해설   ·   OX | 질문 | O   ·   빈칸 | 질문 | 정답   ·   해석 | 문장 | 모범 답",
+      "# 비워 둔 칸은 지금 내용을 그대로 둡니다. '#'로 시작하는 줄은 메모입니다.", ""];
+    for (let n = 1; n <= 15; n++) {
+      const r = rows.find(x => x.week_no === n) || {}, s = r.song_id ? songs.get(Number(r.song_id)) : null;
+      out.push("=== " + n + "주차 ===", "제목: " + (r.title || ""), "노래: " + (s ? s.id + " (" + s.title + " - " + (s.artist || "") + ")" : ""));
+      LD_FIELDS.forEach(([name, k]) => out.push("[" + name + "]", r[k] || ""));
+      normSlides(r.slides).filter(x => x.k === "custom").forEach(x => out.push("[슬라이드] " + (x.title || ""), x.body || ""));
+      if (!normSlides(r.slides).some(x => x.k === "custom")) out.push("[슬라이드] (새 슬라이드 제목)", "## 소제목", "- 설명 한 줄", "> (베트남어 예문) || (한국어 뜻)");
+      const qz = quizzes[n] || [];
+      out.push("[퀴즈]");
+      qz.forEach(q => {
+        const t = LD_QT_NAME[q.qtype] || "객관식", ex = q.explanation ? " // " + String(q.explanation).replace(/\n/g, " ") : "", pr = String(q.prompt || "").replace(/\n/g, " ");
+        if (q.qtype === "ox") out.push("OX | " + pr + " | " + (String(q.answer).toUpperCase() === "X" ? "X" : "O") + ex);
+        else if (q.qtype === "blank" || q.qtype === "translate") out.push(t + " | " + pr + " | " + (q.answer || "") + ex);
+        else out.push(t + " | " + pr + " | " + (q.options || []).map((o, i) => (String(i) === String(q.answer) ? "*" : "") + o).join(" | ") + ex);
+      });
+      if (!qz.length) out.push("# 객관식 | (질문) | (보기) | *(정답) | (보기) | (보기) // (해설)");
+      out.push("");
+    }
+    return out.join("\n");
+  }
+  const SONGLIST_TEMPLATE_CSV = "﻿title,artist,video_url\n(곡명),(가수),https://youtu.be/(영상 ID)\n";
+  function renderLessonData() {
+    if (!Server.isAdmin() && !Server.isTeacher()) { setView([el("p", { class: "bad", text: "교사 · 관리자만 쓸 수 있습니다." })], "lesson-data"); return; }
+    const courses = Repo.getClasses().filter(c => !c.archived && canManageCourse(c.id));
+    const cur = Course.get && Course.get();
+    const csel = el("select", { id: "ld-course", "aria-label": "교과목" }, courses.map(c => el("option", { value: c.id, text: c.name, selected: cur && cur.id === c.id })));
+    const msg = el("p", { class: "small", role: "status" });
+    const bExport = el("button", { type: "button", class: "primary small-btn", text: "이 교과목 15주 수업 데이터 내려받기(.txt)" });
+    const bBlank = el("button", { type: "button", class: "small-btn", text: "빈 서식 내려받기" });
+    const course = () => courses.find(c => c.id === csel.value);
+    async function loadCourse(c) {
+      const rows = (await Server.courseWeeks(c.id)) || [], qz = {};
+      for (const r of rows) { try { qz[r.week_no] = (await Server.quizAdmin(c.id, r.week_no)) || []; } catch (e) { qz[r.week_no] = []; } }
+      return { rows, qz };
+    }
+    bExport.addEventListener("click", async () => {
+      const c = course(); if (!c) return; bExport.disabled = true; msg.textContent = "불러오는 중…";
+      try { const d = await loadCourse(c); downloadText(c.name.replace(/[^\p{L}\p{N} _-]/gu, "") + "_수업데이터.txt", lessonDataText(c, d.rows, d.qz)); msg.textContent = "내려받았습니다. 고친 뒤 아래에서 올리세요."; }
+      catch (e) { msg.textContent = "불러오지 못했습니다: " + (e.message || e); }
+      bExport.disabled = false;
+    });
+    bBlank.addEventListener("click", () => { const c = course() || { name: "교과목" }; downloadText("수업데이터_빈서식.txt", lessonDataText(c, [], {})); });
+
+    // 올리기
+    const inp = el("input", { type: "file", accept: ".txt,.json,text/plain,application/json", "aria-label": "수업 데이터 파일 고르기" });
+    const mode = el("select", { "aria-label": "넣는 방식" }, [["fill", "파일에 적은 칸만 바꾸기(빈 칸은 지금 내용 유지)"], ["over", "파일 내용으로 덮어쓰기(빈 칸도 비움)"]].map(([v, l]) => el("option", { value: v, text: l })));
+    const slideMode = el("select", { "aria-label": "슬라이드 넣는 방식" }, [["append", "직접 만든 슬라이드: 기존 슬라이드 뒤에 붙이기"], ["replace", "직접 만든 슬라이드: 파일 것으로 바꾸기"]].map(([v, l]) => el("option", { value: v, text: l })));
+    const withQuiz = el("input", { type: "checkbox", id: "ld-quiz" }); withQuiz.checked = true;
+    const prev = el("div"), go = el("button", { type: "button", class: "primary", text: "수업 데이터 넣기" }); go.disabled = true;
+    let parsed = null, existing = null;
+    inp.addEventListener("change", async () => {
+      const f = inp.files && inp.files[0]; parsed = null; go.disabled = true; prev.replaceChildren();
+      if (!f) return;
+      try {
+        parsed = parseLessonData(await readTextFile(f)).filter(w => w.week >= 1 && w.week <= 15);
+        if (!parsed.length) { msg.textContent = "주차를 찾지 못했습니다. '=== 1주차 ===' 처럼 주차 표시가 있는지 확인하세요."; return; }
+        existing = await loadCourse(course());
+        const errs = parsed.flatMap(w => w.errors.map(e => w.week + "주차 · " + e));
+        prev.replaceChildren(el("div", { class: "ut-wrap" }, [el("table", { class: "ut-table" }, [
+          el("thead", null, [el("tr", null, ["주차", "제목", "노래", "채운 칸", "슬라이드", "퀴즈", "지금"].map(h => el("th", { text: h })))]),
+          el("tbody", null, parsed.map(w => {
+            const song = w.song ? ldFindSong(w.song.replace(/\s*\(.*\)\s*$/, "")) || ldFindSong(w.song) : null, had = existing.rows.find(r => r.week_no === w.week);
+            const filled = LD_FIELDS.filter(([, k]) => String(w.fields[k] || "").trim()).map(([n]) => n);
+            return el("tr", null, [el("td", null, [el("span", { class: "ut-num", text: String(w.week) })]), el("td", { class: "ut-name", text: w.title || "—" }),
+              el("td", { class: song || !w.song ? "" : "bad", lang: "vi", text: song ? song.id + ". " + song.title : w.song ? "못 찾음: " + w.song : "—" }),
+              el("td", { class: "ut-sm", text: filled.join(" · ") || "—" }), el("td", { class: "num", text: String(w.slides.length) }), el("td", { class: "num", text: String(w.quiz.length) }),
+              el("td", { class: "ut-sm", text: had ? "작성됨" + (had.published ? " · 게시 중" : "") + ((existing.qz[w.week] || []).length ? " · 퀴즈 " + existing.qz[w.week].length : "") : "비어 있음" })]);
+          }))])]), errs.length ? el("ul", { class: "errors" }, errs.map(e => el("li", { text: e }))) : null);
+        msg.textContent = parsed.length + "개 주차를 읽었습니다. 확인 후 [수업 데이터 넣기]를 누르세요. 게시 여부는 바뀌지 않습니다.";
+        go.disabled = false;
+      } catch (e) { msg.textContent = "파일을 읽지 못했습니다: " + (e.message || e); }
+    });
+    go.addEventListener("click", async () => {
+      const c = course(); if (!c || !parsed) return;
+      const qOver = parsed.filter(w => w.quiz.length && (existing.qz[w.week] || []).length).length;
+      if (!window.confirm(c.name + "에 " + parsed.length + "개 주차 데이터를 넣습니다." + (withQuiz.checked && qOver ? "\n퀴즈가 이미 있는 " + qOver + "개 주차는 파일의 퀴즈로 바뀝니다." : "") + "\n계속할까요?")) return;
+      go.disabled = true; let ok = 0, qn = 0; const fails = [];
+      for (const w of parsed) {
+        try {
+          const had = existing.rows.find(r => r.week_no === w.week) || {};
+          const over = mode.value === "over";
+          const pick = (k, v) => over ? (v || null) : (String(v || "").trim() ? v : (had[k] || null));
+          const song = w.song ? (ldFindSong(w.song.replace(/\s*\(.*\)\s*$/, "")) || ldFindSong(w.song)) : null;
+          const base = normSlides(had.slides);
+          const slides = w.slides.length ? (slideMode.value === "replace" ? base.filter(x => x.k !== "custom").concat(w.slides) : base.concat(w.slides)) : (over ? base.filter(x => x.k !== "custom") : base);
+          const row = { class_id: c.id, week_no: w.week, title: (w.title || had.title || (w.week + "주차")).slice(0, 120), song_id: song ? song.id : (over && !w.song ? null : had.song_id || null),
+            slides: slides.slice(0, 40), updated_at: new Date().toISOString() };
+          LD_FIELDS.forEach(([, k]) => { const v = pick(k, w.fields[k]); row[k] = v ? String(v).slice(0, k === "vocab" || k === "pron_notes" ? 4000 : k === "goals" ? 2000 : 3000) : null; });
+          await Server.saveCourseWeek(row); ok++;
+          if (withQuiz.checked && w.quiz.length) { await Server.quizSave(c.id, w.week, w.quiz.map(q => Object.assign({ id: newId(), points: 1 }, q))); qn += w.quiz.length; }
+        } catch (e) { fails.push(w.week + "주차: " + (e.message || e)); }
+      }
+      msg.textContent = ok + "개 주차를 넣었습니다" + (qn ? " (퀴즈 " + qn + "문제)" : "") + "." + (fails.length ? " 실패: " + fails.join(" / ") : "") + " [주차별 수업]에서 확인하세요.";
+      go.disabled = false;
+    });
+
+    // 곡 데이터: 곡 목록 CSV(title, artist, video_url)로 여러 곡 추가
+    const sInp = el("input", { type: "file", accept: ".csv,.tsv,.txt", "aria-label": "곡 목록 파일 고르기" }), sMsg = el("p", { class: "small", role: "status" }), sPrev = el("div");
+    const sGo = el("button", { type: "button", class: "primary small-btn", text: "곡 추가하기" }); sGo.disabled = true;
+    const sTpl = el("button", { type: "button", class: "small-btn", text: "곡 목록 서식 .csv" }); sTpl.addEventListener("click", () => downloadText("곡목록_서식.csv", SONGLIST_TEMPLATE_CSV, "text/csv;charset=utf-8"));
+    let sRows = [];
+    sInp.addEventListener("change", async () => {
+      const f = sInp.files && sInp.files[0]; sRows = []; sGo.disabled = true; sPrev.replaceChildren(); if (!f) return;
+      const txt = (await readTextFile(f)).replace(/^﻿/, "").replace(/\r\n?/g, "\n");
+      const all = lfCsvRows(txt, /\.tsv$/i.test(f.name) || txt.split("\n")[0].includes("\t") ? "\t" : ",");
+      const head = (all[0] || []).map(h => h.trim().toLowerCase()), col = ks => head.findIndex(h => ks.includes(h));
+      let it = col(["title", "곡명", "제목"]), ia = col(["artist", "가수"]), iu = col(["video_url", "video", "url", "영상", "영상 주소"]);
+      const hasHead = it >= 0; if (!hasHead) { it = 0; ia = 1; iu = 2; }
+      const have = Repo.getSongs().filter(x => !x.deletedAt);
+      sRows = all.slice(hasHead ? 1 : 0).map(r => ({ title: String(r[it] || "").trim(), artist: String(r[ia] || "").trim(), url: String(r[iu] || "").trim() })).filter(r => r.title && !/^\(/.test(r.title))
+        .map(r => { const vid = r.url ? youtubeId(r.url) : null; const dup = have.find(x => lfNorm(x.title) === lfNorm(r.title) && lfNorm(x.artist) === lfNorm(r.artist));
+          return Object.assign(r, { vid, dup, note: !r.artist ? "가수 없음" : r.url && !vid ? "영상 주소 인식 못함" : dup ? "이미 있음(" + dup.id + "번)" : "추가" }); });
+      sPrev.replaceChildren(el("div", { class: "ut-wrap" }, [el("table", { class: "ut-table" }, [el("thead", null, [el("tr", null, ["#", "곡명", "가수", "영상", "처리"].map(h => el("th", { text: h })))]),
+        el("tbody", null, sRows.map((r, i) => el("tr", null, [el("td", { class: "num", text: String(i + 1) }), el("td", { lang: "vi", text: r.title }), el("td", { lang: "vi", text: r.artist }), el("td", { class: "ut-sm", text: r.vid ? "있음" : "—" }), el("td", { class: "ut-sm", text: r.note })])))])]));
+      const n = sRows.filter(r => r.note === "추가").length;
+      sMsg.textContent = sRows.length + "줄 중 " + n + "곡을 새로 추가할 수 있습니다. 가사는 곡을 만든 뒤 [곡 추가 · 수정 · 가사 파일]에서 파일로 넣으세요.";
+      sGo.disabled = !n;
+    });
+    sGo.addEventListener("click", async () => {
+      const todo = sRows.filter(r => r.note === "추가"); if (!todo.length) return;
+      if (!Server.isAdmin()) { sMsg.textContent = "여러 곡 한꺼번에 추가는 관리자만 할 수 있습니다. 교사는 [곡 추가]에서 반을 골라 추가하세요."; return; }
+      sGo.disabled = true; let ok = 0;
+      for (const r of todo) { try { await Repo.addSong({ title: r.title, artist: r.artist, chartRank: null, releaseDate: null, videoUrl: r.vid ? canonicalVideoUrl(r.vid) : null }, [], { visibility: "public" }); r.note = "추가됨"; ok++; } catch (e) { r.note = "실패: " + (e.message || e); } }
+      sMsg.textContent = todo.length + "곡 중 " + ok + "곡을 추가했습니다(가사 없음 → '준비 중'). 이제 [곡 추가 · 수정 · 가사 파일]에서 가사 파일을 넣으세요.";
+    });
+
+    setView([el("p", { class: "kicker", text: "관리자 설정" }), el("h2", { text: "수업 데이터 추가" }),
+      el("p", { class: "hint", text: "발표용 수업 내용(학습 목표 · 노래 소개 · 어휘 · 발음 · 정리 · 직접 만든 슬라이드 · 퀴즈)을 파일 하나로 주고받습니다. 지금 내용을 내려받아 고친 뒤 다시 올리면 됩니다." }),
+      el("section", { class: "card ld-step" }, [el("h3", null, [el("span", { class: "ut-num", text: "1" }), " 교과목 고르고 서식 내려받기"]),
+        el("div", { class: "lf-row" }, [el("label", { for: "ld-course", text: "교과목" }), csel]), el("div", { class: "lf-row" }, [bExport, bBlank]),
+        el("details", null, [el("summary", { text: "서식 설명 보기" }), el("pre", { class: "ld-pre", text:
+          "=== 3주차 ===\n제목: 3주차 제목\n노래: 12            (곡 번호 · 곡명 · '곡명 - 가수')\n[학습 목표]\n- 목표 한 줄\n[노래 소개]\n…\n[핵심 어휘]\ntừ - 뜻\n[발음 노트]\n…\n[학습 정리]\n…\n[슬라이드] 슬라이드 제목\n## 소제목\n- 목록\n> 베트남어 예문 || 한국어 뜻\n**강조**\n[퀴즈]\n객관식 | 질문 | 보기 | *정답 | 보기 | 보기 // 해설\nOX | 질문 | O\n빈칸 | 질문 | 정답\n해석 | 문장 | 모범 답" })])]),
+      el("section", { class: "card ld-step" }, [el("h3", null, [el("span", { class: "ut-num", text: "2" }), " 고친 파일 올리기"]),
+        el("div", { class: "lf-row" }, [inp]), el("div", { class: "lf-row" }, [mode, slideMode]), el("div", { class: "lf-row" }, [withQuiz, el("label", { for: "ld-quiz", text: "퀴즈도 넣기(그 주차 퀴즈를 파일 것으로 바꿈)" })]),
+        msg, prev, el("div", { class: "row-actions" }, [go])]),
+      el("section", { class: "card ld-step" }, [el("h3", null, [el("span", { class: "ut-num", text: "3" }), " 곡 데이터 — 곡 목록 한꺼번에 추가"]),
+        el("p", { class: "small muted", text: "CSV 머리줄: title, artist, video_url. 같은 곡명 · 가수가 이미 있으면 건너뜁니다. 가사는 곡별 [가사 파일]로 넣습니다." }),
+        el("div", { class: "lf-row" }, [sInp, sGo, sTpl, el("a", { class: "btn small-btn", href: "#/admin/songs", text: "곡 추가 · 수정 · 가사 파일 →" })]), sMsg, sPrev])], "lesson-data");
+    window.scrollTo(0, 0);
+  }
   /* ----- 관리자: 서버 데이터(서버로 올리기 · 서버 백업 · 복구) ----- */
   function countServer(exp) {
     const perSong = {};
@@ -14186,18 +15151,20 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         big("#/dash", "dash", "대시보드", "교과목 운영 현황"),
         ...navGroup("studentSub", ["t-home", "t-att", "t-prog"], "nbv-student-open", "수강생 관리", "반 · 출석 · 학습 현황", "nav-people", [
           tool("#/t", "t-home", "반 현황"), tool("#/t/attendance", "t-att", "출석 현황"), tool("#/t/progress", "t-prog", "학습 현황")]),
-        big("#/lectures", "lectures", "강의 관리", "주차별 강의 · 퀴즈 · 녹음"),
-        big("#/classes", "classes", "교과목 관리", "강의 · 반 코드 · 수강생"), ...(Server.isAdmin() ? [] : [big("#/admin/weeks", "admin-weeks", "주차별 곡", "1~15주차 곡 정하기")]),
+        // 26단계: 위에서 고른 교과목 안의 '전체 곡'과 '주차별 수업'
+        big("#/learn", "list", "전체 곡", "곡 목록 · 곡 추가 · 수정"),
+        big("#/lectures", "lectures", "주차별 수업", "1~15주 · 한 주 한 곡 · 발표"),
+        big("#/classes", "classes", "교과목 관리", "강의 · 반 코드 · 수강생"),
         big("#/assign", "assign", "과제" + cnt(navCounts.toReview), "녹음 과제", "tassign"),
         small("#/assign", "assign", "과제 내기 · 제출 현황", "tassign"), small("#/submissions", "submissions", "제출된 녹음 듣기 · 피드백" + cnt(navCounts.toReview), "tassign"),
         big("#/glossary", "glossary", "단어장", "핵심 단어 뜻"));
       const adminKids = [];
       if (Server.isAdmin()) {
-        adminKids.push(el("p", { class: "nav-sec", text: "관리자" }), ...navGroup("adminSub", ["admin-users", "list", "admin-songs", "admin-weeks", "add", "autofill", "settings", "admin-data", "embed"], "nbv-admin-open",
-          "관리자 설정" + cnt(navCounts.pending), "사용자 · 곡 · 설정", "nav-admin", [
-          tool("#/admin/users", "admin-users", "학생 승인 관리" + cnt(navCounts.pending)), tool("#/learn", "list", "전체 곡 추가하기"), tool("#/admin/songs", "admin-songs", "곡 수정 · 삭제"),
-          tool("#/admin/weeks", "admin-weeks", "주차별 곡 관리"), tool("#/add", "add", "URL으로 곡 추가하기"), tool("#/admin/autofill", "autofill", "AI 가사 채우기"),
-          tool("#/settings", "settings", "설정"), tool("#/admin/data", "admin-data", "데이터 수집"), tool("#/embed-test", "embed", "시험 작동")]));
+        // 26단계: 꼭 필요한 것만 — 학생 승인 · 정보 / 곡 추가 · 수정(가사 파일) / 수업 데이터 추가 / 내보내기
+        adminKids.push(el("p", { class: "nav-sec", text: "관리자" }), ...navGroup("adminSub", ["admin-users", "admin-songs", "add", "lesson-data", "admin-data"], "nbv-admin-open",
+          "관리자 설정" + cnt(navCounts.pending), "학생 · 곡 · 수업 데이터 · 내보내기", "nav-admin", [
+          tool("#/admin/users", "admin-users", "학생 승인 · 정보" + cnt(navCounts.pending)), tool("#/admin/songs", "admin-songs", "곡 추가 · 수정 · 가사 파일"),
+          tool("#/admin/lesson-data", "lesson-data", "수업 데이터 추가"), tool("#/admin/data", "admin-data", "내보내기 · 백업")]));
       }
       const sw = el("button", { type: "button", class: "mode-btn" }, [el("span", { class: "lbl", text: "학생 화면으로 보기" })]);
       sw.addEventListener("click", () => { viewAsLearner = true; renderNav(); location.hash = "#/checkin"; });
@@ -14271,6 +15238,20 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       const prevQ = document.getElementById("top-search"), typing = prevQ && document.activeElement === prevQ;
       const q = el("input", { type: "search", id: "top-search", placeholder: "곡명·가수 검색", "aria-label": "곡 검색", value: prevQ ? prevQ.value : songQuery });
       q.addEventListener("keydown", ev => { if (ev.key === "Enter") { songQuery = q.value.trim(); location.hash = "#/learn"; route(); } });
+      // 시안: 입력하면 아래에 말풍선 결과 창(곡 6개까지)
+      const sres = el("div", { class: "ts-pop", role: "listbox", "aria-label": "검색 결과", hidden: true });
+      const drawPop = () => {
+        const v = q.value.trim().toLowerCase();
+        if (!v) { sres.hidden = true; return; }
+        const hit = Repo.getSongs().filter(s => !s.deletedAt && (s.title + " " + (s.artist || "")).toLowerCase().includes(v)).slice(0, 6);
+        sres.replaceChildren(...(hit.length ? hit.map(s => el("a", { class: "ts-hit", href: "#/song/" + s.id, role: "option" }, [thumbNode(s, "ts-th"), el("span", { class: "ts-tx" }, [el("b", { lang: "vi", text: s.title }), el("small", { lang: "vi", text: s.artist || "" })])]))
+          : [el("p", { class: "ts-none", text: "'" + q.value.trim() + "'에 맞는 곡이 없습니다." })]),
+          el("button", { type: "button", class: "ts-all", text: "전체 결과 보기 →" }));
+        sres.querySelector(".ts-all").addEventListener("click", () => { songQuery = q.value.trim(); sres.hidden = true; location.hash = "#/learn"; route(); });
+        sres.hidden = false;
+      };
+      q.addEventListener("input", drawPop); q.addEventListener("focus", drawPop);
+      document.addEventListener("click", ev => { if (!ev.composedPath().includes(sres) && ev.target !== q) sres.hidden = true; });
       if (typing) setTimeout(() => { q.focus(); q.setSelectionRange(q.value.length, q.value.length); }, 0);
       const qi = el("span", { class: "ts-ico", "aria-hidden": "true" }); qi.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>';
       qi.addEventListener("click", () => { songQuery = q.value.trim(); location.hash = "#/learn"; route(); });
@@ -14279,7 +15260,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       hOut.addEventListener("click", async () => { hOut.disabled = true; await Server.signOut(); await afterSignOut(); });
       const prof = el("div", { class: "top-prof" }, [el("span", { class: "tp-ava", "aria-hidden": "true", text: (p.display_name || "?").trim().charAt(0) }),
         el("span", { class: "tp-text" }, [el("span", { class: "tp-name", text: p.display_name || "" }), el("span", { class: "tp-role", text: ROLE_LABEL(p) })]), hOut]);
-      box.replaceChildren(el("div", { class: "top-search has-ico" }, [qi, q]), prof, el("span", { class: "hello" }, [el("span", { text: "안녕하세요, " + p.display_name + "님" }), el("span", { class: "small muted", text: p.display_name + " · " + ROLE_LABEL(p) })]), out);
+      box.replaceChildren(el("div", { class: "top-search has-ico" }, [qi, q, sres]), prof, el("span", { class: "hello" }, [el("span", { text: "안녕하세요, " + p.display_name + "님" }), el("span", { class: "small muted", text: p.display_name + " · " + ROLE_LABEL(p) })]), out);
     }
     else if (Server.noProfile()) box.replaceChildren(el("span", { text: (Server.user().email || "") + " · 계정 정보 없음" }), out);
     else {
@@ -14339,9 +15320,10 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     else if ((m = h.match(/^#\/song\/(\d+)\/sing\/([\w-]+)$/))) { if (login()) { currentRoute = "song"; practiceSong = Number(m[1]); renderSong(Number(m[1]), { singLineId: m[2], singOnly: true }); } }
     else if ((m = h.match(/^#\/words\/(\d+)$/))) { if (login()) { currentRoute = "words"; renderWords(Number(m[1])); } }
     else if ((m = h.match(/^#\/course\/([0-9a-f-]{36})$/))) { if (login() && need(Server.canTeach(), "교수자만 볼 수 있습니다.")) { currentRoute = "course"; renderCourseWeeks(m[1]); } }
+    else if (h === "#/admin/lesson-data") { if (login() && need(Server.isAdmin() || Server.isTeacher(), "교사 · 관리자만 볼 수 있습니다.")) { currentRoute = "lesson-data"; renderLessonData(); } }
     else if (h === "#/admin/songs") { if (login() && need(Server.isAdmin(), "관리자만 볼 수 있습니다.")) { currentRoute = "admin-songs"; renderAdminSongs(); } }
     else if (h === "#/admin/home") { if (login() && need(Server.isAdmin(), "관리자만 볼 수 있습니다.")) { currentRoute = "admin-home"; renderAdminHome(); } }
-    else if (h === "#/admin/autofill") { if (login() && need(Server.isAdmin(), "관리자만 볼 수 있습니다.")) { currentRoute = "autofill"; renderAutofill(); } }
+    else if (h === "#/admin/autofill") { location.replace("#/admin/songs"); }   // 26단계: 관리자 설정에서 뺀 도구
     else if (h === "#/dash" || h === "#/lectures") { if (login() && need(Server.canTeach(), "교수자만 볼 수 있습니다.")) { currentRoute = h.slice(2); renderCourseHub(h.slice(2)); } }
     else if ((m = h.match(/^#\/course\/([0-9a-f-]{36})\/dash$/))) { if (login() && need(Server.canTeach(), "교수자만 볼 수 있습니다.")) { currentRoute = "course-dash"; renderCourseDash(m[1]); } }
     else if ((m = h.match(/^#\/course\/([0-9a-f-]{36})\/week\/(\d+)\/rec$/))) { if (login() && need(Server.canTeach(), "교수자만 볼 수 있습니다.")) { currentRoute = "course-rec"; renderWeekRecordings(m[1], Number(m[2])); } }
@@ -14353,7 +15335,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     else if (h === "#/t/attendance") { if (login() && need(Server.canTeach(), "교수자만 볼 수 있습니다.")) { currentRoute = "t-att"; renderTeachAttendance(); } }
     else if (h === "#/t/progress") { if (login() && need(Server.canTeach(), "교수자만 볼 수 있습니다.")) { currentRoute = "t-prog"; renderTeachProgress(); } }
     else if (h === "#/weeks") { if (login()) { currentRoute = "weeks"; renderWeeks(); } }
-    else if (h === "#/admin/weeks") { if (login() && need(Server.canTeach(), "교수자 · 관리자만 주차별 곡을 정할 수 있습니다.")) { currentRoute = "admin-weeks"; renderAdminWeeks(); } }
+    else if (h === "#/admin/weeks") { location.replace("#/lectures"); }   // 26단계: 관리자 설정에서 뺀 도구
     else if (h === "#/checkin") { if (login()) { currentRoute = "checkin"; renderCheckin(); } }
     else if (h === "#/learn") { if (login()) { currentRoute = "list"; renderList(); } }
     else if (h === "#/practice" || (m = h.match(/^#\/practice\/pick\/(repeat|words|sing)$/))) {
@@ -14379,10 +15361,10 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     else if (h === "#/assign") { if (login() && need(Server.canTeach(), "승인된 교사와 관리자만 과제를 낼 수 있습니다.")) { currentRoute = "assign"; renderAssignManage(); } }
     else if ((m = h.match(/^#\/assign\/([0-9a-f-]{36})$/))) { if (login() && need(Server.canTeach(), "승인된 교사와 관리자만 볼 수 있습니다.")) { currentRoute = "assign"; renderAssignDetail(m[1]); } }
     else if (h === "#/glossary") { if (login() && need(Server.canTeach(), "단어장은 승인된 교사와 관리자만 고칠 수 있습니다.")) { currentRoute = "glossary"; renderGlossary(); } }
-    else if (h === "#/settings") { if (login() && need(Server.isAdmin(), "전체 설정은 관리자만 바꿀 수 있습니다.")) { currentRoute = "settings"; renderSettings(); } }
+    else if (h === "#/settings") { location.replace("#/admin/users"); }   // 26단계: 관리자 설정에서 뺀 도구
     else if (h === "#/admin/users") { if (login() && need(Server.isAdmin(), "관리자만 볼 수 있습니다.")) { currentRoute = "admin-users"; renderAdminUsers(); } }
     else if (h === "#/admin/data" || h === "#/data") { if (login() && need(Server.isAdmin(), "관리자만 볼 수 있습니다.")) { currentRoute = "admin-data"; renderData(); } }
-    else if (h === "#/embed-test") { if (login() && need(Server.isAdmin(), "관리자만 볼 수 있습니다.")) { currentRoute = "embed"; renderEmbedTest(); } }
+    else if (h === "#/embed-test") { location.replace("#/admin/users"); }   // 26단계: 관리자 설정에서 뺀 도구
     else if (h === "#/signup") { currentRoute = "login"; loginRole = "learner"; renderLogin(); const n = document.getElementById("s-name"); if (n) { n.scrollIntoView({ block: "center" }); n.focus(); } }
     else if (h === "#/songs") { currentRoute = "list"; renderList(); }
     else if (!loggedIn) { currentRoute = "cover"; renderCover(); }
