@@ -4757,6 +4757,53 @@
   html:root body:not(.anon):not(.v2x) main#view#view#view#view#view .todo-cards .card:nth-child(3) .btn { background: #E7EAF0 !important; color: #45465A !important; }
   html:root body:not(.anon):not(.v2x) main#view#view#view#view#view .todo-cards .card:nth-child(4) .btn { background: #EEEBEF !important; color: #45465A !important; }
   html:root body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-open { background: #66677F !important; }
+
+  /* ===== 30단계: 검색창 — 분홍 입체 테두리 · 말풍선 체크 결과 ===== */
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-search { display: flex !important; align-items: stretch !important; height: 50px !important; min-height: 50px !important; width: clamp(320px, 32vw, 440px) !important; padding: 4px !important; border-radius: 999px !important; background: #F3A9B0 !important; border: 0 !important; overflow: visible !important;
+    box-shadow: 0 5px 0 #DD8A93, 0 12px 22px -6px rgba(170,80,95,.45), inset 0 2px 2px rgba(255,255,255,.55) !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-search .ts-ico { position: relative !important; width: 58px !important; flex: none !important; display: grid !important; place-items: center !important; background: transparent !important; color: #fff !important; clip-path: none !important; border-radius: 999px 0 0 999px !important; transform: none !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-search .ts-ico svg { width: 23px !important; height: 23px !important; stroke-width: 2.8 !important; filter: drop-shadow(0 1px 0 rgba(150,60,75,.35)); }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-search input#top-search { flex: 1 !important; width: auto !important; min-width: 0 !important; height: auto !important; min-height: 0 !important; border: 0 !important; outline: none !important; border-radius: 0 !important; padding: 0 10px 0 18px !important;
+    background: linear-gradient(180deg, #FFF1F2, #FFF8F8) !important; box-shadow: inset 0 3px 5px rgba(200,110,120,.28) !important; color: #3B3335 !important; font-weight: 600 !important; letter-spacing: .04em !important; font-size: 15px !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-search input#top-search::placeholder { color: #C99AA0 !important; font-weight: 500 !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-search .ts-ico::after { content: ""; position: absolute; right: -7px; top: 50%; width: 14px; height: 14px; transform: translateY(-50%) rotate(45deg); background: #F3A9B0; border-radius: 2px; z-index: 2; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-search .ts-div { flex: none; width: 1.5px; background: #FFF4F5; position: relative; box-shadow: inset 0 3px 5px rgba(200,110,120,.0); }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-search .ts-div::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 1.5px; background: #E6A9AF; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-search .ts-ent { flex: none; width: 46px; border: 0 !important; margin: 0 !important; padding: 0 !important; border-radius: 0 999px 999px 0 !important; background: linear-gradient(180deg, #FFF1F2, #FFF8F8) !important; color: #D8838D !important; display: grid !important; place-items: center !important; box-shadow: inset 0 3px 5px rgba(200,110,120,.28) !important; cursor: pointer; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-search .ts-ent svg { width: 20px; height: 20px; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-search .ts-ent:hover { color: #C25A68 !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-pop { top: calc(100% + 18px) !important; padding: 5px !important; border-radius: 18px !important; background: #F3A9B0 !important; box-shadow: 0 5px 0 #DD8A93, 0 18px 30px -10px rgba(170,80,95,.45) !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-pop::before { left: 36px !important; top: -12px !important; width: 26px !important; height: 26px !important; background: #F3A9B0 !important; border: 0 !important; border-radius: 4px !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-pop > * { position: relative; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-pop { display: grid; gap: 0; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-pop:not([hidden]) { background-clip: padding-box; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-hit, html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-none { background: #FFF6F7; margin: 0 !important; border-radius: 0 !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-pop > :first-child { border-radius: 14px 14px 0 0 !important; padding-top: 12px !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-hit { padding: 9px 14px !important; box-shadow: inset 0 3px 6px -3px rgba(200,110,120,0); }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-hit:hover, html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-hit:focus { background: #FCE3E6 !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-ck { width: 22px; height: 22px; flex: none; color: #F08C98; } html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-ck svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 0 rgba(170,80,95,.3)); }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-tx b { letter-spacing: .04em; } html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-tx small { color: #8A7B7E !important; letter-spacing: .03em; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-all { margin: 0 !important; border-radius: 0 0 14px 14px !important; background: #FFF6F7 !important; color: #C25A68 !important; padding: 8px 10px 12px !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-all::before { content: ""; display: block; height: 0; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-all { font-weight: 800 !important; letter-spacing: .06em; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-all:hover { color: #A94455 !important; }
+  /* ===== 30단계 A안: 눌린 버튼 = 분홍 클레이 · 단계 뱃지 = 테두리 알약 ===== */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view button.toggle { border: 0 !important; border-radius: 999px !important; background: var(--pc-bg) !important; color: #373835 !important; box-shadow: 2px 3px 6px rgba(158,170,190,.34), -2px -2px 5px rgba(255,255,255,.8) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view button.toggle[aria-pressed="true"] { background: #FFF1F2 !important; color: #B95663 !important; font-weight: 800 !important; box-shadow: 0 0 0 2px #F3A9B0, inset 0 3px 5px rgba(200,110,120,.3) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .tag.lv { display: inline-flex !important; align-items: center !important; border: 0 !important; border-radius: 999px !important; padding: 3px 10px !important; font-weight: 800 !important; letter-spacing: .03em !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .tag.lv.lv0 { background: #F1F2F4 !important; color: #6B7280 !important; box-shadow: 0 0 0 1.5px #DADDE3 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .tag.lv.lv1 { background: #FFF1F2 !important; color: #C25A68 !important; box-shadow: 0 0 0 1.5px #F3A9B0 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .tag.lv.lv2 { background: #FDF0E4 !important; color: #B56A2C !important; box-shadow: 0 0 0 1.5px #F2C59B !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .tag.lv.lv3 { background: #F1ECF8 !important; color: #7556A8 !important; box-shadow: 0 0 0 1.5px #CDBCE8 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .btn.edit-toggle.on { background: #FFF1F2 !important; color: #B95663 !important; box-shadow: 0 0 0 2px #F3A9B0, inset 0 3px 5px rgba(200,110,120,.3) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .edit-bar .btn { border-radius: 14px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .edit-bar .eb-del { background: #E07A86 !important; color: #fff !important; box-shadow: 0 4px 0 #C9616E, 0 10px 18px -8px rgba(200,90,100,.55) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .edit-bar .eb-done { background: transparent !important; box-shadow: none !important; text-decoration: underline; color: #555D62 !important; }
+
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-search .ts-ico { top: auto !important; left: auto !important; right: auto !important; bottom: auto !important; height: auto !important; margin: 0 !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-search .ts-ico svg, html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-search .ts-ico svg * { position: static !important; color: #FFFFFF !important; stroke: #FFFFFF !important; top: auto !important; left: auto !important; transform: none !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-ck, html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-ck svg, html body:not(.anon):not(.v2x) #userBox#userBox#userBox .ts-ck svg * { color: #F08C98 !important; stroke: #F08C98 !important; }
+  html body:not(.anon):not(.v2x) #userBox#userBox#userBox .top-search input#top-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -15438,11 +15485,13 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       q.addEventListener("keydown", ev => { if (ev.key === "Enter") { songQuery = q.value.trim(); location.hash = "#/learn"; route(); } });
       // 시안: 입력하면 아래에 말풍선 결과 창(곡 6개까지)
       const sres = el("div", { class: "ts-pop", role: "listbox", "aria-label": "검색 결과", hidden: true });
+      const tsEnt = el("button", { type: "button", class: "ts-ent", "aria-label": "검색" }); tsEnt.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 10l-4 4 4 4"/><path d="M5 14h11a3 3 0 0 0 3-3V5"/></svg>`;
+      tsEnt.addEventListener("click", () => { songQuery = q.value.trim(); sres.hidden = true; location.hash = "#/learn"; route(); });
       const drawPop = () => {
         const v = q.value.trim().toLowerCase();
         if (!v) { sres.hidden = true; return; }
         const hit = Repo.getSongs().filter(s => !s.deletedAt && (s.title + " " + (s.artist || "")).toLowerCase().includes(v)).slice(0, 6);
-        sres.replaceChildren(...(hit.length ? hit.map(s => el("a", { class: "ts-hit", href: "#/song/" + s.id, role: "option" }, [thumbNode(s, "ts-th"), el("span", { class: "ts-tx" }, [el("b", { lang: "vi", text: s.title }), el("small", { lang: "vi", text: s.artist || "" })])]))
+        sres.replaceChildren(...(hit.length ? hit.map(s => el("a", { class: "ts-hit", href: "#/song/" + s.id, role: "option" }, [(() => { const c = el("span", { class: "ts-ck", "aria-hidden": "true" }); c.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6"/></svg>`; return c; })(), thumbNode(s, "ts-th"), el("span", { class: "ts-tx" }, [el("b", { lang: "vi", text: s.title }), el("small", { lang: "vi", text: s.artist || "" })])]))
           : [el("p", { class: "ts-none", text: "'" + q.value.trim() + "'에 맞는 곡이 없습니다." })]),
           el("button", { type: "button", class: "ts-all", text: "전체 결과 보기 →" }));
         sres.querySelector(".ts-all").addEventListener("click", () => { songQuery = q.value.trim(); sres.hidden = true; location.hash = "#/learn"; route(); });
@@ -15458,7 +15507,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       hOut.addEventListener("click", async () => { hOut.disabled = true; await Server.signOut(); await afterSignOut(); });
       const prof = el("div", { class: "top-prof" }, [el("span", { class: "tp-ava", "aria-hidden": "true", text: (p.display_name || "?").trim().charAt(0) }),
         el("span", { class: "tp-text" }, [el("span", { class: "tp-name", text: p.display_name || "" }), el("span", { class: "tp-role", text: ROLE_LABEL(p) })]), hOut]);
-      box.replaceChildren(el("div", { class: "top-search has-ico" }, [qi, q, sres]), prof, el("span", { class: "hello" }, [el("span", { text: "안녕하세요, " + p.display_name + "님" }), el("span", { class: "small muted", text: p.display_name + " · " + ROLE_LABEL(p) })]), out);
+      box.replaceChildren(el("div", { class: "top-search has-ico" }, [qi, q, el("span", { class: "ts-div", "aria-hidden": "true" }), tsEnt, sres]), prof, el("span", { class: "hello" }, [el("span", { text: "안녕하세요, " + p.display_name + "님" }), el("span", { class: "small muted", text: p.display_name + " · " + ROLE_LABEL(p) })]), out);
     }
     else if (Server.noProfile()) box.replaceChildren(el("span", { text: (Server.user().email || "") + " · 계정 정보 없음" }), out);
     else {
