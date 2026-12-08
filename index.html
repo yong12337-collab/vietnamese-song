@@ -1709,6 +1709,17 @@
   .sd-card .sd-over { display: flex; align-items: center; gap: 6px; font-size: .9rem; margin: 4px 0 8px; }
   .sd-table tr.sd-dup td { color: #8A8F99; }
   .sd-report { padding-left: 18px; }
+  /* 36단계: 과제 = 퀴즈 */
+  .qh-table th, .qh-table td { text-align: center; white-space: nowrap; }
+  .qh-table th:first-child, .qh-table td:first-child { text-align: left; position: sticky; left: 0; background: #fff; }
+  .qh-table th.qh-wk a { font-weight: 700; }
+  .qh-table th.now { background: #FFF8EA; }
+  .qh-c.ok { color: #3F7A3A; font-weight: 800; background: #F1F6EF; }
+  .qh-c.no { color: #A0522D; font-weight: 800; background: #FCF1EF; }
+  .qh-c.wait { color: #9AA1AC; }
+  .qh-foot td { font-size: .85rem; color: #555D62; background: #F7F8FA; }
+  .qa-table td:nth-child(2) { text-align: left; }
+  .qa-st.ok { color: #3F7A3A; font-weight: 700; } .qa-st.no { color: #A0522D; font-weight: 700; }
   /* 34단계: 뒤로가기 · 난이도 · 문법 카드 */
   a.btn.nav-back { margin-bottom: 22px !important; display: inline-flex; }
   .ko-off .lyrics .line .ko, .ko-off .lec-lyrics .ko, .ko-off .gx-ko { display: none !important; }
@@ -4914,6 +4925,14 @@
   /* ===== 34단계: [← 뒤로가기] — 모든 화면에서 같은 알약 버튼 · 제목과 한 칸 띄움 ===== */
   html body:not(.anon):not(.v2x) main#view#view#view#view#view a.btn.nav-back.nav-back, html body:not(.anon):not(.v2x) main#view#view#view#view#view .study-main > a.btn.back-link.nav-back { display: inline-flex !important; align-items: center !important; min-height: 36px !important; padding: 7px 16px !important; margin: 0 0 22px !important; border-radius: 999px !important; background: #FFFFFF !important; border: 0 !important; box-shadow: 0 4px 12px -6px rgba(60,70,90,.28), 0 1px 0 rgba(255,255,255,.9) inset !important; font-size: .9rem !important; font-weight: 700 !important; color: #3B4250 !important; }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view a.btn.nav-back.nav-back:hover { color: #536B88 !important; background: #F7F9FC !important; }
+
+  /* ===== 36단계: 과제(퀴즈) 표 색 ===== */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .qh-table td.qh-c.ok { color: #3F7A3A !important; background: #F1F6EF !important; font-weight: 800 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .qh-table td.qh-c.no { color: #B0533A !important; background: #FCF1EF !important; font-weight: 800 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .qh-table td.qh-c.wait { color: #9AA1AC !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .qh-table tr.qh-foot td { background: #F7F8FA !important; color: #555D62 !important; font-size: .85rem !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .qa-table .qa-st.ok { color: #3F7A3A !important; font-weight: 700 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .qa-table .qa-st.no { color: #B0533A !important; font-weight: 700 !important; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -5475,7 +5494,8 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       myClasses: () => run(c => c.from("classes").select("id,name,code,teacher_id,archived,created_at,description,term,year,weeks_count").order("created_at")),
       // 17단계: 교과목 정보 · 주차별 강의
       updateCourse: (id, f) => run(c => c.from("classes").update(f).eq("id", id).select("id")),
-      courseWeeks: (cid) => run(c => c.from("class_weeks").select("*").eq("class_id", cid).order("week_no")),
+      courseWeeks: (cid) => run(c => c.from("class_weeks").select("*").eq("class_id", cid).order("week_no")).then(r => {   // 35단계: 주차별 대표 곡을 기억(강의자료 만들기가 연결된 곡을 쓰도록)
+        const m = (window.__nbvWeekSongs = window.__nbvWeekSongs || {}); m[cid] = {}; (r || []).forEach(w => { if (w.song_id) m[cid][w.week_no] = w.song_id; }); return r; }),
       courseWeek: (cid, n) => run(c => c.from("class_weeks").select("*").eq("class_id", cid).eq("week_no", n)),
       saveCourseWeek: (row) => run(c => c.from("class_weeks").upsert(row).select("week_no")),
       saveCourseWeeks: (rows) => run(c => c.from("class_weeks").upsert(rows).select("week_no")),
@@ -6600,7 +6620,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const F = [["week", "주차별 강의", "교수자가 매주 노래 한 곡으로 강의를 열고, 학습 목표 · 가사 · 어휘 · 성조 설명을 한곳에 담아요."],
       ["board", "강의실 프레젠테이션", "대형 화면에서 가사를 한 줄씩 짚고, 구절마다 번역과 성조를 바로 보여 줘요."],
       ["quiz", "확인 퀴즈", "객관식 · OX · 빈칸 · 단어 뜻 · 성조 구분 · 문장 해석, 제출하면 바로 채점돼요."],
-      ["mic", "웹 녹음 과제", "프로그램 설치 없이 브라우저에서 녹음하고 다시 녹음해서 제출해요. 휴대폰도 돼요."],
+      ["mic", "웹 녹음 연습", "프로그램 설치 없이 브라우저에서 따라 부르고 녹음해 내 발음을 들어 봐요. 휴대폰도 돼요."],
       ["fb", "교수자 피드백", "성조 · 발음 · 억양과 리듬 · 유창성을 100점으로 평가하고 한 줄 한 줄 의견을 남겨요."],
       ["dash", "학습 대시보드", "주차별 완료, 퀴즈 점수, 녹음 평가와 새 피드백을 한눈에 확인해요."]];
     const s1 = el("section", { class: "cv-sec cv-sec-f", id: "cv-features", "aria-labelledby": "cv-features-h" }, [el("div", { class: "cv-sec-in" }, [
@@ -6628,7 +6648,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     // 3) 학습 방법: 15주를 네 단계 메모지로 + 매주 학습 순서
     const L = [["입문", 1, 4, "쉬운 노래로 6성조와 기본 발음을 익혀요."], ["초급", 5, 8, "자주 쓰는 표현과 짧은 문장을 노래로 익혀요."],
       ["중급", 9, 12, "가사를 해석하며 감정과 상황 표현을 배워요."], ["고급", 13, 15, "빠른 노래와 자연스러운 억양에 도전해요."]];
-    const steps = ["노래 듣기", "가사 · 번역", "따라 부르기", "확인 퀴즈", "녹음 제출 · 피드백"];
+    const steps = ["노래 듣기", "가사 · 번역", "따라 부르기", "따라 부르기 녹음", "확인 퀴즈 = 과제"];
     const s3 = el("section", { class: "cv-sec cv-sec-m", id: "cv-method", "aria-labelledby": "cv-method-h" }, [el("div", { class: "cv-sec-in" }, [
       head("cv-method", "HOW WE LEARN", "학습 방법"), el("p", { class: "cv-sec-p", text: "15주 동안 단계에 맞는 노래를 한 주에 한 곡씩 배워요." }),
       el("div", { class: "cv-levels" }, L.map(([lv, a, b, p], i) => el("article", { class: "cv-memo t" + (i % 2) }, [el("span", { class: "cv-pin", "aria-hidden": "true" }),
@@ -8595,7 +8615,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
           el("span", { class: "hp-gico" }, [hpIco(ic)]), el("h3", { text: h }), el("p", { text: p })])))])]);
     /* 학습 방법 — 샌드 패널(번호 카드 7개 + 바깥 상자 없는 15주 타임라인) */
     const flow = [["note", "노래 선택", "이번 주 노래를 고릅니다"], ["phones", "노래 듣기", "영상과 함께 끝까지"], ["book", "가사와 어휘 학습", "번역 · 핵심 단어"], ["wave", "성조·발음 연습", "한 줄씩 따라 하기"], ["quiz", "퀴즈", "배운 내용 점검"], ["mic", "녹음 과제", "따라 부르기 제출"], ["chat", "교수자 피드백", "발음 · 표현 코멘트"]];
-    const WEEKS = [["1주", "오리엔테이션 · 수준 진단"], ["2~7주", "주차별 노래 학습 · 퀴즈 · 녹음 과제"], ["8주", "중간평가"], ["9~14주", "노래 학습 · 응용 활동 · 피드백"], ["15주", "기말평가 · 학습 성과 발표"]];
+    const WEEKS = [["1주", "오리엔테이션 · 수준 진단"], ["2~7주", "주차별 노래 학습 · 퀴즈 과제"], ["8주", "중간평가"], ["9~14주", "노래 학습 · 응용 활동 · 피드백"], ["15주", "기말평가 · 학습 성과 발표"]];
     const method = el("section", { class: "hp-sec hp-method hp-panel pv-sand", id: "hp-method" }, [
       el("div", { class: "hp-phead rv", "data-rv": "up" }, [el("div", null, [el("p", { class: "hp-skick", text: "HOW IT WORKS" }), el("h2", { class: "hp-sh hp-shi" }, [shIco("method"), el("span", { text: "학습 방법" })])])]),
       (() => { // 시안: 핀 꽂은 포스터
@@ -9500,7 +9520,32 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     return main ? [main].concat(subs) : [];
   }
   function markerIn(l, p) { const t = lineTokens(l.vietnamese); return p.m.find(m => m.includes(" ") ? hasPhrase(t, m) : t.includes(m)); }
+  // 35단계: 곡에 문법 데이터(study.grammar)가 있으면 그 문법 · 의미 · 예문으로 강의를 만든다
+  function buildGrammarLessonFromStudy(song, n, st) {
+    const G = st.grammar.filter(g => g && g.pattern), lyr = Repo.getLyrics(song.id), art = song.artist || "";
+    const title = n + "주차 · " + song.title + " — " + G.slice(0, 3).map(g => g.pattern).join(" · ");
+    const goals = (st.level ? ["수준: " + st.level] : []).concat(["'" + song.title + "'(" + art + ")을 듣고 가사 속 문장 구조를 살펴본다",
+      "핵심 문법 " + G.length + "개(" + G.slice(0, 4).map(g => g.pattern).join(", ") + (G.length > 4 ? " …" : "") + ")의 의미와 쓰임을 익힌다",
+      "예문을 바꿔 내 문장을 만들어 말하고 쓴다"]);
+    const linesFor = g => { const parts = gxParts(g.pattern).map(x => x.toLowerCase()); return parts.length ? lyr.filter(l => parts.some(x => String(l.vietnamese || "").toLowerCase().includes(x))).slice(0, 2) : []; };
+    const pointSlide = (g, i) => { const ls = linesFor(g);
+      return slideC("문법 " + (i + 1) + " · " + g.pattern, ["## 의미 · 쓰임", g.explanation_ko || "", "## 예문", "> " + (g.example_vi || "") + (g.example_ko ? " || " + g.example_ko : "")].concat(ls.length ? ["## 가사에서"].concat(ls.map(l => exLine(l))) : []).join("\n")); };
+    const slides = [slideK("goals"), slideK("song"), slideK("listen")].concat(G.slice(0, 8).map(pointSlide),
+      [slideK("translation"), slideC("문장 만들기", "- 짝과 함께 말하고 써 봅시다.\n" + G.slice(0, 5).map(g => "? 「" + g.pattern + "」로 한 문장: " + (g.example_ko || "")).join("\n")), slideK("quiz"), slideK("summary"), slideK("board")]);
+    const quiz = [], answers = G.map(g => (gxBlankFor(g) || {}).answer).filter(Boolean);
+    G.forEach((g, i) => { if (quiz.length >= 6) return; const b = gxBlankFor(g); if (!b) return;
+      const prompt = "빈칸에 알맞은 표현은?\n" + b.before + "＿＿＿" + b.after + (g.example_ko ? "\n(" + g.example_ko + ")" : "");
+      const q = choiceQ(b.answer, answers, n + i);
+      quiz.push(q ? { qtype: "meaning", prompt, options: q.options, answer: q.answer, explanation: g.pattern + ": " + (g.explanation_ko || "") }
+        : { qtype: "blank", prompt, options: [], answer: b.answer, explanation: g.pattern + ": " + (g.explanation_ko || "") }); });
+    return { title, song_id: song.id, goals: goals.join("\n"),
+      song_intro: "'" + song.title + "' — " + art + (st.level ? " · " + st.level : "") + " · 가사 " + lyr.length + "줄" + (st.status === "partial" ? " · 가사 일부 누락(보완 예정)" : ""),
+      vocab: G.map(g => g.pattern + " - " + (g.explanation_ko || "")).join("\n"), pron_notes: "",
+      summary: "'" + song.title + "'에서 배운 문법: " + G.map(g => g.pattern).join(" · ") + ". 예문을 소리 내어 읽고, 같은 형태로 내 문장 3개를 만들어 보세요.",
+      slides, quiz, picks: [], ok: true, note: "문법 데이터 " + G.length + "개" + (st.level ? " · " + st.level : "") };
+  }
   function buildGrammarLesson(song, n, taught) {
+    const st0 = songStudy(song); if (st0 && Array.isArray(st0.grammar) && st0.grammar.some(g => g && g.pattern)) return buildGrammarLessonFromStudy(song, n, st0);
     const lyr = Repo.getLyrics(song.id), ready = lyr.length > 0;
     const picks = ready ? grammarPick(lyr, taught || new Set()) : [];
     const main = picks[0];
@@ -9708,7 +9753,16 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   function planCourseLessons(c) {
     const kind = courseKind(c), weeks = Math.min(15, c.weeks_count || 15), list = songsInListOrder(), out = [];
     const taught = new Set();
+    const linkedMap = (window.__nbvWeekSongs || {})[c.id] || {};
+    const linked = n => { const sg = linkedMap[n] ? Repo.getSong(linkedMap[n]) : null; return sg && !sg.deletedAt ? sg : null; };
     for (let n = 1; n <= weeks; n++) {
+      const ls = linked(n);
+      if (ls && (kind !== "culture" || songStudy(ls))) {   // 35단계: 이미 주차에 연결된 곡이 있으면 그 곡으로(곡 목록 순서로 바꾸지 않음)
+        const lesson = kind === "culture" ? buildCultureLesson(cultureFor(ls, n) || CULTURE_SONGS[n - 1], ls, n) : kind === "grammar" ? buildGrammarLesson(ls, n, taught) : buildVocabLesson(ls, n);
+        if (lesson && lesson.picks) lesson.picks.slice(0, 1).forEach(id => taught.add(id));
+        out.push({ n, song: ls, label: n + "주차에 연결된 곡 · " + ls.title + " — " + (ls.artist || ""), lesson });
+        continue;
+      }
       if (kind === "culture") {
         const entry = CULTURE_SONGS[n - 1], song = entry ? findSongByTitle(entry.t) : null;
         out.push({ n, song, label: entry ? entry.t + " — " + entry.a : "(목록 없음)", lesson: buildCultureLesson(entry, song, n) });
@@ -9742,14 +9796,16 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     return L.quiz.length;
   }
   function openCourseBuilder(c, done) {
+    window.__nbvWeekSongs = window.__nbvWeekSongs || {};
+    if (!window.__nbvWeekSongs[c.id]) { Server.courseWeeks(c.id).catch(() => { window.__nbvWeekSongs[c.id] = {}; }).then(() => { window.__nbvWeekSongs[c.id] = window.__nbvWeekSongs[c.id] || {}; openCourseBuilder(c, done); }); return; }
     const plan = planCourseLessons(c);
     const over = el("input", { type: "checkbox" }); over.checked = true;
     const withQuiz = el("input", { type: "checkbox" }); withQuiz.checked = true;
     const msg = el("p", { class: "small", role: "status" });
     const go = el("button", { type: "button", class: "primary", text: plan.rows.length + "주 강의자료 만들기" });
     const close = el("button", { type: "button", class: "small-btn", text: "닫기" });
-    const how = { vocab: "곡 목록의 1~15번째 곡을 1~15주차에 넣고, 각 곡의 가사에서 핵심 어휘 · 예문 · 성조 · 퀴즈 초안을 만듭니다.",
-      grammar: "곡 목록의 16~30번째 곡을 1~15주차에 넣고, 각 곡의 가사에서 문법 표지를 찾아 설명 · 가사 예문 · 빈칸 퀴즈 초안을 만듭니다(앞 주차에서 다룬 문법은 되도록 겹치지 않게).",
+    const how = { vocab: "각 주차에 이미 연결된 곡을 그대로 쓰고(비어 있는 주차만 곡 목록의 1~15번째 곡), 각 곡의 가사에서 핵심 어휘 · 예문 · 성조 · 퀴즈 초안을 만듭니다.",
+      grammar: "각 주차에 이미 연결된 곡을 그대로 쓰고(비어 있는 주차만 곡 목록의 16~30번째 곡), 곡에 문법 데이터가 있으면 그 문법 · 의미 · 예문으로, 없으면 각 곡의 가사에서 문법 표지를 찾아 설명 · 가사 예문 · 빈칸 퀴즈 초안을 만듭니다(앞 주차에서 다룬 문법은 되도록 겹치지 않게).",
       culture: "문화 요소가 담긴 15곡(아래 목록)으로 작품 배경 · 화자와 청자(남녀 구성) · 문화 포인트 · 한국과 비교 · 토론 질문 슬라이드를 만듭니다. 앱에 없는 곡은 [URL으로 곡 추가하기] 뒤 [노래 넣기]로 연결하세요." }[plan.kind];
     const rows = plan.rows.map(x => el("tr", null, [el("td", { class: "num", text: String(x.n) }), el("td", { lang: "vi", text: x.label }),
       el("td", null, [el("span", { class: "tag" + (x.lesson && x.lesson.ok ? " ok" : ""), text: x.lesson ? x.lesson.note : "만들 수 없음" })]),
@@ -9935,7 +9991,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
           weekSongBlock(n, r),
           qby.get(n) ? el("p", { class: "cw-quiz" }, [el("span", { text: "퀴즈 " + qby.get(n).questions + "문항" + (qby.get(n).published ? "" : " (비공개)") + " · 제출 " + qby.get(n).submitted + "/" + qby.get(n).members + "명" + (qby.get(n).avg_pct != null ? " · 평균 " + qby.get(n).avg_pct + "%" : "") + (qby.get(n).review ? " · 채점 대기 " + qby.get(n).review : "") }),
             el("a", { href: "#/course/" + cid + "/week/" + n + "/quiz", text: "결과" })]) : null,
-          r.rec_enabled ? el("p", { class: "cw-quiz" }, [el("span", { text: "녹음 과제" + (r.rec_due ? " · 마감 " + fmtWhen(r.rec_due) : "") }), el("a", { href: "#/course/" + cid + "/week/" + n + "/rec", text: "녹음" })]) : null,
+          false ? el("p", { class: "cw-quiz" }, [el("span", { text: "녹음 과제" + (r.rec_due ? " · 마감 " + fmtWhen(r.rec_due) : "") }), el("a", { href: "#/course/" + cid + "/week/" + n + "/rec", text: "녹음" })]) : null,
           el("div", { class: "row-actions cw-acts" }, [el("a", { class: "btn primary", href: "#/course/" + cid + "/week/" + n, text: "편집" }), el("a", { class: "btn", href: "#/lecture/" + cid + "/" + n, text: "미리보기" }), el("a", { class: "btn", href: "#/present/" + cid + "/" + n, text: "발표", "aria-label": n + "주차 프레젠테이션 시작" }),
             (() => { const b = el("button", { type: "button", class: "small-btn", text: "링크", "aria-label": n + "주차 공유 링크 복사" }); b.addEventListener("click", async () => { b.textContent = (await copyText(lectureLink(cid, n))) ? "복사됨" : "복사 실패"; setTimeout(() => { b.textContent = "링크"; }, 1800); }); return b; })()])]);
       }));
@@ -10084,7 +10140,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         el("label", { for: "we-auto", text: "자동 넘김 간격(초) — 기본은 수동 넘김, 자동은 프레젠테이션 화면에서 켭니다" }), autoSec,
         el("label", { class: "check we-pub" }, [pub, el("span", { text: " 게시 — 수강생에게 이 강의를 보여 줍니다" })]),
         el("div", { class: "row-actions" }, [save, el("a", { class: "btn", href: "#/lecture/" + cid + "/" + n, text: "미리보기" }), el("a", { class: "btn", href: "#/present/" + cid + "/" + n, text: "프레젠테이션 시작" })]), msg]),
-        recEditorCard(cid, n, r), quizEditorCard(cid, n, r));
+        quizEditorCard(cid, n, r));
     })();
     window.scrollTo(0, 0);
   }
@@ -10121,7 +10177,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       // 25단계: 강의 슬라이드(문법 설명 · 문화 포인트 · 말하기 활동 등)를 강의 페이지에도 보여 준다
       normSlides(r.slides).filter(x => x.k === "custom" && String(x.body || "").trim()).forEach(x => nodes.push(sec(x.title || "강의 내용", richNodes(x.body, "lec"))));
       nodes.push(lectureQuizSection(cid, n, manage));
-      if (r.rec_enabled || manage) nodes.push(lectureRecSection(cid, n, manage, r, s, lyr));
+      // 36단계: 녹음 과제 없음(과제는 확인 퀴즈)
       if (r.summary) nodes.push(sec("학습 정리", [el("p", { class: "lec-text", text: r.summary })]));
       if (manage) nodes.splice(2, 0, el("div", { class: "row-actions" }, [el("a", { class: "btn primary", href: "#/present/" + cid + "/" + n, text: "▶ 프레젠테이션 시작" }), el("a", { class: "btn", href: "#/course/" + cid + "/week/" + n, text: "이 주차 편집" })]), shareBar(c, cid, n, r, s, lyr));
       fill(box, ...nodes);
@@ -10806,7 +10862,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const sec = (title, body) => body ? "<section><h2>" + E(title) + "<\/h2>" + body + "<\/section>" : "";
     const vid = song && song.videoUrl ? youtubeId(song.videoUrl) : null;
     const lyrLi = (l) => '<li><span class="vi" lang="vi">' + E(l.vietnamese) + '<\/span><span class="ko">' + E(l.korean || "") + "<\/span><\/li>";
-    const recLines = r.rec_enabled && r.rec_from ? lyr.slice(r.rec_from - 1, r.rec_to || r.rec_from) : [];
+    const recLines = false && r.rec_from ? lyr.slice(r.rec_from - 1, r.rec_to || r.rec_from) : [];
     const qHtml = (qz || []).map((q) => {
       const opts = q.qtype === "ox" ? ["O", "X"] : (q.options || []);
       const ans = q.qtype === "ox" ? (String(q.answer).toUpperCase() === "X" ? 1 : 0) : Number(q.answer);
@@ -10836,7 +10892,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       + sec("핵심 어휘와 표현", vocab.length ? '<ul class="vocab">' + vocab.map(v => '<li><b lang="vi">' + E(v.w) + "<\/b> " + E(v.m) + '<div class="tones">' + tones(v.w) + "<\/div><\/li>").join("") + "<\/ul>" : "")
       + sec("성조 및 발음", P(r.pron_notes))
       + sec("확인 퀴즈" + (withKey ? " (정답 · 해설 포함)" : ""), qHtml ? '<ol class="quiz">' + qHtml + "<\/ol>" : "")
-      + sec("녹음 과제", r.rec_enabled ? P(r.rec_guide) + (recLines.length ? '<ol class="lyr" start="' + E(r.rec_from) + '">' + recLines.map(lyrLi).join("") + "<\/ol>" : "")
+      + sec("녹음 과제", false ? P(r.rec_guide) + (recLines.length ? '<ol class="lyr" start="' + E(r.rec_from) + '">' + recLines.map(lyrLi).join("") + "<\/ol>" : "")
           + "<p>최대 " + E(fmtSec(r.rec_max_sec || 120)) + (r.rec_due ? " · 마감 " + E(new Date(r.rec_due).toLocaleString("ko-KR")) : "") + " · 웹앱의 강의 페이지에서 녹음해 제출하세요.<\/p><p><a href=\"" + E(lectureLink(c.id, n)) + "\">웹앱에서 이 강의 열기<\/a><\/p>" : "")
       + sec("학습 정리", P(r.summary))
       + "<footer>노래로 배우는 베트남어 · " + E(new Date().toLocaleDateString("ko-KR")) + " 내보냄 · 수업용 자료(가사 포함 — 수강생에게만 배포)<\/footer><\/main><\/body><\/html>";
@@ -10848,11 +10904,12 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     return d < 0 ? 0 : Math.min(c.weeks_count || 15, Math.floor(d / 7) + 1);
   }
   // 주차 완료: 그 주차에 열린 과제(퀴즈 · 녹음)를 모두 냈으면 완료. 과제가 없는 주차는 진행률에서 뺀다.
+  // 36단계: 과제는 주차별 확인 퀴즈만(녹음 과제 없음)
   function weekState(w) {
-    const quizDone = !w.quiz || !!w.quiz_last, recDone = !w.rec || w.rec_status === "submitted" || w.rec_status === "reviewed";
-    return { has: !!(w.quiz || w.rec), done: quizDone && recDone, quizDone, recDone };
+    const quizDone = !w.quiz || !!w.quiz_last;
+    return { has: !!w.quiz, done: quizDone, quizDone, recDone: true };
   }
-  function newFeedback(w) { return !!(w.rec && !w.rec_seen && (w.rec_published || w.rec_status === "resubmit")); }
+  function newFeedback(w) { return false; }
   function quizCell(w) { if (!w.quiz) return "—"; if (!w.quiz_last) return "미응시"; return w.quiz_last.score + " / " + w.quiz_last.max + "점" + (w.quiz_last.review ? " (채점 대기)" : ""); }
   function recCell(w) {
     if (!w.rec) return "—"; if (!w.rec_status) return "미제출"; if (w.rec_status === "resubmit") return "재제출 요청";
@@ -10890,7 +10947,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       if (fb.length) kids.push(el("a", { class: "ls-fb", href: "#/lecture/" + c.class_id + "/" + fb[0].week_no, text: "새 피드백 " + fb.length + "개 — " + fb.map(w => w.week_no + "주차").join(", ") + " 확인하기 →" }));
       if (todo.length) { const w = todo[0], st = weekState(w);
         kids.push(el("a", { class: "ls-next", href: "#/lecture/" + c.class_id + "/" + w.week_no }, [el("span", { class: "wk-no", text: w.week_no + "주차" }),
-          el("span", { text: [st.quizDone ? null : "퀴즈 미응시", st.recDone ? null : (w.rec_status === "resubmit" ? "녹음 재제출 요청" : "녹음 미제출")].filter(Boolean).join(" · ") + " → 지금 하기" })])); }
+          el("span", { text: "퀴즈 미응시 → 지금 풀기" })])); }
       else if (tasks.length) kids.push(el("p", { class: "small ls-ok", text: "지금까지 열린 과제를 모두 냈습니다 ✓" }));
       return el("div", { class: "card ls-card" }, kids);
     });
@@ -10910,8 +10967,6 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         return el("div", { class: "ml-row" + (w.week_no === now ? " now" : "") + (st.has && st.done ? " done" : "") }, [
           el("a", { href: "#/lecture/" + c.class_id + "/" + w.week_no }, [el("span", { class: "wk-no", text: w.week_no + "주차" }), el("span", { class: "ml-t", text: w.title || w.week_no + "주차 강의" }), s ? el("span", { class: "ml-s", lang: "vi", text: "♪ " + s.title }) : null].filter(Boolean)),
           el("span", { class: "ml-c" }, [el("small", { text: "퀴즈" }), el("b", { text: quizCell(w) })]),
-          el("span", { class: "ml-c" }, [el("small", { text: "녹음" }), el("b", { text: recCell(w) })]),
-          el("span", { class: "ml-c" }, [el("small", { text: "피드백" }), newFeedback(w) ? el("b", { class: "ml-new", text: "새 피드백" }) : el("b", { text: w.rec && (w.rec_published || w.rec_status === "resubmit") ? "확인함" : "—" })]),
           el("span", { class: "ml-done", "aria-label": st.has ? (st.done ? "완료" : "미완료") : "과제 없음", text: st.has ? (st.done ? "✓ 완료" : "진행 중") : "열람" })]); });
       return el("div", { class: "card ml-course" }, [el("p", { class: "ml-name", text: c.name + (courseLabel(c) ? " · " + courseLabel(c) : "") + (now ? " · 현재 " + now + "주차" : "") }),
         c.description ? el("p", { class: "small muted", text: c.description }) : null, progressBar(done, tasks.length),
@@ -10938,24 +10993,21 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       const wRows = W.map(w => el("tr", { class: w.week_no === now ? "dash-now" : "" }, [el("td", { text: w.week_no + "주차" + (w.week_no === now ? " (이번 주)" : "") }),
         el("td", null, [el("a", { href: "#/lecture/" + cid + "/" + w.week_no, text: w.title || (w.published ? "(제목 없음)" : "—") }), w.published ? null : el("span", { class: "small muted", text: " 비공개" })].filter(Boolean)),
         el("td", null, w.quiz ? [el("a", { href: "#/course/" + cid + "/week/" + w.week_no + "/quiz", text: rate(w.quiz_submitted, m) }), el("span", { class: "small muted", text: w.quiz_avg != null ? " · 평균 " + w.quiz_avg + "%" : "" })] : [el("span", { text: "—" })]),
-        el("td", null, w.rec ? [el("a", { href: "#/course/" + cid + "/week/" + w.week_no + "/rec", text: rate(w.rec_submitted, m) })] : [el("span", { text: "—" })]),
-        el("td", { text: (w.fb_pending || w.resubmit || w.quiz_review) ? [w.fb_pending ? "녹음 평가 " + w.fb_pending : null, w.quiz_review ? "해석 채점 " + w.quiz_review : null, w.resubmit ? "재제출 " + w.resubmit : null].filter(Boolean).join(" · ") : "—" })]));
+        el("td", { text: w.quiz_review ? "해석 채점 " + w.quiz_review : "—" })]));
       const sRows = S.map(s => {
         const qd = new Set(s.quiz_weeks || []), rd = new Set(s.rec_weeks || []);
-        const miss = due.flatMap(w => [w.quiz && !qd.has(w.week_no) ? w.week_no + "주차 퀴즈" : null, w.rec && !rd.has(w.week_no) ? w.week_no + "주차 녹음" : null].filter(Boolean));
+        const miss = due.filter(w => w.quiz && !qd.has(w.week_no)).map(w => w.week_no + "주차");
         return el("tr", null, [el("td", { text: s.name }), el("td", { text: qW.length ? [...qd].filter(n => qW.some(w => w.week_no === n)).length + " / " + qW.length : "—" }),
-          el("td", { text: s.quiz_avg != null ? s.quiz_avg + "%" : "—" }), el("td", { text: rW.length ? [...rd].filter(n => rW.some(w => w.week_no === n)).length + " / " + rW.length : "—" }),
-          el("td", { text: s.rec_avg != null ? s.rec_avg + "점" : "—" }), el("td", { class: miss.length ? "dash-miss" : "", text: miss.length ? miss.join(", ") : "없음" }),
-          el("td", { text: s.fb_unseen ? s.fb_unseen + "개" : "—" })]);
+          el("td", { text: s.quiz_avg != null ? s.quiz_avg + "%" : "—" }), el("td", { class: miss.length ? "dash-miss" : "", text: miss.length ? miss.join(", ") : "없음" })]);
       });
       fill(box, el("div", { class: "stat-grid" }, [stat("수강생", m + "명"), stat("현재 주차", now ? now + " / " + (c.weeks_count || 15) : "학기 전"),
           stat("게시한 강의", W.filter(w => w.published).length + "개"), stat("퀴즈 평균", avgs.length ? Math.round(avgs.reduce((a, b) => a + b, 0) / avgs.length) + "%" : "—"),
-          stat("피드백 대기", sum("fb_pending") + "건"), stat("재제출 요청", sum("resubmit") + "건")]),
+          stat("퀴즈 낸 주차", qW.length + "개"), stat("해석 채점 대기", sum("quiz_review") + "건")]),
         el("section", { class: "card" }, [el("h3", { text: "주차별 현황" }), el("div", { class: "tbl-wrap" }, [el("table", { class: "qz-table dash-table" }, [
-          el("thead", null, [el("tr", null, ["주차", "강의", "퀴즈 제출", "녹음 제출", "할 일"].map(h => el("th", { text: h })))]), el("tbody", null, wRows)])])]),
-        el("section", { class: "card" }, [el("h3", { text: "학생별 진행" }), el("p", { class: "small muted", text: "미제출은 게시된 주차 중 " + (now ? "이번 주(" + now + "주차)까지" : "전체") + "를 기준으로 셉니다." }),
-          el("div", { class: "tbl-wrap" }, [el("table", { class: "qz-table dash-table" }, [el("thead", null, [el("tr", null, ["이름", "퀴즈 응시", "퀴즈 평균", "녹음 제출", "녹음 평균", "미제출", "피드백 미확인"].map(h => el("th", { text: h })))]),
-            el("tbody", null, sRows.length ? sRows : [el("tr", null, [el("td", { colspan: "7", class: "muted", text: "아직 수강생이 없습니다." })])])])])]));
+          el("thead", null, [el("tr", null, ["주차", "강의", "퀴즈 제출", "할 일"].map(h => el("th", { text: h })))]), el("tbody", null, wRows)])])]),
+        el("section", { class: "card" }, [el("h3", { text: "학생별 진행" }), el("p", { class: "small muted", text: "과제는 주차별 확인 퀴즈입니다. 안 푼 퀴즈는 게시된 주차 중 " + (now ? "이번 주(" + now + "주차)까지" : "전체") + "를 기준으로 셉니다." }),
+          el("div", { class: "tbl-wrap" }, [el("table", { class: "qz-table dash-table" }, [el("thead", null, [el("tr", null, ["이름", "퀴즈 응시", "퀴즈 평균", "안 푼 퀴즈"].map(h => el("th", { text: h })))]),
+            el("tbody", null, sRows.length ? sRows : [el("tr", null, [el("td", { colspan: "4", class: "muted", text: "아직 수강생이 없습니다." })])])])])]));
     })();
     window.scrollTo(0, 0);
   }
@@ -13746,13 +13798,13 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const info = el("div", { class: "cards me-cards" }, [el("p", { class: "muted", text: "불러오는 중…" })]);
     const myStatus = el("div"); mountStatus(myStatus, Server.user().id, true);
     const favs = Repo.getSongs().filter(s => Progress.isFav(s.id));
-    Promise.all([Server.checkinDetail(Server.user().id, todayStr()), Server.myAssignments().catch(() => []), Server.myFeedback().catch(() => []), Server.mySubmissions().catch(() => [])]).then(([ck, asg, fb, subs]) => {
-      const sing = asg.filter(a => a.tasks.includes("sing")), singDone = sing.filter(a => (a.progress.sing || {}).done).length;
+    Promise.all([Server.checkinDetail(Server.user().id, todayStr()), myQuizTodo().catch(() => ({ all: [] })), Server.myFeedback().catch(() => []), Server.mySubmissions().catch(() => [])]).then(([ck, qt, fb, subs]) => {
+      const qAll = qt.all.filter(x => x.due), qDone = qAll.filter(x => x.done).length;
       const lastFb = subs.filter(x => x.feedback_at).sort((a, b) => String(b.feedback_at).localeCompare(String(a.feedback_at)))[0];
       const kvs = (title, rows, action) => el("div", { class: "card" }, [el("p", { class: "card-title", text: title }), el("ul", { class: "kv" }, rows.map(([k, v]) => kv(k, v))), action || null].filter(Boolean));
       fill(info,
         kvs("나", [["이름", p.display_name], ["이메일", p.email], ["역할", ROLE_LABEL(p)], ["소속 반", cls.map(c => c.name).join(", ") || "없음"]], el("a", { class: "btn small-btn", href: "#/classes", text: cls.length ? "반 보기" : "반 참여하기" })),
-        kvs("오늘", [["출석", ck.summary.today ? "도장 찍음 ♪" : "아직"], ["연속 출석", ck.summary.streak + "일"], ["녹음 과제", sing.length ? singDone + " / " + sing.length + "개 제출" : "받은 과제 없음"]],
+        kvs("오늘", [["출석", ck.summary.today ? "도장 찍음 ♪" : "아직"], ["연속 출석", ck.summary.streak + "일"], ["퀴즈 과제", qAll.length ? qDone + " / " + qAll.length + "개 풂" : "열린 퀴즈 없음"]],
           el("a", { class: "btn small-btn", href: ck.summary.today ? "#/assignments" : "#/checkin", text: ck.summary.today ? "과제 보기" : "출석하러 가기" })),
         el("div", { class: "card" }, [el("p", { class: "card-title", text: "교수자 피드백" }),
           cls.length ? el("ul", { class: "kv" }, cls.map(c => { const f = fb.find(x => x.class_id === c.id); return kv(c.name, f && f.text ? f.text : "아직 없음"); })) : el("p", { class: "small muted", text: "반에 참여하면 보입니다." }),
@@ -14019,9 +14071,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
             el("td", { lang: "vi", text: sg ? sg.artist : "-" }), el("td", { class: "nowrap", text: w && w.published ? "공개" : "비공개" })]); }))]));
       fill(box, summary,
         el("h3", { text: "수강생 (" + st.length + "명)" }), stuTable,
-        el("div", { class: "th-two" }, [
-          el("section", null, [el("h3", { text: "주차별 과제" }), asgTable, el("div", { class: "row-actions" }, [el("a", { class: "btn primary", href: "#/assign", text: "과제 내기" })])]),
-          el("section", null, [el("h3", { text: "녹음 과제 · 주차별 노래" }), recTable, el("div", { class: "row-actions" }, [el("a", { class: "btn", href: "#/submissions", text: "제출된 녹음 듣기" }), el("a", { class: "btn", href: Server.isAdmin() ? "#/admin/weeks" : "#/admin/weeks", text: "주차별 곡 정하기" })])])]),
+        el("section", null, [el("h3", { text: "주차별 노래" }), recTable, el("div", { class: "row-actions" }, [el("a", { class: "btn primary", href: "#/assign", text: "과제(퀴즈 풀이) 현황" }), el("a", { class: "btn", href: "#/lectures", text: "주차별 수업" })])]),
         el("p", { class: "small muted", text: "'접속 중' = 지금 앱을 쓰고 있는 수강생(1분마다 갱신). 이 화면은 1분마다 새로 고칩니다." }));
     }
     draw().catch(e => box.replaceChildren(el("p", { class: "bad", text: "⚠ " + e.message })));
@@ -14225,14 +14275,14 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         el("p", { class: "small muted cal-note", text: "오늘 날짜를 누르면 출석이 체크됩니다." }));
     }
     Server.checkinDetail(me, T).then(draw).catch(e => box.replaceChildren(el("p", { class: "bad", text: e.message })));
-    Promise.all([Server.myAssignments().catch(() => []), Promise.resolve(Learner.due().length), Server.weeks().catch(() => [])]).then(([asg, due, weeks]) => {
+    Promise.all([myQuizTodo().catch(() => ({ open: [] })), Promise.resolve(Learner.due().length), Server.weeks().catch(() => [])]).then(([qt, due, weeks]) => {
       const nw = currentWeek(), wk = weeks.find(w => w.week_no === nw), ws = wk && wk.song_id ? Repo.getSong(wk.song_id) : null;
-      const open = asg.filter(a => Object.values(a.progress || {}).some(v => !v.done));
+      const open = qt.open;
       const last = Repo.getSongs().filter(s => Progress.lastStudied(s.id)).sort((a, b) => String(Progress.lastStudied(b.id)).localeCompare(String(Progress.lastStudied(a.id))))[0];
       const item = (title, text, href, label) => el("div", { class: "card" }, [el("p", { class: "card-title", text: title }), el("p", { class: "small", text }), el("a", { class: "btn small-btn", href, text: label })]);
       fill(todo, el("div", { class: "cards todo-cards" }, [
         item(nw ? nw + "주차 노래" : "주차별 학습", ws ? ws.title : (nw ? "이번 주 곡이 아직 정해지지 않았습니다" : "학기 시작 전입니다"), ws && ws.status === "ready" ? "#/song/" + ws.id : "#/weeks", ws && ws.status === "ready" ? "이번 주 노래 학습" : "주차별 학습 보기"),
-        item("과제", open.length ? "남은 녹음 과제 " + open.length + "개" : "남은 과제가 없습니다", "#/assignments", "과제 보기"),
+        item("과제", open.length ? "안 푼 퀴즈 " + open.length + "개" : "남은 과제가 없습니다", "#/assignments", "과제 보기"),
         item("오늘의 복습", due ? "복습할 단어 " + due + "개" : "오늘 복습할 단어가 없습니다", "#/review", "복습하기"),
         last ? item("이어서 학습", last.title, "#/song/" + last.id, "학습하기") : item("학습 시작", "곡을 골라 학습해 보세요", "#/learn", "학습하기")]));
     });
@@ -14913,7 +14963,67 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     window.scrollTo(0, 0);
   }
 
-  /* ----- 7단계: 과제 관리(교사) ----- */
+
+  /* ----- 36단계: 과제 = 주차별 확인 퀴즈. 교수자가 따로 내지 않고, 학생이 퀴즈를 풀면 교수자가 학생별로 확인 ----- */
+  async function myQuizTodo() {
+    let list = []; try { list = await Server.myCourseProgress(); } catch (e) { list = []; }
+    const cc = Course.get(); if (cc && list.some(c => c.class_id === cc)) list = list.filter(c => c.class_id === cc);
+    const all = [], open = [];
+    list.forEach(c => { const now = courseWeekNow(c); c.weeks.filter(w => w.quiz).forEach(w => { const it = { c, w, done: !!w.quiz_last, due: now === 0 || w.week_no <= now }; all.push(it); if (!it.done && it.due) open.push(it); }); });
+    return { list, all, open };
+  }
+  function renderQuizAssignments() {
+    const box = el("div", null, [el("p", { class: "muted", text: "불러오는 중…" })]);
+    setView([el("h2", { text: "과제" }), el("p", { class: "hint", text: "과제는 주차별 확인 퀴즈입니다. 퀴즈를 풀면 자동으로 제출되고, 선생님이 학생별로 확인합니다." }), box], "assignments");
+    myQuizTodo().then(({ list, all }) => {
+      if (!list.length) { fill(box, el("p", { class: "muted", text: Repo.getClasses().some(c => Repo.memberOf(c.id)) ? "아직 열린 퀴즈가 없습니다." : "교과목에 수강 등록하면 주차별 퀴즈가 여기에 보입니다." }),
+        Repo.getClasses().some(c => Repo.memberOf(c.id)) ? null : el("a", { class: "btn primary", href: "#/classes", text: "수강 등록하기" })); return; }
+      fill(box, ...list.map(c => {
+        const mine = all.filter(x => x.c === c), done = mine.filter(x => x.done).length;
+        return el("section", { class: "card qa-card" }, [el("h3", { text: c.name }), progressBar(done, mine.length),
+          mine.length ? el("div", { class: "tbl-wrap" }, [el("table", { class: "qz-table qa-table" }, [
+            el("thead", null, [el("tr", null, ["주차", "강의", "상태", ""].map(h => el("th", { text: h })))]),
+            el("tbody", null, mine.map(({ w, done: d, due }) => el("tr", { class: d ? "qa-done" : (due ? "qa-open" : "") }, [
+              el("td", { text: w.week_no + "주차" }), el("td", { text: w.title || (w.week_no + "주차 강의") }),
+              el("td", null, [el("span", { class: "qa-st " + (d ? "ok" : due ? "no" : ""), text: d ? "✓ 제출 · " + quizCell(w) : (due ? "아직 안 풂" : "열림") })]),
+              el("td", null, [el("a", { class: "btn small-btn" + (d ? "" : " primary"), href: "#/lecture/" + c.class_id + "/" + w.week_no, text: d ? "다시 보기" : "퀴즈 풀기" })])])))])])
+            : el("p", { class: "muted", text: "아직 퀴즈가 열린 주차가 없습니다." })]);
+      }));
+    }).catch(e => fill(box, el("p", { class: "bad", text: e.message })));
+    window.scrollTo(0, 0);
+  }
+  let qhClass = null;
+  function renderQuizHomework() {
+    const mine = Repo.getClasses().filter(c => !c.archived && canManageCourse(c.id));
+    if (!mine.length) { setView([el("h2", { text: "과제" }), el("p", { class: "muted", text: "맡은 교과목이 없습니다. [교과목 관리]에서 먼저 만드세요." })], "assign"); return; }
+    if (Course.get() && mine.some(c => c.id === Course.get())) qhClass = Course.get();
+    if (!mine.some(c => c.id === qhClass)) qhClass = mine[0].id;
+    const c = mine.find(x => x.id === qhClass);
+    const sel = el("select", { id: "qh-cls", "aria-label": "교과목" }, mine.map(x => el("option", { value: x.id, text: x.name, selected: x.id === qhClass })));
+    sel.addEventListener("change", () => { qhClass = sel.value; Course.set(sel.value); renderQuizHomework(); });
+    const box = el("div", null, [el("p", { class: "muted", text: "불러오는 중…" })]);
+    setView([el("h2", { text: "과제 · 퀴즈 풀이 현황" }),
+      el("p", { class: "hint", text: "과제를 따로 내지 않습니다. 주차별 수업에서 확인 퀴즈를 만들고 게시하면 그 퀴즈가 과제가 되고, 학생이 풀면 여기에 바로 표시됩니다." }),
+      el("div", { class: "add-row" }, [el("label", { for: "qh-cls", text: "교과목" }), sel]), box], "assign");
+    (async () => {
+      let d; try { d = await Server.courseDashboard(qhClass); } catch (e) { fill(box, el("p", { class: "bad", text: "불러오지 못했습니다: " + e.message })); return; }
+      const now = courseWeekNow(c), W = (d.weeks || []).filter(w => w.published && w.quiz), S = d.students || [], m = d.members || S.length;
+      if (!W.length) { fill(box, el("div", { class: "card" }, [el("p", { text: "아직 퀴즈를 게시한 주차가 없습니다." }),
+        el("p", { class: "small muted", text: "주차별 수업 › 주차 [편집]의 '확인 퀴즈'에서 문제를 만들고 [게시]하세요. 강의자료 만들기로 퀴즈 초안을 한 번에 만들 수도 있습니다." }),
+        el("a", { class: "btn primary", href: "#/course/" + qhClass, text: "주차별 수업으로" })])); return; }
+      const due = w => now === 0 || w.week_no <= now;
+      const head = el("tr", null, [el("th", { text: "이름" })].concat(W.map(w => el("th", { class: "qh-wk" + (w.week_no === now ? " now" : "") }, [el("a", { href: "#/course/" + qhClass + "/week/" + w.week_no + "/quiz", title: (w.title || "") + " — 결과 보기", text: w.week_no + "주" })])), [el("th", { text: "푼 퀴즈" })]));
+      const rows = S.map(s => { const qd = new Set(s.quiz_weeks || []), got = W.filter(w => qd.has(w.week_no)).length;
+        return el("tr", null, [el("td", { class: "nowrap", text: s.name })].concat(W.map(w => qd.has(w.week_no) ? el("td", { class: "qh-c ok", "aria-label": "제출", text: "✓" })
+          : el("td", { class: "qh-c " + (due(w) ? "no" : "wait"), "aria-label": due(w) ? "안 풂" : "아직", text: due(w) ? "✗" : "·" })), [el("td", { class: "nowrap", text: got + " / " + W.length })])); });
+      const foot = el("tr", { class: "qh-foot" }, [el("td", { text: "제출" })].concat(W.map(w => el("td", { class: "qh-c", text: (w.quiz_submitted || 0) + "/" + m })), [el("td", { text: "" })]));
+      fill(box, el("section", { class: "card" }, [el("p", { class: "small muted", text: "✓ 풂 · ✗ 아직 안 풂(이번 주까지) · · 아직 차례가 아님. 주차 제목을 누르면 그 주 퀴즈 결과(점수 · 답)를 봅니다." }),
+        S.length ? el("div", { class: "tbl-wrap" }, [el("table", { class: "qz-table qh-table" }, [el("thead", null, [head]), el("tbody", null, rows.concat([foot]))])]) : el("p", { class: "muted", text: "아직 수강생이 없습니다." })]));
+    })();
+    window.scrollTo(0, 0);
+  }
+
+  /* ----- 7단계: 과제 관리(교사) — 36단계부터 쓰지 않음 ----- */
   let assignClass = null;
   function renderAssignManage() {
     const mine = Repo.getClasses().filter(c => Repo.teaches(c.id) && !c.archived);
@@ -15742,8 +15852,8 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       const mine = await Server.mySubmissions();
       navCounts.newFeedback = mine.filter(s => s.feedback_at && (!s.seen_at || s.seen_at < s.feedback_at)).length
         + (await Server.myOverall().catch(() => [])).filter(o => !o.seen_at || o.seen_at < o.feedback_at).length;
-      navCounts.toReview = Server.canTeach() ? (await Server.listSubmissions(null)).filter(s => !s.feedback_at).length : 0;
-      navCounts.assign = (await Server.myAssignments()).filter(a => Object.values(a.progress || {}).some(v => !v.done)).length;
+      navCounts.toReview = 0;
+      navCounts.assign = Server.canTeach() ? 0 : (await myQuizTodo()).open.length;
       navCounts.pending = Server.isAdmin() ? (await Server.profiles()).filter(u => u.learner_status === "pending").length : 0;
     } catch (e) { /* 숫자만 못 셈 */ }
     renderNav();
@@ -15791,7 +15901,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         big("#/learn", "list", "전체 곡", "곡 목록 · 검색"),
         big("#/lectures", "lectures", "주차별 수업", "1~15주 · 한 주 한 곡 · 발표"),
         big("#/classes", "classes", "교과목 관리", "강의 · 반 코드 · 수강생"),
-        big("#/assign", "assign", "과제" + cnt(navCounts.toReview), "녹음 과제", "tassign"),
+        big("#/assign", "assign", "과제", "퀴즈 풀이 현황", "tassign"),
         small("#/assign", "assign", "과제 내기 · 제출 현황", "tassign"), small("#/submissions", "submissions", "제출된 녹음 듣기 · 피드백" + cnt(navCounts.toReview), "tassign"),
         big("#/glossary", "glossary", "단어장", "핵심 단어 뜻"));
       const adminKids = [];
@@ -15824,7 +15934,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         big("#/practice", "practice", "연습하기", "단어 · 녹음", "practice"),
         small("#/practice/pick/words", "practice-words", "핵심 단어 연습", "practice"),
         small("#/practice/pick/sing", "practice-sing", "따라 부르기 녹음", "practice"), small("#/vault", "vault", "녹음 보관함", "practice"), small("#/review", "review", "오늘의 복습", "practice"),
-        big("#/assignments", "assignments", "과제" + cnt(navCounts.assign), "녹음 과제", "assign"),
+        big("#/assignments", "assignments", "과제" + cnt(navCounts.assign), "주차별 확인 퀴즈", "assign"),
         small("#/submit", "submit", "과제 제출" + cnt(navCounts.newFeedback), "assign"),
         big("#/me", "me", "마이페이지", "나의 정보 · 피드백"));
       if (Server.canTeach()) {
@@ -15973,7 +16083,8 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     else if (h === "#/admin/autofill") { location.replace("#/admin/songs"); }   // 26단계: 관리자 설정에서 뺀 도구
     else if (h === "#/dash" || h === "#/lectures") { if (login() && need(Server.canTeach(), "교수자만 볼 수 있습니다.")) { currentRoute = h.slice(2); renderCourseHub(h.slice(2)); } }
     else if ((m = h.match(/^#\/course\/([0-9a-f-]{36})\/dash$/))) { if (login() && need(Server.canTeach(), "교수자만 볼 수 있습니다.")) { currentRoute = "course-dash"; renderCourseDash(m[1]); } }
-    else if ((m = h.match(/^#\/course\/([0-9a-f-]{36})\/week\/(\d+)\/rec$/))) { if (login() && need(Server.canTeach(), "교수자만 볼 수 있습니다.")) { currentRoute = "course-rec"; renderWeekRecordings(m[1], Number(m[2])); } }
+    else if ((m = h.match(/^#\/course\/([0-9a-f-]{36})\/week\/(\d+)\/rec$/))) { location.replace("#/course/" + m[1] + "/week/" + m[2] + "/quiz"); return; }
+    else if (false && (m = h.match(/^#\/course\/([0-9a-f-]{36})\/week\/(\d+)\/rec$/))) { if (login() && need(Server.canTeach(), "교수자만 볼 수 있습니다.")) { currentRoute = "course-rec"; renderWeekRecordings(m[1], Number(m[2])); } }
     else if ((m = h.match(/^#\/course\/([0-9a-f-]{36})\/week\/(\d+)\/quiz$/))) { if (login() && need(Server.canTeach(), "교수자만 볼 수 있습니다.")) { currentRoute = "course-quiz"; renderQuizResults(m[1], Number(m[2])); } }
     else if ((m = h.match(/^#\/course\/([0-9a-f-]{36})\/week\/(\d+)$/))) { if (login() && need(Server.canTeach(), "교수자만 볼 수 있습니다.")) { currentRoute = "course-week"; renderWeekEditor(m[1], Number(m[2])); } }
     else if ((m = h.match(/^#\/present\/([0-9a-f-]{36})\/(\d+)$/))) { if (login() && need(Server.canTeach(), "교수자만 발표할 수 있습니다.")) { currentRoute = "present"; renderPresent(m[1], Number(m[2])); } }
@@ -15990,6 +16101,8 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         if (sid) location.replace("#/practice/" + sid + "/" + tb); else renderPracticePick(tb); } }
     else if (h === "#/practice/songs") { if (login()) { currentRoute = "practice"; renderPracticePick(); } }
     else if (h === "#/vault") { if (login()) { currentRoute = "vault"; renderVault(); } }
+    else if (h === "#/submit" || h === "#/recordings") { location.replace("#/assignments"); return; }
+    else if (h === "#/submissions") { location.replace("#/assign"); return; }
     else if (h === "#/submit") { if (login()) { currentRoute = "submit"; renderSubmit(); } }
     else if ((m = h.match(/^#\/practice\/(\d+)(?:\/(repeat|words|sing))?$/))) { if (login()) { currentRoute = "practice"; renderPracticeHub(Number(m[1]), m[2] && m[2] !== "repeat" ? m[2] : "words"); } }
     else if (h === "#/board") { if (login()) { currentRoute = "board"; renderBoard(); } }
@@ -16004,9 +16117,10 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     else if ((m = h.match(/^#\/class\/([0-9a-f-]{36})$/))) { if (login() && need(Server.canTeach(), "승인된 교사만 볼 수 있습니다.")) { currentRoute = "class"; renderClassDetail(m[1]); } }
     else if (h === "#/add") { if (login() && need(Server.isAdmin(), "곡 추가는 관리자만 할 수 있습니다.")) { currentRoute = "add"; renderAdd(); } }
     else if ((m = h.match(/^#\/fill\/(\d+)$/))) { if (login() && need(Server.isAdmin(), "가사·영상 넣기는 관리자만 할 수 있습니다.")) { currentRoute = "fill"; renderFill(Number(m[1])); } }
-    else if (h === "#/assignments") { if (login()) { currentRoute = "assignments"; renderAssignments(); } }
-    else if (h === "#/assign") { if (login() && need(Server.canTeach(), "승인된 교사와 관리자만 과제를 낼 수 있습니다.")) { currentRoute = "assign"; renderAssignManage(); } }
-    else if ((m = h.match(/^#\/assign\/([0-9a-f-]{36})$/))) { if (login() && need(Server.canTeach(), "승인된 교사와 관리자만 볼 수 있습니다.")) { currentRoute = "assign"; renderAssignDetail(m[1]); } }
+    else if (h === "#/assignments") { if (login()) { currentRoute = "assignments"; renderQuizAssignments(); } }
+    else if (h === "#/assign") { if (login() && need(Server.canTeach(), "승인된 교사와 관리자만 과제를 낼 수 있습니다.")) { currentRoute = "assign"; renderQuizHomework(); } }
+    else if ((m = h.match(/^#\/assign\/([0-9a-f-]{36})$/))) { location.replace("#/assign"); return; }
+    else if (false && (m = h.match(/^#\/assign\/([0-9a-f-]{36})$/))) { if (login() && need(Server.canTeach(), "승인된 교사와 관리자만 볼 수 있습니다.")) { currentRoute = "assign"; renderAssignDetail(m[1]); } }
     else if (h === "#/glossary") { if (login() && need(Server.canTeach(), "단어장은 승인된 교사와 관리자만 고칠 수 있습니다.")) { currentRoute = "glossary"; renderGlossary(); } }
     else if (h === "#/settings") { location.replace("#/admin/users"); }   // 26단계: 관리자 설정에서 뺀 도구
     else if (h === "#/admin/users") { if (login() && need(Server.isAdmin(), "관리자만 볼 수 있습니다.")) { currentRoute = "admin-users"; renderAdminUsers(); } }
