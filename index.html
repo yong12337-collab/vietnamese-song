@@ -4957,6 +4957,31 @@
   .mean-main { display: block; }
   .mean-sub { display: block; margin-top: 2px; font-size: .9em; line-height: 1.45; color: #6F7682 !important; font-weight: 400; word-break: keep-all; }
   @media (max-width: 1068px) { html body:not(.anon):not(.v2x) main#view#view#view#view#view .study-aside { margin-top: 20px !important; position: static !important; } }
+
+  /* ===== 38단계: 과제 = 핵심 단어 6가지 · 진행 게이지 ===== */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-song { margin: 18px 0 14px !important; font-size: 1.05rem !important; color: #55606E !important; font-weight: 600 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-gauge { background: #FFFFFF; border-radius: 26px; padding: 20px 24px 16px; margin: 0 0 14px;
+    box-shadow: 5px 6px 14px rgba(200,204,197,.75), -5px -5px 12px rgba(247,249,247,.9); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-g-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-g-t { font-size: 1rem; font-weight: 800; color: #2F3744; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-g-n { font-size: .95rem; color: #6B7480; font-variant-numeric: tabular-nums; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-g-n b { font-size: 1.6rem; color: #5B7FB8; margin-right: 2px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-g-bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; height: 18px; padding: 4px; border-radius: 999px; background: #EEF1F5;
+    box-shadow: inset 2px 2px 5px rgba(200,204,197,.75), inset -2px -2px 5px rgba(255,255,255,.9); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-seg { border-radius: 999px; background: transparent; transition: background .4s ease; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-seg.on { background: linear-gradient(90deg, #8FB0DE, #6E93CC); box-shadow: 0 1px 3px rgba(80,110,160,.35); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-gauge.full .hw-seg.on { background: linear-gradient(90deg, #9CCB8E, #6FAF63); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-gauge.full .hw-g-n b { color: #4E9145; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-g-lbl { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-g-lbl span { font-size: 11.5px; text-align: center; color: #9AA1AC; line-height: 1.3; word-break: keep-all; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-g-lbl span.on { color: #4A6FA8; font-weight: 700; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .pcard.hw-done { background: #F7FAFF !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .pcard .pc-title { display: flex; align-items: center; gap: 8px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .pcard .hw-ck { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #6E93CC; color: #FFFFFF; font-size: 12px; font-weight: 800; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .pcard.hw-done .pc-state { background: #E6EEFA !important; color: #3F5F94 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-table th.qh-wk small { display: block; max-width: 92px; margin: 2px auto 0; font-size: 10.5px; font-weight: 500; color: #8A919C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-table td.hw-c.part { color: #9A6B1E !important; background: #FBF5E8 !important; font-weight: 700 !important; }
+  @media (max-width: 700px) { html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-g-lbl span { font-size: 10px; } }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -5485,7 +5510,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       // ---- 학습 기록(본인)
       myReview: () => all("review_items", "word,song_id,wrong,confused,first_at,last_at,schedule,done,example", q => q.eq("user_id", session.user.id)),
       upsertReview: (row) => run(c => c.from("review_items").upsert(Object.assign({ user_id: session.user.id }, row))),
-      myPractice: () => all("practice_results", "song_id,kind,total,correct,at", q => q.eq("user_id", session.user.id)),
+      myPractice: () => all("practice_results", "song_id,kind,total,correct,at,finished", q => q.eq("user_id", session.user.id)),
       addPractice: (row) => run(c => c.from("practice_results").insert(Object.assign({ user_id: session.user.id }, row))),
       myProgress: () => all("song_progress", "song_id,last_studied_at", q => q.eq("user_id", session.user.id)),
       touchProgress: (songId) => run(c => c.from("song_progress").upsert({ user_id: session.user.id, song_id: songId, last_studied_at: new Date().toISOString() })),
@@ -5572,7 +5597,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       roster: (classId) => run(c => c.rpc("class_roster", { p_class: classId })),
       removeMember: (classId, userId) => run(c => c.from("class_members").delete().eq("class_id", classId).eq("user_id", userId)),
       studentsReview: (ids) => ids.length ? all("review_items", "user_id,word,wrong,confused", q => q.in("user_id", ids)) : Promise.resolve([]),
-      studentsPractice: (ids) => ids.length ? all("practice_results", "user_id,song_id,kind,total,correct,at", q => q.in("user_id", ids)) : Promise.resolve([]),
+      studentsPractice: (ids) => ids.length ? all("practice_results", "user_id,song_id,kind,total,correct,at,finished", q => q.in("user_id", ids)) : Promise.resolve([]),
       studentsProgress: (ids) => ids.length ? all("song_progress", "user_id,song_id,last_studied_at", q => q.in("user_id", ids)) : Promise.resolve([]),
       classFeedback: (classId) => run(c => c.from("feedback").select("student_id,text,updated_at").eq("class_id", classId)),
       myFeedback: () => run(c => c.from("feedback").select("class_id,text,updated_at").eq("student_id", session.user.id)),
@@ -6198,6 +6223,13 @@ if (typeof module !== "undefined") module.exports = UploadKit;
 
   // 진도 = 곡별 마지막 학습일 + 연습 종류별 최고 정답률. 즐겨찾기.
   const PRACTICE_KINDS = [["flash", "플래시카드"], ["meaning", "뜻"], ["blank", "빈칸"], ["tone", "성조"], ["game", "30초 게임"]];
+  const HW_KINDS = [["flash", "플래시카드"], ["meaning", "뜻 고르기"], ["blank", "빈칸 고르기"], ["tone", "성조 고르기"], ["game", "30초 게임"], ["list", "단어 목록 · 뜻"]];
+  function hwDone(rows, songId) { // 한 곡의 연습 기록 → 끝낸 과제 종류
+    const d = new Set();
+    rows.forEach(r => { if (r.finished === false) return; if (r.kind === "list" || r.total) d.add(r.kind); });
+    if (songId != null) { try { if (JSON.parse(localStorage.getItem("nbv-hw-list") || "[]").includes(songId)) d.add("list"); } catch (e) {} }
+    return d;
+  }
   const Progress = (function () {
     let last = new Map(), results = [], favs = new Set();
     function best(rows) { // {songId: {kind: 최고 정답률(%)}}
@@ -6224,6 +6256,13 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         if (!total) return;
         await Server.addPractice({ song_id: songId, kind, total, correct });
         results.push({ song_id: songId, kind, total, correct, at: new Date().toISOString() });
+      },
+      // 38단계: 과제 = 핵심 단어 6가지. 끝까지 한 연습(finished)과 단어 목록 보기를 '완료'로 센다.
+      doneKinds(songId) { return hwDone(results.filter(r => r.song_id === songId), songId); },
+      markList(songId) {
+        try { const k = "nbv-hw-list"; const a = JSON.parse(localStorage.getItem(k) || "[]"); if (!a.includes(songId)) { a.push(songId); localStorage.setItem(k, JSON.stringify(a)); } } catch (e) {}
+        if (results.some(r => r.song_id === songId && r.kind === "list")) return;
+        Server.addPractice({ song_id: songId, kind: "list", total: 1, correct: 1 }).then(() => results.push({ song_id: songId, kind: "list", total: 1, correct: 1, at: new Date().toISOString() })).catch(() => {});
       },
       isFav: (songId) => favs.has(songId),
       async toggleFav(songId) {
@@ -6363,7 +6402,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     a.textContent = "← 뒤로가기"; a.classList.add("nav-back"); a.setAttribute("aria-label", "뒤로가기");
     a.addEventListener("click", ev => { if (inAppHops > 0 && history.length > 1) { ev.preventDefault(); history.back(); } else { ev.preventDefault(); location.hash = href; } });
   }
-  function navGroupOf(k) { k = k || ""; return /^(practice|vault|review)/.test(k) ? "practice" : /^(assignments|submit|recordings)/.test(k) ? "assign" : /^(assign|submissions)/.test(k) ? "tassign" : ""; }
+  function navGroupOf(k) { k = k || ""; return /^(practice|vault|review|assignments|submit|recordings)/.test(k) ? "assign" : /^(assign|submissions)/.test(k) ? "tassign" : ""; }
   function setView(nodes, navKey) {
     nodes = (nodes || []).filter(n => n !== null && n !== undefined && n !== false); // 빈 칸이 'null' 글자로 찍히지 않게
     while (viewCleanups.length) { try { viewCleanups.pop()(); } catch (e) { console.error(e); } }
@@ -6672,7 +6711,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     // 3) 학습 방법: 15주를 네 단계 메모지로 + 매주 학습 순서
     const L = [["입문", 1, 4, "쉬운 노래로 6성조와 기본 발음을 익혀요."], ["초급", 5, 8, "자주 쓰는 표현과 짧은 문장을 노래로 익혀요."],
       ["중급", 9, 12, "가사를 해석하며 감정과 상황 표현을 배워요."], ["고급", 13, 15, "빠른 노래와 자연스러운 억양에 도전해요."]];
-    const steps = ["노래 듣기", "가사 · 번역", "따라 부르기", "따라 부르기 녹음", "확인 퀴즈 = 과제"];
+    const steps = ["노래 듣기", "가사 · 번역", "따라 부르기", "따라 부르기 녹음", "핵심 단어 과제"];
     const s3 = el("section", { class: "cv-sec cv-sec-m", id: "cv-method", "aria-labelledby": "cv-method-h" }, [el("div", { class: "cv-sec-in" }, [
       head("cv-method", "HOW WE LEARN", "학습 방법"), el("p", { class: "cv-sec-p", text: "15주 동안 단계에 맞는 노래를 한 주에 한 곡씩 배워요." }),
       el("div", { class: "cv-levels" }, L.map(([lv, a, b, p], i) => el("article", { class: "cv-memo t" + (i % 2) }, [el("span", { class: "cv-pin", "aria-hidden": "true" }),
@@ -8639,7 +8678,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
           el("span", { class: "hp-gico" }, [hpIco(ic)]), el("h3", { text: h }), el("p", { text: p })])))])]);
     /* 학습 방법 — 샌드 패널(번호 카드 7개 + 바깥 상자 없는 15주 타임라인) */
     const flow = [["note", "노래 선택", "이번 주 노래를 고릅니다"], ["phones", "노래 듣기", "영상과 함께 끝까지"], ["book", "가사와 어휘 학습", "번역 · 핵심 단어"], ["wave", "성조·발음 연습", "한 줄씩 따라 하기"], ["quiz", "퀴즈", "배운 내용 점검"], ["mic", "녹음 과제", "따라 부르기 제출"], ["chat", "교수자 피드백", "발음 · 표현 코멘트"]];
-    const WEEKS = [["1주", "오리엔테이션 · 수준 진단"], ["2~7주", "주차별 노래 학습 · 퀴즈 과제"], ["8주", "중간평가"], ["9~14주", "노래 학습 · 응용 활동 · 피드백"], ["15주", "기말평가 · 학습 성과 발표"]];
+    const WEEKS = [["1주", "오리엔테이션 · 수준 진단"], ["2~7주", "주차별 노래 학습 · 단어 과제"], ["8주", "중간평가"], ["9~14주", "노래 학습 · 응용 활동 · 피드백"], ["15주", "기말평가 · 학습 성과 발표"]];
     const method = el("section", { class: "hp-sec hp-method hp-panel pv-sand", id: "hp-method" }, [
       el("div", { class: "hp-phead rv", "data-rv": "up" }, [el("div", null, [el("p", { class: "hp-skick", text: "HOW IT WORKS" }), el("h2", { class: "hp-sh hp-shi" }, [shIco("method"), el("span", { text: "학습 방법" })])])]),
       (() => { // 시안: 핀 꽂은 포스터
@@ -10186,7 +10225,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       if (manage && !r.published) nodes.push(el("p", { class: "notice", role: "status", text: "미리보기 — 비공개 상태라 수강생에게는 아직 보이지 않습니다." }));
       if (r.goals) nodes.push(sec("학습 목표", [el("ul", { class: "lec-list" }, lines(r.goals).map(x => el("li", { text: x })))]));
       if (s) nodes.push(sec("오늘의 노래", [el("p", { class: "lec-song", lang: "vi", text: s.title }), el("p", { class: "muted", lang: "vi", text: s.artist + (s.chartRank ? " · 차트 " + s.chartRank + "위" : "") }),
-        el("div", { class: "row-actions" }, [el("a", { class: "btn primary", href: "#/song/" + s.id, text: "노래 듣고 학습하기 →" }), s.status === "ready" ? el("a", { class: "btn", href: "#/words/" + s.id, text: "핵심 단어 연습" }) : null].filter(Boolean))]));
+        el("div", { class: "row-actions" }, [el("a", { class: "btn primary", href: "#/song/" + s.id, text: "노래 듣고 학습하기 →" }), s.status === "ready" ? el("a", { class: "btn", href: "#/assignments/" + s.id, text: "이 곡 과제" }) : null].filter(Boolean))]));
       // 24단계: 함께 들을 노래
       const extraSongs = weekSongIds(r).slice(1).map(id => Repo.getSong(id)).filter(x => x && !x.deletedAt);
       if (extraSongs.length) nodes.push(sec("함께 들을 노래", [el("ul", { class: "lec-extra" }, extraSongs.map(x => el("li", null, [el("a", { href: "#/song/" + x.id, lang: "vi", text: x.title }), el("span", { class: "muted", lang: "vi", text: " — " + (x.artist || "") })])))]));
@@ -10946,7 +10985,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   }
   // 학습자: 출석 화면 위 요약 카드(다음에 할 일 · 새 피드백)
   async function addLearnerSummary() {
-    let list = []; try { list = await Server.myCourseProgress(); } catch (e) { return; }
+    let list = []; try { list = (await Server.myCourseProgress()) || []; } catch (e) { return; }
     { const cc = Course.get(); if (cc && list.some(c => c.class_id === cc)) list = list.filter(c => c.class_id === cc); }
     const view = document.getElementById("view"); if (!view || document.body.dataset.route !== "checkin") return;
     if (!list.length) {
@@ -10981,7 +11020,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   // 학습자: '주차별 학습' 위 — 교과목별 학습 현황 표(이전 주차도 다시 열람)
   async function addMyLectures() {
     const view = document.getElementById("view"); if (!view) return;
-    let list = []; try { list = await Server.myCourseProgress(); } catch (e) { return; }
+    let list = []; try { list = (await Server.myCourseProgress()) || []; } catch (e) { return; }
     list = list.filter(c => c.weeks.length);
     { const cc = Course.get(); if (cc && list.some(c => c.class_id === cc)) list = list.filter(c => c.class_id === cc); }
     if (!list.length || document.body.dataset.route !== "weeks") return;
@@ -12497,7 +12536,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         b.addEventListener("click", () => { if (!ready) return; repeat = null; playOnce = null; seek(t + (song.syncOffset || 0)); player.playVideo(); drawPlayStatus(); });
         return el("li", null, [b]);
       })) : el("p", { class: "muted small", text: "핵심 단어가 아직 없습니다." }),
-      el("a", { class: "btn go-practice", href: "#/practice/" + id + "/words", text: "핵심 단어 연습하기 →" })]);
+      el("a", { class: "btn go-practice", href: "#/assignments/" + id, text: "이 곡 과제 하기 →" })]);
     // 아래 재생 막대(음악 플레이어처럼): 유튜브 플레이어를 그대로 조종한다(재생 · 앞뒤 줄 · 이 줄 반복 · 위치 이동)
     const MI = {
       prev: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg>',
@@ -13277,7 +13316,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     return [el("p", { class: "kw-ex-vi", lang: "vi", text: ex.vietnamese }),
             el("p", { class: "kw-ex-ko" + (hasKo ? "" : " need"), text: hasKo ? ex.korean : "번역 입력 필요" })];
   }
-  const STEPS = [["flash", "플래시카드"], ["meaning", "뜻 고르기"], ["blank", "빈칸 고르기"], ["tone", "성조 고르기"]];
+  const STEPS = [["flash", "플래시카드"], ["meaning", "뜻 고르기"], ["blank", "빈칸 고르기"], ["tone", "성조 고르기"], ["game", "30초 게임"]];
   function singHref(songId) {
     const w = KeyWords.eligible(songId)[0] || KeyWords.forSong(songId)[0];
     return w && w.example ? "#/song/" + songId + "/sing/" + w.example.lineId : "#/song/" + songId;
@@ -13285,7 +13324,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   function nextStepLink(songId, kind) {
     const i = STEPS.findIndex(s => s[0] === kind);
     if (i >= 0 && i + 1 < STEPS.length) return el("a", { class: "btn primary-link", href: "#/practice/" + songId + "/" + STEPS[i + 1][0], text: "다음: " + STEPS[i + 1][1] + " →" });
-    return el("a", { class: "btn primary-link", href: singHref(songId), text: "다음: 따라 부르기 →" });
+    return el("a", { class: "btn primary-link", href: "#/assignments/" + songId, text: "과제로 돌아가기 →" });
   }
 
   function renderWords(id) {
@@ -13312,7 +13351,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         canGloss ? el("div", { class: "kw-mean" }, [w.meaning ? null : el("span", { class: "need small", text: "뜻 입력 필요 " }), inp, save].filter(Boolean))
                  : el("p", { class: "kw-mean" + (w.meaning ? "" : " need") }, w.meaning ? meanNodes(w.meaning) : ["뜻 입력 필요(선생님이 단어장에 넣으면 보입니다)"]),
         el("p", { class: "small", text: "비슷한 단어: " + similarText(w) }),
-        el("div", { class: "kw-ex" }, exampleNodes(w).concat([el("a", { class: "btn small-btn", href: "#/song/" + id + "/sing/" + w.example.lineId, text: "예문 따라 부르기" })]))
+        el("div", { class: "kw-ex" }, exampleNodes(w))
       ]);
     });
     const enough = eligible >= MIN_ELIGIBLE;
@@ -13322,9 +13361,8 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       el("a", { class: "btn", href: "#/practice/" + id + "/meaning", text: "② 뜻 고르기" }),
       el("a", { class: "btn", href: "#/practice/" + id + "/blank", text: "③ 빈칸 고르기" }),
       el("a", { class: "btn", href: "#/practice/" + id + "/tone", text: "④ 성조 고르기 (" + toneWords + "단어)" }),
-      el("a", { class: "btn", href: singHref(id), text: "⑤ 따라 부르기" }),
-      el("a", { class: "btn", href: "#/practice/" + id + "/game", text: "30초 게임" }),
-      el("a", { class: "btn", href: "#/review", text: "오늘의 복습" })
+      el("a", { class: "btn", href: "#/practice/" + id + "/game", text: "⑤ 30초 게임" }),
+      el("a", { class: "btn", href: "#/assignments/" + id, text: "과제로" })
     ] : [el("p", { class: "need", text: "단어장 입력 필요 — 뜻이 있는 단어가 " + MIN_ELIGIBLE + "개 이상이어야 연습 문제를 만듭니다(지금 " + eligible + "개)." })]);
     setView([
       back,
@@ -13333,7 +13371,8 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       el("p", { class: "small muted", text: "곡당 최대 " + KEYWORD_MAX + "개 · 우선순위 ★★ → ★★★ → 뜻이 있는 ★★★★, 같은 수준에서는 반복 많은 순 · 뜻이 있는 단어 " + eligible + "/" + words.length + "개 · 뜻은 단어장에서만 가져옵니다." }),
       hub, status,
       words.length ? el("ul", { class: "kw-list" }, items) : el("p", { class: "need", text: "핵심 단어 후보가 없습니다." })
-    ], "practice-words");
+    ], (!Server.canTeach() || viewAsLearner) ? "assignments" : "practice-words");
+    if (!Server.canTeach() || viewAsLearner) Progress.markList(id);
     window.scrollTo(0, 0);
   }
 
@@ -13371,7 +13410,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
 
   function renderPractice(id, kind) {
     const song = Repo.getSong(id);
-    const back = el("a", { class: "btn", href: "#/words/" + id, text: "← 핵심 단어" });
+    const back = el("a", { class: "btn", href: "#/assignments/" + id, text: "← 과제" });
     if (!song || song.status !== "ready") { setView([back, el("p", { text: "학습할 수 있는 곡이 아닙니다." })], "practice-words"); return; }
     const eligible = KeyWords.eligible(id);
     const titles = { flash: "플래시카드", meaning: "뜻 고르기", blank: "빈칸 고르기", tone: "성조 고르기", game: "30초 게임" };
@@ -13382,7 +13421,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         el("a", { class: "btn", href: "#/words/" + id, text: "뜻 입력하러 가기" })]), "list");
       return;
     }
-    setView(head.concat([box]), "list");
+    setView(head.concat([box]), "assignments");
     window.scrollTo(0, 0);
     Progress.touch(id);
     if (kind === "flash") Progress.start(id, "flash", eligible.length);
@@ -13828,7 +13867,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       const kvs = (title, rows, action) => el("div", { class: "card" }, [el("p", { class: "card-title", text: title }), el("ul", { class: "kv" }, rows.map(([k, v]) => kv(k, v))), action || null].filter(Boolean));
       fill(info,
         kvs("나", [["이름", p.display_name], ["이메일", p.email], ["역할", ROLE_LABEL(p)], ["소속 반", cls.map(c => c.name).join(", ") || "없음"]], el("a", { class: "btn small-btn", href: "#/classes", text: cls.length ? "반 보기" : "반 참여하기" })),
-        kvs("오늘", [["출석", ck.summary.today ? "도장 찍음 ♪" : "아직"], ["연속 출석", ck.summary.streak + "일"], ["퀴즈 과제", qAll.length ? qDone + " / " + qAll.length + "개 풂" : "열린 퀴즈 없음"]],
+        kvs("오늘", [["출석", ck.summary.today ? "도장 찍음 ♪" : "아직"], ["연속 출석", ck.summary.streak + "일"], ["확인 퀴즈", qAll.length ? qDone + " / " + qAll.length + "개 풂" : "열린 퀴즈 없음"]],
           el("a", { class: "btn small-btn", href: ck.summary.today ? "#/assignments" : "#/checkin", text: ck.summary.today ? "과제 보기" : "출석하러 가기" })),
         el("div", { class: "card" }, [el("p", { class: "card-title", text: "교수자 피드백" }),
           cls.length ? el("ul", { class: "kv" }, cls.map(c => { const f = fb.find(x => x.class_id === c.id); return kv(c.name, f && f.text ? f.text : "아직 없음"); })) : el("p", { class: "small muted", text: "반에 참여하면 보입니다." }),
@@ -13860,6 +13899,16 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       })(),
       el("nav", { class: "ptabs", "aria-label": "연습 종류" }, [tab("words", "① 핵심 단어 연습", "#/practice/" + id + "/words"), tab("sing", "② 따라 부르기 녹음", "#/practice/" + id + "/sing")])]);
   }
+  function hwSongPick(id) {
+    const sel = el("select", { id: "pr-song", "aria-label": "과제 곡" }, Repo.getSongs().filter(x => x.status === "ready").map(x => el("option", { value: String(x.id), lang: "vi", text: x.title + " — " + x.artist, selected: x.id === id })));
+    sel.addEventListener("change", () => { location.hash = "#/assignments/" + sel.value; });
+    return el("div", { class: "pr-song" }, [el("label", { for: "pr-song", text: "과제 곡" }), sel]);
+  }
+  // 과제 기본 곡: 수강 교과목의 이번 주 곡 → 마지막에 연습한 곡
+  async function hwDefaultSong() {
+    try { const nw = currentWeek(), wk = (await Server.weeks()).find(w => w.week_no === nw), s = wk && wk.song_id ? Repo.getSong(wk.song_id) : null; if (s && s.status === "ready") return s.id; } catch (e) {}
+    return defaultPracticeSong();
+  }
   let practiceSong = null;
   function defaultPracticeSong() {
     const ok = id => { const s = Repo.getSong(id); return s && s.status === "ready"; };
@@ -13872,39 +13921,43 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   // 연습하기: 곡 고르기(무엇을 연습할지 정해져 있으면 고른 뒤 바로 그 연습으로)
   function renderPracticePick(next) {
     const songs = Repo.getSongs().filter(s => s.status === "ready");
-    const rates = Progress.bestRates();
-    setView([el("h2", { text: "연습하기" }),
-      el("p", { class: "hint", text: "곡을 고르면 ① 핵심 단어 연습 ② 따라 부르기 녹음을 할 수 있습니다. 연습한 기록은 교수자가 확인합니다." }),
+    setView([el("h2", { text: "과제" }),
+      el("p", { class: "hint", text: "곡을 고르면 핵심 단어 6가지 과제를 할 수 있습니다. 한 기록은 교수자가 확인합니다." }),
       el("ul", { class: "songs" }, songs.map(s => {
-        const r = rates[s.id] || {}, done = ["flash", "meaning", "blank", "tone"].filter(k => r[k] != null).length;
-        return el("li", null, [el("a", { class: "song", href: "#/practice/" + s.id + (next ? "/" + next : "") }, [thumbNode(s),
+        const done = Progress.doneKinds(s.id).size;
+        return el("li", null, [el("a", { class: "song", href: "#/assignments/" + s.id }, [thumbNode(s),
           el("span", { class: "body" }, [el("span", { class: "title", lang: "vi", text: s.title }), el("br"), el("span", { class: "artist", lang: "vi", text: s.artist })]),
-          el("span", { class: "tags" }, [el("span", { class: "tag", text: "단어 연습 " + done + "/4" })])])]);
-      }))], "practice");
+          el("span", { class: "tags" }, [el("span", { class: "tag", text: "과제 " + done + "/6" })])])]);
+      }))], "assignments");
     window.scrollTo(0, 0);
   }
   function renderPracticeHub(id, tab) {
     const s = Repo.getSong(id);
     if (!s || s.status !== "ready") { renderPracticePick(); return; }
     practiceSong = id;
-    if (tab === "sing") { renderSong(id, { singOnly: true }); return; }
-    const rates = (Progress.bestRates()[id]) || {};
+    const rates = (Progress.bestRates()[id]) || {}, done = Progress.doneKinds(id);
     const words = KeyWords.forSong(id), withMeaning = words.filter(w => w.meaning).length;
     let body;
     {
-      const card = (kind, label, desc, href, extra) => el("a", { class: "pcard", href }, [el("span", { class: "pc-title", text: label }), el("span", { class: "small muted", text: desc }),
-        el("span", { class: "pc-state", text: extra != null ? extra : (rates[kind] != null ? "최고 " + rates[kind] + "%" : "아직 안 함") })]);
-      body = [el("h3", { text: "① 핵심 단어 연습" }),
-        el("p", { class: "small muted", text: "핵심 단어 " + words.length + "개 · 뜻이 있는 단어 " + withMeaning + "개" }),
+      const card = (kind, label, desc, href, extra) => el("a", { class: "pcard" + (done.has(kind) ? " hw-done" : ""), href }, [el("span", { class: "pc-title" }, [label, done.has(kind) ? el("span", { class: "hw-ck", "aria-label": "완료", text: "✓" }) : null]), el("span", { class: "small muted", text: desc }),
+        el("span", { class: "pc-state", text: done.has(kind) ? (kind === "list" ? "완료" : "완료 · 최고 " + (rates[kind] != null ? rates[kind] : 0) + "%") : (kind === "list" ? "목록 보기" : "아직 안 함") })]);
+      const n = HW_KINDS.filter(([k]) => done.has(k)).length;
+      const gauge = el("section", { class: "hw-gauge" + (n === HW_KINDS.length ? " full" : ""), "aria-label": "과제 진행" }, [
+        el("div", { class: "hw-g-top" }, [el("span", { class: "hw-g-t", text: n === HW_KINDS.length ? "과제 완료! 🎉" : "과제 진행" }), el("span", { class: "hw-g-n" }, [el("b", { text: String(n) }), " / " + HW_KINDS.length])]),
+        el("div", { class: "hw-g-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(HW_KINDS.length), "aria-valuenow": String(n) },
+          HW_KINDS.map(([k, label]) => el("span", { class: "hw-seg" + (done.has(k) ? " on" : ""), title: label + (done.has(k) ? " · 완료" : " · 아직") }))),
+        el("div", { class: "hw-g-lbl" }, HW_KINDS.map(([k, label]) => el("span", { class: done.has(k) ? "on" : "", text: label })))]);
+      body = [gauge,
+        el("p", { class: "small muted", text: "아래 6가지를 끝까지 하면 게이지가 다 찹니다. 핵심 단어 " + words.length + "개 · 뜻이 있는 단어 " + withMeaning + "개 · 선생님이 학생별로 확인합니다." }),
         el("div", { class: "pcards" }, [
           card("flash", "플래시카드", "단어를 보고 뜻 떠올리기", "#/practice/" + id + "/flash"),
           card("meaning", "뜻 고르기", "4지선다", "#/practice/" + id + "/meaning"),
           card("blank", "빈칸 고르기", "가사 빈칸에 알맞은 단어", "#/practice/" + id + "/blank"),
           card("tone", "성조 고르기", "같은 글자, 다른 성조", "#/practice/" + id + "/tone"),
           card("game", "30초 게임", "짝 맞추기", "#/practice/" + id + "/game"),
-          card("list", "단어 목록 · 뜻", "핵심 단어 " + words.length + "개 한눈에 보기", "#/words/" + id, "목록 보기")])];
+          card("list", "단어 목록 · 뜻", "핵심 단어 " + words.length + "개 한눈에 보기", "#/words/" + id)])];
     }
-    setView([practiceTabs(id, tab || "words"), el("h2", { lang: "vi", text: s.title })].concat(body), "practice-" + (tab || "words"));
+    setView([el("h2", { text: "과제" }), hwSongPick(id), el("h3", { class: "hw-song", lang: "vi", text: s.title + " — " + s.artist })].concat(body), "assignments");
     Progress.touch(id);
     window.scrollTo(0, 0);
   }
@@ -14193,7 +14246,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       ready ? el("span", { class: "tag", text: studied ? "학습함" : "아직 안 함" }) : null, ready ? el("span", { class: "tag", text: "단어 연습 " + wordDone + "/4" }) : null].filter(Boolean)));
     if (w.memo) kids.push(el("p", { class: "small wk-memo", text: w.memo }));
     if (ready) kids.push(el("div", { class: "acts" }, [el("a", { class: "btn " + (big ? "cloud-btn magic" : "primary small-btn"), href: "#/song/" + s.id, text: big ? "이번 주 노래 학습하기" : "학습하기" }),
-      el("a", { class: "btn " + (big ? "cloud-btn" : "small-btn"), href: "#/practice/" + s.id, text: "연습하기" })]));
+      el("a", { class: "btn " + (big ? "cloud-btn" : "small-btn"), href: "#/assignments/" + s.id, text: "과제" })]));
     else kids.push(el("p", { class: "small muted", text: "가사가 아직 없어 준비 중입니다. 관리자가 가사를 넣으면 바로 열립니다." }));
     return kids;
   }
@@ -14306,7 +14359,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       const item = (title, text, href, label) => el("div", { class: "card" }, [el("p", { class: "card-title", text: title }), el("p", { class: "small", text }), el("a", { class: "btn small-btn", href, text: label })]);
       fill(todo, el("div", { class: "cards todo-cards" }, [
         item(nw ? nw + "주차 노래" : "주차별 학습", ws ? ws.title : (nw ? "이번 주 곡이 아직 정해지지 않았습니다" : "학기 시작 전입니다"), ws && ws.status === "ready" ? "#/song/" + ws.id : "#/weeks", ws && ws.status === "ready" ? "이번 주 노래 학습" : "주차별 학습 보기"),
-        item("과제", open.length ? "안 푼 퀴즈 " + open.length + "개" : "남은 과제가 없습니다", "#/assignments", "과제 보기"),
+        item("과제", ws && ws.status === "ready" ? "이번 주 곡 핵심 단어 " + Progress.doneKinds(ws.id).size + " / 6 완료" : "핵심 단어 6가지", ws && ws.status === "ready" ? "#/assignments/" + ws.id : "#/assignments", "과제 하기"),
         item("오늘의 복습", due ? "복습할 단어 " + due + "개" : "오늘 복습할 단어가 없습니다", "#/review", "복습하기"),
         last ? item("이어서 학습", last.title, "#/song/" + last.id, "학습하기") : item("학습 시작", "곡을 골라 학습해 보세요", "#/learn", "학습하기")]));
     });
@@ -14988,6 +15041,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   }
 
 
+  let routeToken = 0;
   /* ----- 37단계: 단어 뜻 "결코 ~않다 (không보다 강한 부정)" → 괄호 부분은 아래 줄에 작게 ----- */
   function meanNodes(t) {
     t = String(t || ""); const out = []; let rest = t;
@@ -15024,6 +15078,39 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     window.scrollTo(0, 0);
   }
   let qhClass = null;
+  function renderWordHomework() {
+    const mine = Repo.getClasses().filter(c => !c.archived && canManageCourse(c.id));
+    if (!mine.length) { setView([el("h2", { text: "과제" }), el("p", { class: "muted", text: "맡은 교과목이 없습니다. [교과목 관리]에서 먼저 만드세요." })], "assign"); return; }
+    if (Course.get() && mine.some(c => c.id === Course.get())) qhClass = Course.get();
+    if (!mine.some(c => c.id === qhClass)) qhClass = mine[0].id;
+    const c = mine.find(x => x.id === qhClass);
+    const sel = el("select", { id: "qh-cls", "aria-label": "교과목" }, mine.map(x => el("option", { value: x.id, text: x.name, selected: x.id === qhClass })));
+    sel.addEventListener("change", () => { qhClass = sel.value; Course.set(sel.value); renderWordHomework(); });
+    const box = el("div", null, [el("p", { class: "muted", text: "불러오는 중…" })]);
+    setView([el("h2", { text: "과제 · 학생별 현황" }),
+      el("p", { class: "hint", text: "과제를 따로 내지 않습니다. 과제는 주차별 곡의 핵심 단어 6가지(플래시카드 · 뜻 고르기 · 빈칸 고르기 · 성조 고르기 · 30초 게임 · 단어 목록)이고, 학생이 끝까지 하면 여기에 바로 표시됩니다." }),
+      el("div", { class: "add-row" }, [el("label", { for: "qh-cls", text: "교과목" }), sel]), box], "assign");
+    (async () => {
+      let weeks, people;
+      try { [weeks, people] = await Promise.all([Server.courseWeeks(qhClass), Server.studyPeople()]); } catch (e) { fill(box, el("p", { class: "bad", text: "불러오지 못했습니다: " + e.message })); return; }
+      const now = courseWeekNow(c), W = (weeks || []).filter(w => w.song_id).sort((a, b) => a.week_no - b.week_no);
+      const S = (people || []).filter(p => (p.classes || []).some(k => k.id === qhClass) && p.role !== "admin" && !(p.role === "teacher")).sort((a, b) => a.display_name.localeCompare(b.display_name));
+      if (!W.length) { fill(box, el("div", { class: "card" }, [el("p", { text: "아직 곡을 연결한 주차가 없습니다." }), el("a", { class: "btn primary", href: "#/course/" + qhClass, text: "주차별 수업으로" })])); return; }
+      let rows = []; try { rows = await Server.studentsPractice(S.map(p => p.user_id)); } catch (e) { rows = []; }
+      const due = w => now === 0 || w.week_no <= now;
+      const cnt = (uid, sid) => hwDone(rows.filter(r => r.user_id === uid && r.song_id === sid)).size;
+      const head = el("tr", null, [el("th", { text: "이름" })].concat(W.map(w => { const so = Repo.getSong(w.song_id);
+        return el("th", { class: "qh-wk" + (w.week_no === now ? " now" : ""), title: so ? so.title : "" }, [el("span", { text: w.week_no + "주" }), el("small", { lang: "vi", text: so ? so.title : "" })]); }), [el("th", { text: "다 한 주차" })]));
+      const body = S.map(p => { let full = 0;
+        const tds = W.map(w => { const n = cnt(p.user_id, w.song_id); if (n >= 6) full++;
+          return el("td", { class: "qh-c hw-c " + (n >= 6 ? "ok" : n > 0 ? "part" : (due(w) ? "no" : "wait")), title: n + " / 6", text: n >= 6 ? "✓" : (n > 0 ? n + "/6" : (due(w) ? "0/6" : "·")) }); });
+        return el("tr", null, [el("td", { class: "nowrap" }, [el("a", { href: "#/status/" + p.user_id, text: p.display_name })])].concat(tds, [el("td", { class: "nowrap", text: full + " / " + W.length })])); });
+      const foot = el("tr", { class: "qh-foot" }, [el("td", { text: "다 한 학생" })].concat(W.map(w => el("td", { class: "qh-c", text: S.filter(p => cnt(p.user_id, w.song_id) >= 6).length + "/" + S.length })), [el("td", { text: "" })]));
+      fill(box, el("section", { class: "card" }, [el("p", { class: "small muted", text: "✓ 6가지 다 함 · 3/6 하는 중 · 0/6 아직 안 함(이번 주까지) · · 아직 차례가 아님. 이름을 누르면 그 학생의 학습 현황을 봅니다." }),
+        S.length ? el("div", { class: "tbl-wrap" }, [el("table", { class: "qz-table qh-table hw-table" }, [el("thead", null, [head]), el("tbody", null, body.concat([foot]))])]) : el("p", { class: "muted", text: "아직 수강생이 없습니다." })]));
+    })();
+    window.scrollTo(0, 0);
+  }
   function renderQuizHomework() {
     const mine = Repo.getClasses().filter(c => !c.archived && canManageCourse(c.id));
     if (!mine.length) { setView([el("h2", { text: "과제" }), el("p", { class: "muted", text: "맡은 교과목이 없습니다. [교과목 관리]에서 먼저 만드세요." })], "assign"); return; }
@@ -15884,7 +15971,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       navCounts.newFeedback = mine.filter(s => s.feedback_at && (!s.seen_at || s.seen_at < s.feedback_at)).length
         + (await Server.myOverall().catch(() => [])).filter(o => !o.seen_at || o.seen_at < o.feedback_at).length;
       navCounts.toReview = 0;
-      navCounts.assign = Server.canTeach() ? 0 : (await myQuizTodo()).open.length;
+      navCounts.assign = 0;
       navCounts.pending = Server.isAdmin() ? (await Server.profiles()).filter(u => u.learner_status === "pending").length : 0;
     } catch (e) { /* 숫자만 못 셈 */ }
     renderNav();
@@ -15932,8 +16019,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         big("#/learn", "list", "전체 곡", "곡 목록 · 검색"),
         big("#/lectures", "lectures", "주차별 수업", "1~15주 · 한 주 한 곡 · 발표"),
         big("#/classes", "classes", "교과목 관리", "강의 · 반 코드 · 수강생"),
-        big("#/assign", "assign", "과제", "퀴즈 풀이 현황", "tassign"),
-        small("#/assign", "assign", "과제 내기 · 제출 현황", "tassign"), small("#/submissions", "submissions", "제출된 녹음 듣기 · 피드백" + cnt(navCounts.toReview), "tassign"),
+        big("#/assign", "assign", "과제", "학생별 과제 현황", "tassign"),
         big("#/glossary", "glossary", "단어장", "핵심 단어 뜻"));
       const adminKids = [];
       // 32단계: 곡 설정 — 누르면 아래로 [곡 추가] [곡 편집]이 펼쳐진다(곡 화면을 보고 있으면 열린 채로)
@@ -15962,11 +16048,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         big("#/learn", "list", "전체 곡", "곡 목록 · 검색"),
         big("#/weeks", "weeks", "주차별 학습", "1~15주차 한 주 한 곡"),
         big("#/classes", "classes", "내 교과목", "교과목 코드로 수강 등록"),
-        big("#/practice", "practice", "연습하기", "단어 · 녹음", "practice"),
-        small("#/practice/pick/words", "practice-words", "핵심 단어 연습", "practice"),
-        small("#/practice/pick/sing", "practice-sing", "따라 부르기 녹음", "practice"), small("#/vault", "vault", "녹음 보관함", "practice"), small("#/review", "review", "오늘의 복습", "practice"),
-        big("#/assignments", "assignments", "과제" + cnt(navCounts.assign), "주차별 확인 퀴즈", "assign"),
-        small("#/submit", "submit", "과제 제출" + cnt(navCounts.newFeedback), "assign"),
+        big("#/assignments", "assignments", "과제", "핵심 단어 6가지", "assign"),
         big("#/me", "me", "마이페이지", "나의 정보 · 피드백"));
       if (Server.canTeach()) {
         const sw = el("button", { type: "button", class: "mode-btn" }, [el("span", { class: "lbl", text: "교수자 화면으로" })]);
@@ -16009,7 +16091,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     renderFooter();
     // 휴대폰 아래 탭: 출석 · 학습하기 · 연습하기 · 과제 + [더 보기]
     const quick = p && teacherMode() ? [["#/t", "t-home", "반 현황"], ["#/t/attendance", "t-att", "출석"], ["#/t/progress", "t-prog", "학습 현황"], ["#/assign", "assign", "과제"]]
-                : p ? [["#/checkin", "checkin", "출석"], ["#/weeks", "weeks", "주차별"], ["#/practice", "practice", "연습하기"], ["#/assignments", "assignments", "과제" + cnt(navCounts.assign)]]
+                : p ? [["#/checkin", "checkin", "출석"], ["#/weeks", "weeks", "주차별"], ["#/learn", "list", "전체 곡"], ["#/assignments", "assignments", "과제"]]
                     : [["#/", "cover", "처음"], ["#/login", "login", "학생 로그인"], ["#/login/teacher", "login-t", "교수자"]];
     const more = el("button", { type: "button", "aria-pressed": "false", "aria-controls": "mainNav", text: "더 보기" });
     more.addEventListener("click", () => { const on = document.body.classList.toggle("more-open"); more.setAttribute("aria-pressed", String(on)); });
@@ -16127,18 +16209,17 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     else if (h === "#/admin/weeks") { location.replace("#/lectures"); }   // 26단계: 관리자 설정에서 뺀 도구
     else if (h === "#/checkin") { if (login()) { currentRoute = "checkin"; renderCheckin(); } }
     else if (h === "#/learn") { if (login()) { currentRoute = "list"; renderList(); } }
-    else if (h === "#/practice" || (m = h.match(/^#\/practice\/pick\/(repeat|words|sing)$/))) {
-      if (login()) { currentRoute = "practice"; const sid = defaultPracticeSong(); const tb = m && m[1] !== "repeat" ? m[1] : "words";
-        if (sid) location.replace("#/practice/" + sid + "/" + tb); else renderPracticePick(tb); } }
-    else if (h === "#/practice/songs") { if (login()) { currentRoute = "practice"; renderPracticePick(); } }
+    else if (h === "#/practice" || /^#\/practice\/pick\/(repeat|words|sing)$/.test(h)) { location.replace("#/assignments"); return; }
+    else if (h === "#/practice/songs") { if (login()) { currentRoute = "assignments"; renderPracticePick(); } }
     else if (h === "#/vault") { if (login()) { currentRoute = "vault"; renderVault(); } }
     else if (h === "#/submit" || h === "#/recordings") { location.replace("#/assignments"); return; }
     else if (h === "#/submissions") { location.replace("#/assign"); return; }
     else if (h === "#/submit") { if (login()) { currentRoute = "submit"; renderSubmit(); } }
-    else if ((m = h.match(/^#\/practice\/(\d+)(?:\/(repeat|words|sing))?$/))) { if (login()) { currentRoute = "practice"; renderPracticeHub(Number(m[1]), m[2] && m[2] !== "repeat" ? m[2] : "words"); } }
+    else if ((m = h.match(/^#\/practice\/(\d+)(?:\/(repeat|words|sing))?$/))) { location.replace("#/assignments/" + m[1]); return; }
+    else if ((m = h.match(/^#\/assignments\/(\d+)$/))) { if (login()) { currentRoute = "assignments"; renderPracticeHub(Number(m[1])); } }
     else if (h === "#/board") { if (login()) { currentRoute = "board"; renderBoard(); } }
     else if ((m = h.match(/^#\/board\/([0-9a-f-]{36})$/))) { if (login()) { currentRoute = "board"; renderBoardPost(m[1]); } }
-    else if ((m = h.match(/^#\/practice\/(\d+)\/(flash|meaning|blank|tone|game)$/))) { if (login()) { currentRoute = "practice"; renderPractice(Number(m[1]), m[2]); } }
+    else if ((m = h.match(/^#\/practice\/(\d+)\/(flash|meaning|blank|tone|game)$/))) { if (login()) { currentRoute = "assignments"; renderPractice(Number(m[1]), m[2]); } }
     else if (h === "#/review") { if (login()) { currentRoute = "review"; renderReview(); } }
     else if (h === "#/me") { if (login()) { currentRoute = "me"; renderMe(); } }
     else if (h === "#/recordings") { if (login()) { currentRoute = "recordings"; renderRecordings(); } }
@@ -16148,8 +16229,9 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     else if ((m = h.match(/^#\/class\/([0-9a-f-]{36})$/))) { if (login() && need(Server.canTeach(), "승인된 교사만 볼 수 있습니다.")) { currentRoute = "class"; renderClassDetail(m[1]); } }
     else if (h === "#/add") { if (login() && need(Server.isAdmin(), "곡 추가는 관리자만 할 수 있습니다.")) { currentRoute = "add"; renderAdd(); } }
     else if ((m = h.match(/^#\/fill\/(\d+)$/))) { if (login() && need(Server.isAdmin(), "가사·영상 넣기는 관리자만 할 수 있습니다.")) { currentRoute = "fill"; renderFill(Number(m[1])); } }
-    else if (h === "#/assignments") { if (login()) { currentRoute = "assignments"; renderQuizAssignments(); } }
-    else if (h === "#/assign") { if (login() && need(Server.canTeach(), "승인된 교사와 관리자만 과제를 낼 수 있습니다.")) { currentRoute = "assign"; renderQuizHomework(); } }
+    else if (h === "#/assignments") { if (login()) { currentRoute = "assignments"; const tok = routeToken = (routeToken || 0) + 1;
+      hwDefaultSong().then(sid => { if (tok !== routeToken || location.hash !== "#/assignments") return; if (sid) location.replace("#/assignments/" + sid); else renderPracticePick(); }); } }
+    else if (h === "#/assign") { if (login() && need(Server.canTeach(), "승인된 교사와 관리자만 볼 수 있습니다.")) { currentRoute = "assign"; renderWordHomework(); } }
     else if ((m = h.match(/^#\/assign\/([0-9a-f-]{36})$/))) { location.replace("#/assign"); return; }
     else if (false && (m = h.match(/^#\/assign\/([0-9a-f-]{36})$/))) { if (login() && need(Server.canTeach(), "승인된 교사와 관리자만 볼 수 있습니다.")) { currentRoute = "assign"; renderAssignDetail(m[1]); } }
     else if (h === "#/glossary") { if (login() && need(Server.canTeach(), "단어장은 승인된 교사와 관리자만 고칠 수 있습니다.")) { currentRoute = "glossary"; renderGlossary(); } }
