@@ -4933,6 +4933,30 @@
   html body:not(.anon):not(.v2x) main#view#view#view#view#view .qh-table tr.qh-foot td { background: #F7F8FA !important; color: #555D62 !important; font-size: .85rem !important; }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view .qa-table .qa-st.ok { color: #3F7A3A !important; font-weight: 700 !important; }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view .qa-table .qa-st.no { color: #B0533A !important; font-weight: 700 !important; }
+
+  /* ===== 37단계: 오른쪽 학습 도우미 — 왼쪽 메뉴와 같은 입체 카드(흰색) ===== */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .study-grid { margin-right: 0 !important; column-gap: 28px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .study-main { padding-right: 0 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .study-aside { top: calc(var(--head) + 20px) !important; min-height: 0 !important; margin-top: 28px !important; padding: 24px 20px 22px !important;
+    background: #FFFFFF !important; border: 0 !important; border-radius: 30px !important;
+    box-shadow: 5px 6px 14px rgba(200,204,197,.75), -5px -5px 12px rgba(247,249,247,.9) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .study-aside::before { padding: 0 4px 14px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .study-aside .aside-title { padding: 0 4px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .study-aside .now-vi, html body:not(.anon):not(.v2x) main#view#view#view#view#view .study-aside .now-ko { background: #F5F6F7 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .study-aside ul.points { display: flex !important; flex-direction: column; gap: 8px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .study-aside button.point { grid-template-columns: 42px minmax(0, 1fr) !important; grid-template-areas: "t w" "t m"; align-items: start !important; row-gap: 3px !important; column-gap: 10px !important;
+    padding: 10px 12px !important; border: 0 !important; border-radius: 16px !important; background: #FFFFFF !important;
+    box-shadow: 2px 3px 7px rgba(200,204,197,.55), -2px -2px 6px rgba(247,249,247,.9) !important; transition: transform .15s ease, box-shadow .15s ease; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .study-aside button.point:hover:not(:disabled) { background: #FFFFFF !important; transform: translateX(2px) !important; box-shadow: 0 8px 18px rgba(43,41,38,.10) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .study-aside .pt-time { grid-area: t; padding-top: 2px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .study-aside .pt-word { grid-area: w; font-size: 15px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .study-aside .pt-mean { grid-area: m; text-align: left !important; font-size: 13px !important; color: var(--c-ink) !important; line-height: 1.45 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .study-aside .go-practice { border-radius: 16px !important; }
+  html body:not(.anon):not(.v2x):has(.study-grid) .layout .content { padding-bottom: 40px !important; }
+  /* 단어 뜻: 괄호 설명은 아래 줄에 작고 옅게 */
+  .mean-main { display: block; }
+  .mean-sub { display: block; margin-top: 2px; font-size: .9em; line-height: 1.45; color: #6F7682 !important; font-weight: 400; word-break: keep-all; }
+  @media (max-width: 1068px) { html body:not(.anon):not(.v2x) main#view#view#view#view#view .study-aside { margin-top: 20px !important; position: static !important; } }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -12468,7 +12492,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const pointsBox = el("div", { class: "aside-card" }, [el("p", { class: "aside-title", text: "이 곡 학습 포인트" }),
       points.length ? el("ul", { class: "points" }, points.map(({ w, t }) => {
         const b = el("button", { type: "button", class: "point" }, [el("span", { class: "pt-time", text: t == null ? "--:--" : fmtClock(t + (song.syncOffset || 0)).slice(0, 5) }),
-          el("span", { class: "pt-word", lang: "vi", text: w.key }), el("span", { class: "pt-mean", text: w.meaning || "" })]);
+          el("span", { class: "pt-word", lang: "vi", text: w.key }), el("span", { class: "pt-mean" }, meanNodes(w.meaning))]);
         b.disabled = t == null;
         b.addEventListener("click", () => { if (!ready) return; repeat = null; playOnce = null; seek(t + (song.syncOffset || 0)); player.playVideo(); drawPlayStatus(); });
         return el("li", null, [b]);
@@ -12520,7 +12544,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       singMiniDraw = () => vaultInto(singMini, id).catch(e => singMini.replaceChildren(el("p", { class: "bad", text: "⚠ " + e.message })));
       singMiniDraw();
     } else {
-      setView([el("div", { class: "study-grid" }, [el("div", { class: "study-main" }, mainNodes), el("aside", { class: "study-aside", "aria-label": "지금 이 줄과 학습 포인트" }, [nowBox, pointsBox])]), miniBar], "list");
+      setView([el("div", { class: "study-grid" }, [el("div", { class: "study-main" }, mainNodes), el("aside", { class: "study-aside", "aria-label": "지금 이 줄과 학습 포인트" }, [nowBox, pointsBox])])], "list"); // 37단계: 아래 재생 막대 없앰
     }
     Progress.touch(id); // 진도: 마지막 학습일
     // setView가 이전 화면 정리를 끝낸 뒤에 이 화면의 타이머·정리 작업을 등록한다.
@@ -13286,7 +13310,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         el("div", { class: "kw-head" }, [el("span", { class: "kw-word", lang: "vi", text: w.key }), starSpan(w.star),
           el("span", { class: "small muted", text: "곡에서 " + w.count + "회 · 성조 " + w.tones })]),
         canGloss ? el("div", { class: "kw-mean" }, [w.meaning ? null : el("span", { class: "need small", text: "뜻 입력 필요 " }), inp, save].filter(Boolean))
-                 : el("p", { class: "kw-mean" + (w.meaning ? "" : " need"), text: w.meaning || "뜻 입력 필요(선생님이 단어장에 넣으면 보입니다)" }),
+                 : el("p", { class: "kw-mean" + (w.meaning ? "" : " need") }, w.meaning ? meanNodes(w.meaning) : ["뜻 입력 필요(선생님이 단어장에 넣으면 보입니다)"]),
         el("p", { class: "small", text: "비슷한 단어: " + similarText(w) }),
         el("div", { class: "kw-ex" }, exampleNodes(w).concat([el("a", { class: "btn small-btn", href: "#/song/" + id + "/sing/" + w.example.lineId, text: "예문 따라 부르기" })]))
       ]);
@@ -13387,7 +13411,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       });
       const g = Repo.getGlossary();
       const back = [
-        el("p", { class: "fc-mean", text: w.meaning || g[w.key] || "뜻 입력 필요" }),
+        el("p", { class: "fc-mean" }, meanNodes(w.meaning || g[w.key] || "뜻 입력 필요")),
         el("p", { class: "small", text: "성조: " + (w.tones || VocabEngine.toneText(w.key)) }),
         el("p", { class: "small", text: "비슷한 단어: " + (w.similar ? similarText(w) : "없음") })
       ].concat(w.example ? exampleNodes(w) : []);
@@ -14964,6 +14988,13 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   }
 
 
+  /* ----- 37단계: 단어 뜻 "결코 ~않다 (không보다 강한 부정)" → 괄호 부분은 아래 줄에 작게 ----- */
+  function meanNodes(t) {
+    t = String(t || ""); const out = []; let rest = t;
+    const m = t.match(/^(.*?[^\s(（])\s*([(（].*[)）])\s*$/);
+    if (!m) return [t];
+    return [el("span", { class: "mean-main", text: m[1].trim() }), el("span", { class: "mean-sub", text: m[2].trim() })];
+  }
   /* ----- 36단계: 과제 = 주차별 확인 퀴즈. 교수자가 따로 내지 않고, 학생이 퀴즈를 풀면 교수자가 학생별로 확인 ----- */
   async function myQuizTodo() {
     let list = []; try { list = await Server.myCourseProgress(); } catch (e) { list = []; }
