@@ -1709,6 +1709,41 @@
   .sd-card .sd-over { display: flex; align-items: center; gap: 6px; font-size: .9rem; margin: 4px 0 8px; }
   .sd-table tr.sd-dup td { color: #8A8F99; }
   .sd-report { padding-left: 18px; }
+  /* 34단계: 뒤로가기 · 난이도 · 문법 카드 */
+  a.btn.nav-back { margin-bottom: 22px !important; display: inline-flex; }
+  .ko-off .lyrics .line .ko, .ko-off .lec-lyrics .ko, .ko-off .gx-ko { display: none !important; }
+  .sv-badge.lv { font-weight: 700; }
+  .sv-badge.lv-1 { border-color: #ABBDA8; color: #4E6A4A; background: #F1F6EF; }
+  .sv-badge.lv-2 { border-color: #E6C48A; color: #7A5A22; background: #FFF8EA; }
+  .sv-badge.lv-3 { border-color: #DDA29C; color: #8A4A44; background: #FCF1EF; }
+  .cw-card .st-t .sv-badge.lv { font-size: .72rem; padding: 2px 8px; margin-left: 6px; }
+  .grammar-box { margin-top: 22px; }
+  .grammar-box .gx-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .grammar-box .gx-head h3 { margin: 0; }
+  .grammar-box .gx-head .ko-toggle { margin-left: auto; }
+  .gx-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+  .gx-list li { padding: 12px 14px; border-radius: 14px; background: #F7F9FC; border: 1px solid #E5EAF2; }
+  .gx-pat { font-weight: 800; font-size: 1.05rem; color: #2F3A4C; margin: 0 0 6px; }
+  .gx-k { display: inline-block; font-size: .72rem; font-weight: 700; padding: 1px 8px; margin-right: 6px; border-radius: 999px; background: #E8EEF6; color: #536B88; vertical-align: 1px; }
+  .gx-exp { margin: 0 0 6px; color: #3B4250; }
+  .gx-ex { margin: 0; }
+  .gx-vi { margin: 4px 0 0; font-weight: 600; color: #2F3A4C; }
+  .gx-ko { margin: 2px 0 0; color: #5B6472; }
+  .gx-h4 { margin: 20px 0 8px; }
+  .gx-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .gx-drill { padding: 14px; border-radius: 14px; background: #FFFDF8; border: 1px solid #EFE6D2; }
+  .gx-q { font-size: 1.08rem; margin: 0 0 6px; }
+  .gx-blank { display: inline-block; min-width: 70px; padding: 0 6px; border-bottom: 2px solid #C9A86A; color: #8C7445; font-weight: 700; text-align: center; }
+  .gx-blank.ok { color: #3F7A3A; border-color: #7FAE78; }
+  .gx-opts, .gx-bank, .gx-line { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .gx-line { min-height: 42px; padding: 8px; border-radius: 12px; background: #F4F6FA; align-items: center; }
+  .gx-chip { border: 1.5px solid #D6DCE6; background: #fff; border-radius: 999px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  .gx-chip.on { border-color: #95ADCF; background: #EEF3FA; }
+  .gx-write { width: 100%; box-sizing: border-box; margin: 8px 0; }
+  .gx-fb { min-height: 1.2em; margin: 6px 0; font-weight: 600; }
+  .gx-fb.ok { color: #3F7A3A; } .gx-fb.no { color: #A0522D; }
+  .gx-model { color: #2F3A4C; background: #F1F6EF; padding: 8px 10px; border-radius: 10px; }
+  .gx-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
   .sd-table td:nth-child(n+4), .sd-table th { white-space: nowrap; }
   /* 32단계: 곡 설정 하위 메뉴 · 곡 편집 체크 */
   nav#mainNav .tool-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; background: none; border: 0; font: inherit; cursor: pointer; text-align: left; }
@@ -4875,6 +4910,10 @@
   nav#mainNav#mainNav#mainNav#mainNav button.tool-toggle.tool-toggle:focus-visible { outline: 2px solid #95ADCF !important; outline-offset: 1px !important; }
   nav#mainNav#mainNav#mainNav#mainNav .tool-sub.tool-sub { margin: 0 0 4px 46px !important; padding-left: 6px !important; border-left: 2px solid rgba(149,173,207,.45) !important; }
   nav#mainNav#mainNav#mainNav#mainNav .tool-sub.tool-sub a.tool-item { padding-left: 14px !important; }
+
+  /* ===== 34단계: [← 뒤로가기] — 모든 화면에서 같은 알약 버튼 · 제목과 한 칸 띄움 ===== */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view a.btn.nav-back.nav-back, html body:not(.anon):not(.v2x) main#view#view#view#view#view .study-main > a.btn.back-link.nav-back { display: inline-flex !important; align-items: center !important; min-height: 36px !important; padding: 7px 16px !important; margin: 0 0 22px !important; border-radius: 999px !important; background: #FFFFFF !important; border: 0 !important; box-shadow: 0 4px 12px -6px rgba(60,70,90,.28), 0 1px 0 rgba(255,255,255,.9) inset !important; font-size: .9rem !important; font-weight: 700 !important; color: #3B4250 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view a.btn.nav-back.nav-back:hover { color: #536B88 !important; background: #F7F9FC !important; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -6272,6 +6311,14 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       needsPick() { return list().length > 1 && !chosen(); },
     };
   })();
+  // 34단계: 화면 맨 위 '← …' 버튼은 [← 뒤로가기] — 앱 안에서 온 곳으로 돌아가고, 처음 연 화면이면 원래 가던 곳으로
+  let inAppHops = 0; window.addEventListener("hashchange", () => { inAppHops++; });
+  function makeBackButton() {
+    const a = [...view.querySelectorAll("a.btn")].slice(0, 3).find(x => /^←/.test((x.textContent || "").trim())); if (!a) return;
+    const href = a.getAttribute("href") || "#/";
+    a.textContent = "← 뒤로가기"; a.classList.add("nav-back"); a.setAttribute("aria-label", "뒤로가기");
+    a.addEventListener("click", ev => { if (inAppHops > 0 && history.length > 1) { ev.preventDefault(); history.back(); } else { ev.preventDefault(); location.hash = href; } });
+  }
   function navGroupOf(k) { k = k || ""; return /^(practice|vault|review)/.test(k) ? "practice" : /^(assignments|submit|recordings)/.test(k) ? "assign" : /^(assign|submissions)/.test(k) ? "tassign" : ""; }
   function setView(nodes, navKey) {
     nodes = (nodes || []).filter(n => n !== null && n !== undefined && n !== false); // 빈 칸이 'null' 글자로 찍히지 않게
@@ -6282,6 +6329,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const navEl = document.getElementById("mainNav"); if (navEl) navEl.dataset.group = navGroupOf(navKey);
     const ns = document.querySelector("#navSticker img"); if (ns) { const s = STK[PAGE_STK[navKey] || "c_headphones"]; ns.src = s.src; }
     view.replaceChildren.apply(view, nodes);
+    makeBackButton();
     document.body.classList.remove("more-open");
     document.querySelectorAll("#mainNav a, #tabBar a").forEach(a => {
       if (a.dataset.nav === navKey) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -8980,16 +9028,20 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   function songStudy(s) { return s && s.study && typeof s.study === "object" ? s.study : null; }
   function lyricLang(s) { const st = songStudy(s); return st && st.lang ? st.lang : "vi"; }
   let koHidden = false; try { koHidden = localStorage.getItem("nbv-ko-hidden") === "1"; } catch (e) {}
+  document.body.classList.toggle("ko-off", koHidden);
   function koToggleBtn(onFlip) {
     const b = el("button", { type: "button", class: "toggle ko-toggle", "aria-pressed": String(koHidden), text: koHidden ? "한국어 번역 보이기" : "한국어 번역 숨기기" });
     b.addEventListener("click", () => { koHidden = !koHidden; try { localStorage.setItem("nbv-ko-hidden", koHidden ? "1" : "0"); } catch (e) {}
-      b.setAttribute("aria-pressed", String(koHidden)); b.textContent = koHidden ? "한국어 번역 보이기" : "한국어 번역 숨기기"; if (onFlip) onFlip(koHidden); });
+      b.setAttribute("aria-pressed", String(koHidden)); b.textContent = koHidden ? "한국어 번역 보이기" : "한국어 번역 숨기기"; document.body.classList.toggle("ko-off", koHidden);
+      document.querySelectorAll(".ko-toggle").forEach(x => { if (x !== b) { x.setAttribute("aria-pressed", String(koHidden)); x.textContent = b.textContent; } }); if (onFlip) onFlip(koHidden); });
     return b;
   }
   // 곡 제목 아래 안내: 다른 언어 버전 · 가사 버전 확인 필요(교수자에게만 자세히)
   function songVersionBadges(s) {
     const st = songStudy(s); if (!st) return null;
     const out = [];
+    if (st.level) out.push(el("span", { class: "sv-badge lv lv-" + ({ "초급": 1, "중급": 2, "고급": 3 }[st.level] || 0), text: st.level }));
+    if (st.status === "partial") out.push(el("span", { class: "sv-badge warn", text: "가사 일부 누락 — 보완 예정" }));
     if (st.lang && st.lang !== "vi") out.push(el("span", { class: "sv-badge lang", text: (LANG_NAME[st.lang] || st.lang) + " 중심 버전 · 베트남어 원곡 가사 아님" }));
     if (st.version_alert) out.push(el("span", { class: "sv-badge warn", text: "가사 버전 안내: " + st.version_alert }));
     else if (Server.canTeach() && /unverified/.test(st.metadata_status || "")) out.push(el("span", { class: "sv-badge muted", text: "음원 · 가사 대조 전(교수자 확인 필요)" }));
@@ -9013,6 +9065,81 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     return el("section", { class: "card study-notes" + (cls ? " " + cls : ""), "aria-label": "문화 · 언어 주석" }, kids);
   }
 
+
+  /* ----- 34단계: 핵심 문법과 표현 — 의미 · 쓰임 · 예문 + 연습(빈칸 · 문장 배열 · 작문). 기록은 남기지 않는 자기 연습 ----- */
+  const gxNorm = t => String(t || "").normalize("NFC").toLowerCase().replace(/[.,!?;:…"“”'‘’()]/g, " ").replace(/\s+/g, " ").trim();
+  function gxParts(pattern) {   // 'đừng + 동사', 'A chứ chưa từng B' → 베트남어 조각만
+    return String(pattern || "").split(/\s*(?:\/|…|\.\.\.|~|,|\+)\s*/).map(x => x.replace(/[\uAC00-\uD7A3\u3131-\u318E]+/g, " ").replace(/(^|\s)[A-Z](?=\s|$)/g, " ").replace(/\s+/g, " ").trim()).filter(x => x && x.length >= 2 && x.length <= 40);
+  }
+  function gxBlankFor(g) {   // 예문 안에서 문법 표현(또는 그 한 조각)을 찾아 빈칸으로
+    const ex = String(g.example_vi || ""), low = ex.normalize("NFC").toLowerCase();
+    const parts = gxParts(g.pattern).sort((a, b) => b.length - a.length);
+    for (const p of parts) { const i = low.indexOf(p.normalize("NFC").toLowerCase()); if (i >= 0) return { before: ex.slice(0, i), answer: ex.slice(i, i + p.length), after: ex.slice(i + p.length) }; }
+    return null;
+  }
+  function gxShuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function grammarSection(s, cls) {
+    const st = songStudy(s); const list = st && Array.isArray(st.grammar) ? st.grammar.filter(g => g && g.pattern) : [];
+    if (!list.length) return null;
+    const items = el("ol", { class: "gx-list" }, list.map(g => el("li", null, [
+      el("p", { class: "gx-pat", lang: "vi", text: g.pattern }),
+      g.explanation_ko ? el("p", { class: "gx-exp" }, [el("span", { class: "gx-k", text: "의미 · 쓰임" }), el("span", { text: g.explanation_ko })]) : null,
+      g.example_vi ? el("div", { class: "gx-ex" }, [el("span", { class: "gx-k", text: "예문" }), el("p", { class: "gx-vi", lang: "vi", text: g.example_vi }), g.example_ko ? el("p", { class: "gx-ko ko", text: g.example_ko }) : null].filter(Boolean)) : null].filter(Boolean))));
+    // 연습
+    const tabs = [["blank", "빈칸 채우기"], ["order", "문장 배열"], ["write", "작문"]];
+    let mode = "blank", idx = 0;
+    const box = el("div", { class: "gx-drill", "aria-live": "polite" });
+    const tabRow = el("div", { class: "gx-tabs", role: "tablist", "aria-label": "문법 연습" });
+    const pool = () => mode === "blank" ? list.filter(gxBlankFor) : list.filter(g => g.example_vi);
+    function draw() {
+      tabRow.replaceChildren(...tabs.map(([k, l]) => { const b = el("button", { type: "button", role: "tab", class: "toggle", "aria-selected": String(mode === k), "aria-pressed": String(mode === k), text: l });
+        b.addEventListener("click", () => { mode = k; idx = 0; draw(); }); return b; }));
+      const P = pool(); if (!P.length) { box.replaceChildren(el("p", { class: "muted small", text: "이 연습에 쓸 예문이 없습니다." })); return; }
+      const g = P[idx % P.length];
+      const nav = el("div", { class: "gx-nav" }, [el("span", { class: "muted small", text: (idx % P.length + 1) + " / " + P.length }), (() => { const n = el("button", { type: "button", class: "btn small-btn", text: "다음 문제 →" }); n.addEventListener("click", () => { idx++; draw(); }); return n; })()]);
+      const fb = el("p", { class: "gx-fb", role: "status" });
+      const say = (ok, t) => { fb.className = "gx-fb " + (ok ? "ok" : "no"); fb.textContent = t; };
+      if (mode === "blank") {
+        const b = gxBlankFor(g);
+        const opts = gxShuffle([b.answer].concat(gxShuffle(list.filter(x => x !== g).map(x => (gxBlankFor(x) || {}).answer || gxParts(x.pattern)[0]).filter(x => x && gxNorm(x) !== gxNorm(b.answer))).slice(0, 3)));
+        const blank = el("span", { class: "gx-blank", text: "＿＿＿" });
+        box.replaceChildren(el("p", { class: "gx-q", lang: "vi" }, [document.createTextNode(b.before), blank, document.createTextNode(b.after)]),
+          g.example_ko ? el("p", { class: "gx-ko ko small", text: g.example_ko }) : null,
+          el("div", { class: "gx-opts" }, opts.map(o => { const bt = el("button", { type: "button", class: "btn", lang: "vi", text: o });
+            bt.addEventListener("click", () => { const ok = gxNorm(o) === gxNorm(b.answer); blank.textContent = o; blank.classList.toggle("ok", ok); say(ok, ok ? "정답입니다! 「" + g.pattern + "」 — " + (g.explanation_ko || "") : "다시 생각해 보세요. 힌트: " + (g.explanation_ko || g.pattern)); }); return bt; })),
+          fb, nav);
+      } else if (mode === "order") {
+        const words = String(g.example_vi).trim().split(/\s+/); let picked = [];
+        const bank = el("div", { class: "gx-bank" }), line = el("p", { class: "gx-line", lang: "vi" });
+        const order = gxShuffle(words.map((w, i) => ({ w, i })));
+        if (words.length > 1 && order.every((x, k) => x.i === k)) order.push(order.shift());
+        const redraw = () => {
+          line.replaceChildren(...(picked.length ? picked.map(x => { const c = el("button", { type: "button", class: "gx-chip on", lang: "vi", text: x.w }); c.addEventListener("click", () => { picked = picked.filter(y => y !== x); redraw(); }); return c; }) : [el("span", { class: "muted small", text: "아래 낱말을 순서대로 누르세요" })]));
+          bank.replaceChildren(...order.filter(x => !picked.includes(x)).map(x => { const c = el("button", { type: "button", class: "gx-chip", lang: "vi", text: x.w }); c.addEventListener("click", () => { picked.push(x); redraw(); }); return c; }));
+        };
+        redraw();
+        const chk = el("button", { type: "button", class: "btn primary", text: "확인" }), rst = el("button", { type: "button", class: "btn", text: "다시" });
+        chk.addEventListener("click", () => { const ok = gxNorm(picked.map(x => x.w).join(" ")) === gxNorm(g.example_vi); say(ok, ok ? "정답입니다! " + (g.example_ko || "") : "순서가 다릅니다. 핵심 표현 「" + g.pattern + "」의 자리를 생각해 보세요."); });
+        rst.addEventListener("click", () => { picked = []; fb.textContent = ""; redraw(); });
+        box.replaceChildren(g.example_ko ? el("p", { class: "gx-ko ko", text: "뜻: " + g.example_ko }) : null, line, bank, el("div", { class: "row-actions" }, [chk, rst]), fb, nav);
+      } else {
+        const ta = el("textarea", { class: "gx-write", lang: "vi", rows: "2", placeholder: "베트남어로 써 보세요", "aria-label": "작문" });
+        const chk = el("button", { type: "button", class: "btn primary", text: "확인" }), ans = el("button", { type: "button", class: "btn", text: "예시 답안 보기" });
+        const model = el("p", { class: "gx-model", lang: "vi", hidden: true, text: "예시 답안: " + g.example_vi });
+        chk.addEventListener("click", () => { const t = gxNorm(ta.value); if (!t) { say(false, "먼저 문장을 써 보세요."); return; }
+          const hit = gxParts(g.pattern).some(p => t.includes(gxNorm(p)));
+          say(hit, hit ? "핵심 표현 「" + g.pattern + "」을(를) 넣어 썼습니다. 예시 답안과 비교해 보세요." : "핵심 표현 「" + g.pattern + "」을(를) 넣어 다시 써 보세요."); });
+        ans.addEventListener("click", () => { model.hidden = !model.hidden; });
+        box.replaceChildren(el("p", { class: "gx-q" }, [el("span", { class: "gx-k", text: "다음 뜻을 「" + g.pattern + "」을(를) 써서" }), el("span", { text: " " + (g.example_ko || "") })]), ta, el("div", { class: "row-actions" }, [chk, ans]), fb, model, nav);
+      }
+    }
+    draw();
+    return el("section", { class: "card grammar-box" + (cls ? " " + cls : ""), "aria-label": "핵심 문법과 표현" }, [
+      el("div", { class: "gx-head" }, [el("h3", { text: "핵심 문법과 표현" }), st.level ? el("span", { class: "sv-badge lv lv-" + ({ "초급": 1, "중급": 2, "고급": 3 }[st.level] || 0), text: st.level }) : null, koToggleBtn()].filter(Boolean)),
+      items, el("h4", { class: "gx-h4", text: "문법 연습" }), tabRow, box,
+      el("p", { class: "muted small", text: "예문은 교육용으로 만든 문장입니다. 연습 결과는 저장되지 않습니다." })]);
+  }
+
   /* ----- 33단계: 곡 데이터 파일(JSON) — { schema_version, songs:[{ week, title, artist, source_language, lyrics:[{line, vi|en, ko}], notes:[…] }] } ----- */
   const SD_LANG_TAG = { en: "English Version" };
   const sdKeyPart = x => VocabEngine.toneless(String(x || "").toLowerCase().normalize("NFC")).replace(/[^a-z0-9]+/g, " ").trim();
@@ -9032,10 +9159,12 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       let title = String(x.title || "").normalize("NFC").trim();
       if (lang !== "vi" && SD_LANG_TAG[lang] && !title.toLowerCase().includes(SD_LANG_TAG[lang].toLowerCase())) title += " (" + SD_LANG_TAG[lang] + ")";
       const notes = (Array.isArray(x.notes) ? x.notes : []).map(n => ({ expression: String(n.expression || "").normalize("NFC"), meaning_ko: String(n.meaning_ko || ""), explanation: String(n.explanation || "") }));
-      const study = { schema: Number(json && json.schema_version) || 1, lang, culture_topic: x.culture_topic || null, notes, version_note: x.version_note || null,
+      const grammar = (Array.isArray(x.grammar) ? x.grammar : []).map(g => ({ pattern: String(g.pattern || "").normalize("NFC"), explanation_ko: String(g.explanation_ko || ""), example_vi: String(g.example_vi || "").normalize("NFC"), example_ko: String(g.example_ko || "") })).filter(g => g.pattern);
+      const study = { schema: Number(json && json.schema_version) || 1, lang, culture_topic: x.culture_topic || null, notes, version_note: x.version_note || (typeof x.notes === "string" ? x.notes : null),
+        level: x.level || null, status: x.status || null, grammar,
         metadata_status: x.metadata_status || null, source: x.source || (json && json.source) || null, artist_note: artistNote, week: Number(x.week) || null };
       if (x.version_alert) study.version_alert = String(x.version_alert);
-      return { i, week: Number(x.week) || null, title, artist, lang, lines, study, key: songDataKey(title, artist) };
+      return { i, week: Number(x.week) || null, title, artist, lang, lines, study, key: songDataKey(title, artist), tkey: sdKeyPart(title) };
     });
   }
   // 곡 추가 화면의 카드: 파일을 읽어 미리보기 → 새 곡만 만들고(중복 방지) 주차에 연결
@@ -9052,7 +9181,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     let items = [];
     function existing(it) {
       const all = Repo.getSongs().concat(Repo.getDeletedSongs ? Repo.getDeletedSongs() : []);
-      return all.find(s => songDataKey(s.title, s.artist) === it.key) || null;
+      return all.find(s => songDataKey(s.title, s.artist) === it.key) || all.find(s => sdKeyPart(s.title) === it.tkey && sdKeyPart(sdMainArtist(s.artist)).split(" ")[0] === sdKeyPart(sdMainArtist(it.artist)).split(" ")[0]) || null;
     }
     function draw() {
       const seen = new Set();
@@ -9065,7 +9194,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
           el("td", { text: it.week ? String(it.week) : "—" }), el("td", { lang: "vi", text: it.title }), el("td", { lang: "vi", text: it.artist }),
           el("td", { text: it.lines.length + "줄 · 번역 " + it.lines.filter(l => l.ko).length }), el("td", { text: it.study.notes.length + "개" }),
           el("td", { text: LANG_NAME[it.lang] || it.lang }),
-          el("td", { text: it.dupInFile ? "파일 안에서 중복 — 건너뜀" : it.exist ? (it.exist.deletedAt ? "삭제한 곡에 있음(#" + it.exist.id + ") — 새로 만들지 않음" : "이미 있음(#" + it.exist.id + ") — 주차 연결만") : "새 곡" })])))])]));
+          el("td", { text: it.dupInFile ? "파일 안에서 중복 — 건너뜀" : it.exist ? (it.exist.deletedAt ? "삭제한 곡 #" + it.exist.id + " 되살려 사용" : "이미 있는 #" + it.exist.id + " 사용") + ((it.exist.lineCount || 0) ? " (가사 유지)" : " (가사 채움)") : "새 곡" })])))])]));
     }
     file.addEventListener("change", async () => {
       items = []; prev.replaceChildren(); msg.textContent = "";
@@ -9086,13 +9215,17 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         let song = it.exist && !it.exist.deletedAt ? it.exist : null, note = "";
         try {
           if (it.dupInFile) { report.push([it, "파일 안 중복 — 건너뜀"]); continue; }
-          if (it.exist && it.exist.deletedAt) { report.push([it, "삭제한 곡에 있음 — 곡 편집에서 되살리세요"]); continue; }
+          if (it.exist && it.exist.deletedAt) { await Repo.untrashSong(it.exist.id); await Repo.initUser(); song = Repo.getSong(it.exist.id); note = "삭제한 곡 #" + it.exist.id + " 되살림"; }
+          if (song && !(song.lineCount || Repo.getLyrics(song.id).length) && it.lines.length) {
+            await Repo.importLyrics(song.id, it.lines.map((l, k) => ({ vi: l.text, ko: l.ko, verse: 1 })));
+            note += (note ? " · " : "") + "가사 " + it.lines.length + "줄 채움";
+          }
           if (!song) {
             const rows = it.lines.map((l, k) => ({ lineNumber: k + 1, verse: 1, vietnamese: l.text, korean: l.ko, translationStatus: l.ko ? "검수 완료" : null }));
             song = await Repo.addSong({ title: it.title, artist: it.artist, chartRank: null, releaseDate: null, videoUrl: null }, rows, { visibility: vis, classId: vis === "class" ? cid : null });
             note = "새 곡 #" + song.id + " (" + rows.length + "줄)";
-          } else note = "이미 있는 #" + song.id + " 사용";
-          if (!songStudy(song) || !it.exist) { try { await Repo.updateSong(song.id, { study: it.study }); } catch (e) { note += " · 주석 저장 안 됨(서버의 study 칸 권한 확인 필요)"; } }
+          } else note = note || "이미 있는 #" + song.id + " 사용";
+          if (!songStudy(song) || !it.exist || it.exist.deletedAt || !(it.exist.lineCount || 0)) { try { await Repo.updateSong(song.id, { study: it.study }); } catch (e) { note += " · 주석 저장 안 됨(서버의 study 칸 권한 확인 필요)"; } }
           if (it.lang !== "vi" && !it.exist) { for (const l of Repo.getLyrics(song.id)) { try { await Server.setExcluded(l.lineId, true); } catch (e) {} } note += " · 어휘 계산 제외(" + (LANG_NAME[it.lang] || it.lang) + ")"; }
           if (cid && it.week && it.week >= 1 && it.week <= maxW) {
             const w = weeks.find(x => x.week_no === it.week);
@@ -9109,7 +9242,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       file.value = ""; items = [];
     });
     return el("section", { class: "card sd-card" }, [el("h3", { text: "데이터 파일로 곡 추가 (JSON)" }),
-      el("p", { class: "small muted", text: "원문 가사 · 한국어 번역 · 문화 · 언어 주석이 든 JSON(예: VPop_15_songs.json)을 넣으면 곡을 만들고 주차에 연결합니다. 이미 있는 곡(곡명 · 가수가 같은 곡)은 새로 만들지 않습니다. 베트남어가 아닌 버전(source_language)은 제목에 버전을 붙여 따로 관리합니다. 줄별 시간은 만들지 않으니 곡 화면에서 싱크를 맞추세요." }),
+      el("p", { class: "small muted", text: "원문 가사 · 한국어 번역 · 문화 · 언어 주석 · 문법과 표현이 든 JSON(예: VPop_15_songs.json, VPop_grammar_songs.json)을 넣으면 곡을 만들고 주차에 연결합니다. 이미 있는 곡(곡명 · 가수가 같은 곡)은 새로 만들지 않고, 지운 곡이면 되살리고 가사가 비어 있으면 채웁니다. 베트남어가 아닌 버전(source_language)은 제목에 버전을 붙여 따로 관리합니다. 줄별 시간은 만들지 않으니 곡 화면에서 싱크를 맞추세요." }),
       el("div", { class: "sd-grid" }, [el("label", { for: "sd-file", text: "데이터 파일" }), file, el("label", { for: "sd-course", text: "연결할 교과목" }), cSel, el("label", { for: "sd-vis", text: "공개 범위" }), vSel]),
       el("label", { class: "sd-over" }, [over, el("span", { text: " 이미 곡이 있는 주차도 이 파일의 곡으로 바꾸기" })]),
       msg, prev, el("div", { class: "row-actions" }, [go])]);
@@ -9796,7 +9929,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       fill(box, ...Array.from({ length: c.weeks_count || 15 }, (_, i) => {
         const n = i + 1, r = by.get(n) || {}, s = r.song_id ? Repo.getSong(r.song_id) : null;
         return el("article", { class: "card cw-card" + (r.published ? " is-pub" : "") }, [
-          el("div", { class: "st-head" }, [el("span", { class: "st-n", text: String(n) }), el("span", { class: "st-t" }, [el("span", { class: "wk-no", text: n + "주차" }), el("span", { class: "cw-state " + (r.published ? "on" : "off"), text: r.published ? "게시됨" : "비공개" })]), stepIco(n)]),
+          el("div", { class: "st-head" }, [el("span", { class: "st-n", text: String(n) }), el("span", { class: "st-t" }, [el("span", { class: "wk-no", text: n + "주차" }), el("span", { class: "cw-state " + (r.published ? "on" : "off"), text: r.published ? "게시됨" : "비공개" }), s && songStudy(s) && songStudy(s).level ? el("span", { class: "sv-badge lv lv-" + ({ "초급": 1, "중급": 2, "고급": 3 }[songStudy(s).level] || 0), text: songStudy(s).level }) : null].filter(Boolean)), stepIco(n)]),
           el("a", { class: "cw-cover", href: "#/course/" + cid + "/week/" + n, "aria-label": n + "주차 편집" }, [s ? thumbNode(s, "cw-thumb") : el("span", { class: "cw-thumb cw-nothumb", "aria-hidden": "true", text: "♪" })]),
           el("p", { class: "cw-title", text: r.title || "(강의 제목 없음)" }),
           weekSongBlock(n, r),
@@ -9981,6 +10114,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       if (s) { const ol = el("ol", { class: "lec-lyrics" + (koHidden ? " ko-hidden" : "") }, lyr.map(l => el("li", null, [el("span", { class: "vi", lang: lyricLang(s), text: l.vietnamese }), el("span", { class: "ko", text: l.korean || "" })])));
         nodes.push(sec("가사와 한국어 번역", lyr.length ? [songVersionBadges(s), el("div", { class: "row-actions" }, [koToggleBtn(h => ol.classList.toggle("ko-hidden", h))]), ol].filter(Boolean)
           : [el("p", { class: "muted", text: "이 곡은 아직 가사가 준비되지 않았습니다." })]));
+        const gs = grammarSection(s, "lec-sec"); if (gs) nodes.push(gs);
         const sn = studyNotesSection(s, "lec-sec"); if (sn) nodes.push(sn); }
       if (r.vocab) nodes.push(sec("핵심 어휘와 표현", [el("ul", { class: "lec-vocab" }, lines(r.vocab).map(x => { const k = x.split(/\s+[-–—:]\s+/); return el("li", null, [el("b", { lang: "vi", text: k[0] }), k[1] ? el("span", { text: k.slice(1).join(" - ") }) : null].filter(Boolean)); }))]));
       if (r.pron_notes) nodes.push(sec("성조 및 발음", [el("p", { class: "lec-text", text: r.pron_notes })]));
@@ -12257,6 +12391,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       el("div", { class: "row-actions" }, [starBtn, toneBtn].concat(Repo.canEdit(id) ? [editBtn, syncBtn, lrcBtn, trBtn, lyricEditBtn, songDeleteButton(id)] : [])),
       lineStatus,
       lyricsBox,
+      grammarSection(song),
       studyNotesSection(song)
     ].filter(Boolean);
     // 오른쪽: 지금 이 줄 + 이 곡 학습 포인트(핵심 단어가 처음 나오는 줄, 누르면 그 줄부터)
