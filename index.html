@@ -4991,6 +4991,31 @@
   html body:not(.anon):not(.v2x) main#view#view#view#view#view .as-export { margin: 6px 0 10px !important; padding: 12px 16px; border-radius: 18px; background: #FFFFFF; gap: 10px !important; flex-wrap: wrap;
     box-shadow: 3px 4px 10px rgba(200,204,197,.6), -3px -3px 8px rgba(247,249,247,.9); }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view .as-export .as-exp-t { font-weight: 800; color: #2F3744; margin-right: 4px; }
+
+  /* 40단계: 곡 편집 — 테두리 없앰 · 엑셀 아이콘 · 포함된 수업 · 주차별 수업 편집 */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .as-export { box-shadow: none !important; border: 0 !important; background: transparent !important; padding: 4px 0 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .as-export .btn.as-xls { display: inline-flex !important; align-items: center; gap: 8px; box-shadow: none !important; border: 0 !important; background: #EEF7F1 !important; color: #185C37 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .as-export .btn.as-xls:hover { background: #DDF0E4 !important; }
+  .xls-ico { display: inline-flex; line-height: 0; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view details.lf-bulk { box-shadow: none !important; border: 0 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .edit-bar.as-selbar { box-shadow: none !important; border: 0 !important; }
+  .as-use { display: flex; flex-wrap: wrap; gap: 4px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view a.as-use-chip { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #EEF3FC; color: #2F55A4 !important; font-size: 12.5px; font-weight: 700; white-space: nowrap; text-decoration: none !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view a.as-use-chip:hover { background: #DCE7FA; }
+  .as-use-none { color: #A0A6AF; font-size: 12.5px; }
+  .wb-card { margin-top: 26px; }
+  .wb-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .wb-head h3 { margin: 0; }
+  .wb-head select { margin-left: auto; max-width: 100%; }
+  .wb-table td { vertical-align: middle; }
+  .wb-table .wb-n { white-space: nowrap; }
+  .wb-table .wb-title { max-width: 260px; }
+  .wb-table .wb-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .wb-table .wb-move { font-size: .88rem; padding: 4px 8px; width: auto; }
+  .wb-form { display: grid; gap: 6px; padding: 10px 4px; }
+  .wb-form label { font-weight: 700; font-size: .9rem; margin-top: 6px; }
+  .wb-form textarea, .wb-form input[type=text] { width: 100%; box-sizing: border-box; }
+  .wb-form .row-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -5555,6 +5580,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       courseWeeks: (cid) => run(c => c.from("class_weeks").select("*").eq("class_id", cid).order("week_no")).then(r => {   // 35단계: 주차별 대표 곡을 기억(강의자료 만들기가 연결된 곡을 쓰도록)
         const m = (window.__nbvWeekSongs = window.__nbvWeekSongs || {}); m[cid] = {}; (r || []).forEach(w => { if (w.song_id) m[cid][w.week_no] = w.song_id; }); return r; }),
       courseWeek: (cid, n) => run(c => c.from("class_weeks").select("*").eq("class_id", cid).eq("week_no", n)),
+      songUse: () => run(c => c.from("class_weeks").select("class_id,week_no,song_id").not("song_id", "is", null)),   // 40단계: 곡이 들어 있는 수업 · 주차
       saveCourseWeek: (row) => run(c => c.from("class_weeks").upsert(row).select("week_no")),
       saveCourseWeeks: (rows) => run(c => c.from("class_weeks").upsert(rows).select("week_no")),
       myLectures: () => run(c => c.from("class_weeks").select("class_id,week_no,song_id,title,published").eq("published", true).order("week_no")),
@@ -9362,7 +9388,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const today = new Date().toISOString().slice(0, 10);
     const lines = x => x.status === "ready" ? (x.lineCount || Repo.getLyrics(x.id).length) : 0;
     const csvCell = v => { v = v == null ? "" : String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-    const b1 = el("button", { type: "button", class: "btn", text: "⬇ 전체 곡 목록 (엑셀)" });
+    const b1 = el("button", { type: "button", class: "btn as-xls" }, [(() => { const i = el("span", { class: "xls-ico", "aria-hidden": "true" }); i.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20"><rect x="7" y="3" width="14" height="18" rx="2" fill="#21A366"/><rect x="7" y="3" width="14" height="6" fill="#33C481" rx="2"/><rect x="7" y="15" width="14" height="6" rx="2" fill="#185C37"/><rect x="2" y="6.5" width="11" height="11" rx="2" fill="#107C41"/><path d="M4.7 9.2h1.8l1 1.7 1-1.7h1.8L8.5 12l1.8 2.8H8.5l-1-1.7-1 1.7H4.7L6.5 12z" fill="#fff"/></svg>'; return i; })(), el("span", { text: "전체 곡 목록 (엑셀)" })]);
     const note = el("span", { class: "small muted" });
     b1.addEventListener("click", () => {
       const rows = [["번호", "곡명", "가수", "유튜브 주소", "가사 줄 수", "상태"]].concat(liveAll().map(x => {
@@ -9371,6 +9397,157 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       note.textContent = "전체 " + (rows.length - 1) + "곡 목록을 내려받았습니다.";
     });
     return el("div", { class: "add-row as-export" }, [el("span", { class: "as-exp-t", text: "내보내기" }), b1, note]);
+  }
+  /* ----- 40단계: 곡 편집 화면의 '주차별 수업 편집' — 주차 옮기기(맞바꾸기) · 비우기 · 노래 바꾸기 · 내용 바로 넣기 -----
+   *  저장하면 class_weeks에 바로 들어가 주차별 수업(강의 페이지 · 발표)에 곧바로 반영된다 */
+  const WEEK_FIELDS = ["song_id", "title", "goals", "song_intro", "vocab", "pron_notes", "summary", "published", "slides", "auto_sec",
+    "quiz_published", "quiz_retake", "quiz_due", "rec_enabled", "rec_guide", "rec_from", "rec_to", "rec_due", "rec_max_sec"];
+  const WEEK_EMPTY = { song_id: null, title: null, goals: null, song_intro: null, vocab: null, pron_notes: null, summary: null, published: false, slides: null, auto_sec: 20,
+    quiz_published: false, quiz_retake: true, quiz_due: null, rec_enabled: false, rec_guide: null, rec_from: null, rec_to: null, rec_due: null, rec_max_sec: 120 };
+  function weekCopy(cid, n, src) {
+    const row = { class_id: cid, week_no: n, updated_at: new Date().toISOString() };
+    WEEK_FIELDS.forEach(k => { row[k] = src && src[k] !== undefined ? src[k] : WEEK_EMPTY[k]; });
+    return row;
+  }
+  function courseShort(c) { return ((c && c.name) || "").replace(/^노래로\s*배우는\s*베트남(어)?\s*/, "").trim() || (c && c.name) || "수업"; }
+  // 곡 id → 들어 있는 수업 · 주차 목록
+  let songUseMap = null;
+  async function loadSongUse() {
+    const rows = await Server.songUse();
+    const m = new Map();
+    (rows || []).forEach(r => { if (!m.has(r.song_id)) m.set(r.song_id, []); m.get(r.song_id).push({ cid: r.class_id, n: r.week_no }); });
+    m.forEach(v => v.sort((a, b) => a.n - b.n)); songUseMap = m; return m;
+  }
+  function songUseCell(s) {
+    if (!songUseMap) return el("span", { class: "muted small", text: "…" });
+    const list = (songUseMap.get(s.id) || []).map(u => ({ u, c: Repo.getClasses().find(x => x.id === u.cid) })).filter(x => x.c && !x.c.archived);
+    if (!list.length) return el("span", { class: "as-use-none", text: "없음" });
+    return el("span", { class: "as-use" }, list.map(({ u, c }) => el("a", { class: "as-use-chip", href: "#/course/" + c.id + "/week/" + u.n, title: c.name + " " + u.n + "주차 편집", text: courseShort(c) + " " + u.n + "주" })));
+  }
+  function weekBoard(onChange) {
+    const classes = Repo.getClasses().filter(c => !c.archived && canManageCourse(c.id));
+    const sec = el("section", { class: "card wb-card", id: "week-board" });
+    if (!classes.length) { fill(sec, el("h3", { text: "주차별 수업 편집" }), el("p", { class: "muted", text: "편집할 수 있는 수업이 없습니다." })); return sec; }
+    let cid = (Course.get() && classes.some(c => c.id === Course.get())) ? Course.get() : classes[0].id;
+    const sel = el("select", { "aria-label": "편집할 수업" }, classes.map(c => el("option", { value: c.id, text: c.name, selected: c.id === cid })));
+    sel.addEventListener("change", () => { cid = sel.value; draw(); });
+    const msg = el("p", { class: "small wb-msg", role: "status" });
+    const tbody = el("tbody");
+    fill(sec, el("div", { class: "wb-head" }, [el("h3", { text: "주차별 수업 편집" }), sel]),
+      el("p", { class: "small muted", text: "주차끼리 옮기거나(맞바꾸기), 노래를 바꾸거나, 주차를 비우고 새 노래를 넣을 수 있습니다. [내용 넣기]에 적어 저장하면 그 주차 수업 화면에 바로 반영됩니다." }),
+      msg, el("div", { class: "tbl-wrap" }, [el("table", { class: "qz-table wb-table" }, [el("thead", null, [el("tr", null, ["주차", "노래", "강의 제목", "상태", ""].map(h => el("th", { text: h })))]), tbody])]));
+    let rows = new Map(), qsum = new Map();
+    const say = t => { msg.textContent = t; };
+    async function swapWeeks(c, a, b) {
+      const A = rows.get(a), B = rows.get(b);
+      const qa = qsum.get(a), qb = qsum.get(b);
+      const subA = qa ? qa.submitted || 0 : 0, subB = qb ? qb.submitted || 0 : 0;
+      await Server.saveCourseWeeks([weekCopy(cid, a, B), weekCopy(cid, b, A)]);
+      let note = "";
+      if ((qa && qa.questions) || (qb && qb.questions)) {
+        if (subA || subB) note = " (퀴즈는 이미 제출한 학생이 있어 주차에 그대로 두었습니다)";
+        else {
+          const [la, lb] = await Promise.all([Server.quizAdmin(cid, a), Server.quizAdmin(cid, b)]);
+          const re = l => (l || []).map(q => Object.assign({}, q, { id: newId() }));
+          await Server.quizSave(cid, a, re(lb)); await Server.quizSave(cid, b, re(la));
+          note = " 퀴즈도 함께 옮겼습니다.";
+        }
+      }
+      return note;
+    }
+    function contentForm(n, r, tr) {
+      const c = classes.find(x => x.id === cid);
+      const f = (label, key, max, rowsN, ph) => { const t = el("textarea", { rows: String(rowsN || 3), maxlength: String(max), placeholder: ph || "", "aria-label": n + "주차 " + label }); t.value = r[key] || ""; return { key, t, label }; };
+      const title = el("input", { type: "text", maxlength: "120", value: r.title || "", placeholder: "강의 제목", "aria-label": n + "주차 강의 제목" });
+      const fs = [f("학습 목표", "goals", 2000, 3, "한 줄에 하나씩"), f("가수 및 곡 소개", "song_intro", 3000, 3), f("핵심 어휘와 표현", "vocab", 4000, 5, "한 줄에 하나씩: nhớ - 그리워하다"),
+        f("성조 및 발음 설명", "pron_notes", 4000, 4), f("학습 정리", "summary", 3000, 3)];
+      const pub = el("input", { type: "checkbox" }); pub.checked = !!r.published;
+      const fmsg = el("span", { class: "small", role: "status" });
+      let L = null;
+      const auto = el("button", { type: "button", class: "small-btn", text: "♪ 이 노래로 채우기" });
+      auto.addEventListener("click", () => {
+        const song = r.song_id ? Repo.getSong(r.song_id) : null;
+        L = buildLessonFor(c, n, song);
+        if (!L) { fmsg.textContent = "먼저 노래를 넣어 주세요."; return; }
+        if ((title.value.trim() || fs.some(x => x.t.value.trim())) && !window.confirm(n + "주차 내용을 이 노래로 새로 채울까요? 지금 적힌 내용은 바뀝니다(저장 전까지는 반영되지 않음).")) { L = null; return; }
+        title.value = L.title || ""; fs.forEach(x => { x.t.value = L[x.key] || ""; });
+        fmsg.textContent = "채웠습니다. 확인한 뒤 [저장]을 누르세요.";
+      });
+      const save = el("button", { type: "button", class: "primary small-btn", text: "저장" }), close = el("button", { type: "button", class: "small-btn", text: "닫기" });
+      close.addEventListener("click", () => { tr.nextSibling && tr.nextSibling.classList.contains("wb-form-tr") && tr.nextSibling.remove(); });
+      save.addEventListener("click", async () => {
+        const row = { class_id: cid, week_no: n, title: title.value.trim() || null, published: pub.checked, updated_at: new Date().toISOString() };
+        fs.forEach(x => { row[x.key] = x.t.value.trim() || null; });
+        if (L && L.slides && L.slides.length) row.slides = L.slides.slice(0, 40);
+        if (L && !r.song_id && L.song_id) row.song_id = L.song_id;
+        save.disabled = true; fmsg.textContent = "저장하는 중…";
+        try {
+          await Server.saveCourseWeek(row);
+          let note = "";
+          if (L) { try { const q = await saveLessonQuiz(cid, n, L); if (q > 0) note = " 퀴즈 초안 " + q + "문항도 넣었습니다(비공개)."; } catch (e) {} }
+          say(n + "주차 내용을 저장했습니다." + (row.published ? " 수강생에게 게시되었습니다." : " (비공개)") + note); await draw(); onChange && onChange();
+        } catch (e) { save.disabled = false; fmsg.textContent = "저장하지 못했습니다: " + (e.message || e); }
+      });
+      return el("tr", { class: "wb-form-tr" }, [el("td", { colspan: "5" }, [el("div", { class: "wb-form" }, [
+        el("label", { text: "강의 제목" }), title,
+        ...fs.flatMap(x => [el("label", { text: x.label }), x.t]),
+        el("label", { class: "check" }, [pub, el("span", { text: " 게시 — 수강생에게 이 주차 수업을 보여 줍니다" })]),
+        el("div", { class: "row-actions" }, [save, auto, close, el("a", { class: "btn small-btn", href: "#/course/" + cid + "/week/" + n, text: "자세히 편집(슬라이드 · 퀴즈)" }), fmsg])])])]);
+    }
+    function weekRow(c, n) {
+      const r = rows.get(n) || {}, s = r.song_id ? Repo.getSong(r.song_id) : null, q = qsum.get(n);
+      const tr = el("tr", { class: r.published ? "is-pub" : "" });
+      const btn = (t, fn, cls) => { const b = el("button", { type: "button", class: "small-btn" + (cls ? " " + cls : ""), text: t, "aria-label": n + "주차 " + t }); b.addEventListener("click", fn); return b; };
+      const pickSong = () => openSongPicker({ title: n + "주차 노래 " + (s ? "바꾸기" : "넣기"), hint: weekHint(c, n), have: r.song_id ? [r.song_id] : [], actionText: s ? "이 곡으로" : "넣기",
+        onPick: async (song) => { await saveWeekSongs(cid, n, song.id, []); say(n + "주차에 '" + song.title + "'을(를) 넣었습니다. 내용이 이전 노래 기준이면 [내용 넣기] → [이 노래로 채우기]로 바꿔 주세요."); await draw(); onChange && onChange(); } });
+      const out = async () => {
+        if (!s || !window.confirm(n + "주차에서 '" + s.title + "'을(를) 뺄까요?")) return;
+        try { await saveWeekSongs(cid, n, null, []); say(n + "주차에서 노래를 뺐습니다."); await draw(); onChange && onChange(); } catch (e) { say("빼지 못했습니다: " + e.message); }
+      };
+      const clear = async () => {
+        if (!window.confirm(n + "주차를 비울까요?\n노래 · 강의 제목 · 내용 · 슬라이드가 모두 지워지고 비공개가 됩니다." + (q && q.questions ? (q.submitted ? "\n(퀴즈는 제출한 학생이 있어 남겨 둡니다)" : "\n퀴즈 " + q.questions + "문항도 지웁니다.") : ""))) return;
+        try {
+          await Server.saveCourseWeek(weekCopy(cid, n, null));
+          if (q && q.questions && !q.submitted) await Server.quizSave(cid, n, []);
+          say(n + "주차를 비웠습니다. [노래 넣기]로 새 노래를 넣으세요."); await draw(); onChange && onChange();
+        } catch (e) { say("비우지 못했습니다: " + e.message); }
+      };
+      const total = c.weeks_count || 15;
+      const mv = el("select", { class: "wb-move", "aria-label": n + "주차 옮기기" }, [el("option", { value: "", text: "옮기기…" })].concat(Array.from({ length: total }, (_, i) => i + 1).filter(m => m !== n)
+        .map(m => el("option", { value: String(m), text: "→ " + m + "주차" + (rows.get(m) && (rows.get(m).song_id || rows.get(m).title) ? "와 맞바꾸기" : "로 옮기기") }))));
+      mv.addEventListener("change", async () => {
+        const m = Number(mv.value); if (!m) return;
+        const other = rows.get(m), has = other && (other.song_id || other.title);
+        if (!window.confirm(has ? n + "주차와 " + m + "주차의 수업(노래 · 내용 · 슬라이드 · 게시 상태)을 맞바꿀까요?" : n + "주차 수업을 " + m + "주차로 옮길까요? (" + n + "주차는 비워집니다)")) { mv.value = ""; return; }
+        mv.disabled = true; say("옮기는 중…");
+        try { const note = await swapWeeks(c, n, m); say(has ? n + "주차와 " + m + "주차를 맞바꿨습니다." + note : n + "주차 수업을 " + m + "주차로 옮겼습니다." + note); await draw(); onChange && onChange(); }
+        catch (e) { mv.disabled = false; mv.value = ""; say("옮기지 못했습니다: " + (e.message || e)); }
+      });
+      const form = btn("내용 넣기", () => {
+        const open = tr.nextSibling && tr.nextSibling.classList && tr.nextSibling.classList.contains("wb-form-tr");
+        if (open) { tr.nextSibling.remove(); return; }
+        tr.after(contentForm(n, r, tr));
+      }, "primary");
+      tr.append(
+        el("td", { class: "wb-n" }, [el("b", { text: n + "주" })]),
+        el("td", { class: "wb-song" }, s ? [el("a", { href: "#/song/" + s.id, lang: "vi", text: s.title }), el("span", { class: "muted small", lang: "vi", text: " — " + (s.artist || "") })] : [el("span", { class: "muted", text: "노래 없음" })]),
+        el("td", { class: "wb-title", text: r.title || "—" }),
+        el("td", { class: "wb-state" }, [el("span", { class: "tag" + (r.published ? " ok" : ""), text: r.published ? "게시" : "비공개" }), q && q.questions ? el("span", { class: "small muted", text: " 퀴즈 " + q.questions + "문항" }) : null].filter(Boolean)),
+        el("td", { class: "wb-acts" }, [form, btn(s ? "노래 바꾸기" : "노래 넣기", pickSong), s ? btn("노래 빼기", out) : null, mv, btn("비우기", clear, "danger"),
+          el("a", { class: "btn small-btn", href: "#/lecture/" + cid + "/" + n, text: "미리보기" })].filter(Boolean)));
+      return tr;
+    }
+    async function draw() {
+      const c = classes.find(x => x.id === cid); if (!c) return;
+      tbody.replaceChildren(el("tr", null, [el("td", { colspan: "5", class: "muted", text: "불러오는 중…" })]));
+      try {
+        const [r, qs] = await Promise.all([Server.courseWeeks(cid), Server.quizCourseSummary(cid).catch(() => [])]);
+        rows = new Map((r || []).map(x => [x.week_no, x])); qsum = new Map((qs || []).map(x => [x.week_no, x]));
+      } catch (e) { tbody.replaceChildren(el("tr", null, [el("td", { colspan: "5", class: "bad", text: "불러오지 못했습니다: " + (e.message || e) })])); return; }
+      tbody.replaceChildren(...Array.from({ length: c.weeks_count || 15 }, (_, i) => weekRow(c, i + 1)));
+    }
+    draw();
+    return sec;
   }
   function renderAdminSongs() {
     let q = "", only = "all";
@@ -9427,13 +9604,14 @@ if (typeof module !== "undefined") module.exports = UploadKit;
           const open = tr.nextSibling && tr.nextSibling.classList && tr.nextSibling.classList.contains("lf-tr");
           if (open) { tr.nextSibling.remove(); lf.setAttribute("aria-expanded", "false"); return; }
           lf.setAttribute("aria-expanded", "true");
-          tr.after(el("tr", { class: "lf-tr" }, [el("td", { colspan: "7" }, [lyricsFileBox(s.id, () => { view(); })])]));
+          tr.after(el("tr", { class: "lf-tr" }, [el("td", { colspan: "8" }, [lyricsFileBox(s.id, () => { view(); })])]));
         });
         const vid = youtubeId(s.videoUrl || "");
         tr.replaceChildren(cbCell(), el("td", { class: "num", text: String(noOf(s)) }),
           el("td", null, [el("a", { href: "#/song/" + s.id, lang: "vi", text: s.title })]), el("td", { lang: "vi", text: s.artist || "" }),
           el("td", null, [el("span", { class: "tag" + (s.status === "ready" ? " ok" : ""), text: s.status === "ready" ? "가사 " + (s.lineCount || Repo.getLyrics(s.id).length) + "줄" : "준비 중" })]),
           el("td", null, [vid ? el("a", { class: "as-vid on", href: canonicalVideoUrl(vid), target: "_blank", rel: "noopener", title: "유튜브에서 열기", text: "● 영상 있음" }) : el("span", { class: "as-vid off", text: "없음" })]),
+          el("td", { class: "as-usecell" }, [songUseCell(s)]),
           el("td", { class: "as-act" }, [lf, edit, del]));
       };
       const editMode = () => {
@@ -9449,7 +9627,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
           try { await Repo.updateSong(s.id, { title, artist, videoUrl }); msg.textContent = "'" + title + "' 정보를 고쳤습니다."; view(); }
           catch (e) { save.disabled = false; msg.textContent = "저장하지 못했습니다: " + (e.message || e); }
         });
-        tr.replaceChildren(el("td", { class: "as-ck" }), el("td", { class: "num", text: String(noOf(s)) }), el("td", null, [ti]), el("td", null, [ar]), el("td", { colspan: "2" }, [vu]), el("td", { class: "as-act" }, [save, cancel]));
+        tr.replaceChildren(el("td", { class: "as-ck" }), el("td", { class: "num", text: String(noOf(s)) }), el("td", null, [ti]), el("td", null, [ar]), el("td", { colspan: "3" }, [vu]), el("td", { class: "as-act" }, [save, cancel]));
         ti.focus();
       };
       view(); return tr;
@@ -9463,6 +9641,9 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       shown = list; tbody.replaceChildren(...list.map(row)); refreshPick();
     }
     draw();
+    const refreshUse = () => loadSongUse().then(() => { if (document.body.dataset.route === "admin-songs") draw(); }).catch(() => { songUseMap = new Map(); draw(); });
+    refreshUse();
+    const board = weekBoard(refreshUse);
     // 삭제한 곡은 평소에는 숨겨 두고, [삭제한 곡 보기]를 눌렀을 때만 펼친다
     const delN = Repo.getDeletedSongs().length;
     const delBox = deletedSongsBox(); if (delBox) delBox.hidden = true;
@@ -9470,12 +9651,12 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     if (delBtn) delBtn.addEventListener("click", () => { const open = delBox.hidden; delBox.hidden = !open; delBtn.setAttribute("aria-expanded", String(open)); delBtn.textContent = (open ? "삭제한 곡 숨기기 (" : "삭제한 곡 보기 (") + delN + ")"; if (open) delBox.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
     setView([el("p", { class: "kicker", text: "관리자 설정 · 곡 설정" }), el("h2", { text: "곡 편집" }),
       el("p", { class: "hint", text: "곡명 · 가수 · 영상 주소를 고치고, 가사 파일을 넣고, 맞지 않는 곡을 삭제합니다. 여러 곡은 체크해서 한꺼번에 지울 수 있습니다. 삭제한 곡은 숨겨지고 학생 기록은 남으며, 맨 아래 [삭제한 곡 보기]에서 되살릴 수 있습니다." }),
-      el("div", { class: "add-row as-tools" }, [search, sel, count, el("a", { class: "btn primary", href: "#/add", text: "＋ 곡 추가" })]),
+      el("div", { class: "add-row as-tools" }, [search, sel, count, el("a", { class: "btn primary", href: "#/add", text: "＋ 곡 추가" }), (() => { const j = el("button", { type: "button", class: "btn", text: "주차별 수업 편집 ↓" }); j.addEventListener("click", () => { const b = document.getElementById("week-board"); if (b) b.scrollIntoView({ behavior: "smooth", block: "start" }); }); return j; })()]),
       songExportBar(liveAll, noOf), msg,
       lyricsBulkBox(() => draw()),
       el("div", { class: "edit-bar as-selbar", role: "toolbar", "aria-label": "선택한 곡" }, [selN, selNone, selDel]),
-      el("div", { class: "tbl-wrap" }, [el("table", { class: "qz-table as-table" }, [el("thead", null, [el("tr", null, [el("th", { class: "as-ck" }, [allCb])].concat(["번호", "곡명", "가수", "가사", "영상", ""].map(h => el("th", { text: h }))))]), tbody])]),
-      delBtn ? el("div", { class: "row-actions del-row" }, [delBtn]) : null, delBox], "admin-songs");
+      el("div", { class: "tbl-wrap" }, [el("table", { class: "qz-table as-table" }, [el("thead", null, [el("tr", null, [el("th", { class: "as-ck" }, [allCb])].concat(["번호", "곡명", "가수", "가사", "영상", "포함된 수업", ""].map(h => el("th", { text: h }))))]), tbody])]),
+      delBtn ? el("div", { class: "row-actions del-row" }, [delBtn]) : null, delBox, board], "admin-songs");
     window.scrollTo(0, 0);
   }
   /* ----- 25단계: 노래 한 곡 = 한 주 강의자료 -----
