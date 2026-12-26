@@ -4982,6 +4982,15 @@
   html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-table th.qh-wk small { display: block; max-width: 92px; margin: 2px auto 0; font-size: 10.5px; font-weight: 500; color: #8A919C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-table td.hw-c.part { color: #9A6B1E !important; background: #FBF5E8 !important; font-weight: 700 !important; }
   @media (max-width: 700px) { html body:not(.anon):not(.v2x) main#view#view#view#view#view .hw-g-lbl span { font-size: 10px; } }
+
+  /* ===== 39단계: 곡 편집 — 영상 있음은 빨간 표시 · 내보내기 줄 ===== */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .as-table .as-vid { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; text-decoration: none !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .as-table .as-vid.on { background: #FDE8E8 !important; color: #D12E2E !important; box-shadow: inset 0 0 0 1px #F5B5B5; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .as-table a.as-vid.on:hover { background: #FBD3D3 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .as-table .as-vid.off { background: #F1F2F4 !important; color: #9AA0A8 !important; font-weight: 500; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .as-export { margin: 6px 0 10px !important; padding: 12px 16px; border-radius: 18px; background: #FFFFFF; gap: 10px !important; flex-wrap: wrap;
+    box-shadow: 3px 4px 10px rgba(200,204,197,.6), -3px -3px 8px rgba(247,249,247,.9); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .as-export .as-exp-t { font-weight: 800; color: #2F3744; margin-right: 4px; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -6484,11 +6493,21 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     return box;
   }
 
+  // 곡 번호: 곡 id가 아니라 지금 있는(삭제 안 한) 곡을 id 순서로 1번부터 센 번호 — 곡을 지우면 뒤 번호가 자동으로 당겨진다
+  let _songNoSrc = null, _songNoLen = -1, _songNoDel = "", _songNoMap = new Map();
+  function songNo(s) {
+    const all = Repo.getSongs() || [];
+    const delKey = all.filter(x => x.deletedAt).map(x => x.id).join(",");
+    if (all !== _songNoSrc || all.length !== _songNoLen || delKey !== _songNoDel) {
+      _songNoMap = new Map(all.filter(x => !x.deletedAt).sort((a, b) => a.id - b.id).map((x, i) => [x.id, i + 1]));
+      _songNoSrc = all; _songNoLen = all.length; _songNoDel = delKey;
+    }
+    return _songNoMap.get(s.id) || "";
+  }
   function songItem(s, highlightId) {
-    const rank = s.chartRank !== null && s.chartRank !== undefined ? "차트 " + s.chartRank + "위" : "차트 순위 입력 필요";
     const body = el("span", { class: "body" }, [
       el("span", { class: "title", lang: "vi", text: s.title }), el("br"),
-      el("span", { class: "artist" }, [el("span", { lang: "vi", text: s.artist }), " · " + rank])
+      el("span", { class: "artist" }, [el("span", { lang: "vi", text: s.artist })])
     ]);
     const isNew = highlightId === s.id;
     const loggedIn = !!Server.user();
@@ -6498,10 +6517,10 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       const fav = loggedIn && Progress.isFav(s.id) ? el("span", { class: "fav-mark", "aria-label": "즐겨찾기", text: "♥" }) : null;
       return el("li", { id: "song-" + s.id }, [el("a", { class: "song" + (isNew ? " highlight" : ""), href: loggedIn ? "#/song/" + s.id : "#/login" }, [
         thumbNode(s), body,
-        el("span", { class: "tags" }, [el("span", { class: "num id", text: "#" + s.id }), fav, scope, a ? levelTag(a) : (loggedIn ? null : el("span", { class: "tag", text: "로그인 필요" }))].filter(Boolean))])]);
+        el("span", { class: "tags" }, [el("span", { class: "num id", text: "#" + songNo(s) }), fav, scope, a ? levelTag(a) : (loggedIn ? null : el("span", { class: "tag", text: "로그인 필요" }))].filter(Boolean))])]);
     }
     return el("li", { id: "song-" + s.id }, [el("div", { class: "song disabled" + (isNew ? " highlight" : "") }, [
-      thumbNode(s), body, el("span", { class: "tags" }, [el("span", { class: "num id", text: "#" + s.id }), el("span", { class: "tag", text: "준비 중" }),
+      thumbNode(s), body, el("span", { class: "tags" }, [el("span", { class: "num id", text: "#" + songNo(s) }), el("span", { class: "tag", text: "준비 중" }),
         Server.isAdmin() ? el("a", { class: "btn small-btn fill-btn", href: "#/fill/" + s.id, text: "가사·영상 넣기" }) : null].filter(Boolean))])]);
   }
 
@@ -6565,7 +6584,6 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         el("p", { class: "spaced", lang: "vi", text: s.artist.toUpperCase() })]),
       el("div", { class: "h-badges ibadges" }, [
         infoBadge("level", LEVEL_NAMES[a.level] + " · " + VocabEngine.roundScore(a.score).toFixed(1), "단계 · 어휘 점수"),
-        infoBadge("chart", s.chartRank != null ? s.chartRank + "위" : "순위 없음", "Spotify 차트 순위"),
         infoBadge("speed", speed || "확인 필요", speed ? "분당 음절 · 가사 속도" : "영상 길이 확인 필요"),
         infoBadge("words", KeyWords.forSong(s.id).length + "개", "핵심 단어")]),
       el("div", { class: "h-cta cta-row" }, [go]),
@@ -9332,6 +9350,28 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   }
 
   /* ----- 68단계: 관리자 · 곡 수정 · 삭제(맞지 않는 곡을 지우고 다시 올리기) ----- */
+  /* ----- 39단계: 곡 목록 내보내기 -----
+   *  ① 전체 곡 목록(엑셀에서 열리는 CSV): 번호 · 곡명 · 가수 · 유튜브 주소 · 가사 줄 수 · 상태
+ */
+  function downloadText(name, text, type) {
+    const blob = new Blob([text], { type: type || "text/plain;charset=utf-8" });
+    const a = el("a", { href: URL.createObjectURL(blob), download: name }); document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+  function songExportBar(liveAll, noOf) {
+    const today = new Date().toISOString().slice(0, 10);
+    const lines = x => x.status === "ready" ? (x.lineCount || Repo.getLyrics(x.id).length) : 0;
+    const csvCell = v => { v = v == null ? "" : String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    const b1 = el("button", { type: "button", class: "btn", text: "⬇ 전체 곡 목록 (엑셀)" });
+    const note = el("span", { class: "small muted" });
+    b1.addEventListener("click", () => {
+      const rows = [["번호", "곡명", "가수", "유튜브 주소", "가사 줄 수", "상태"]].concat(liveAll().map(x => {
+        const vid = youtubeId(x.videoUrl || ""); return [noOf(x), x.title, x.artist || "", vid ? canonicalVideoUrl(vid) : "", lines(x), lines(x) ? "가사 있음" : "가사 없음"]; }));
+      downloadText("곡목록_" + today + ".csv", "\ufeff" + rows.map(r => r.map(csvCell).join(",")).join("\r\n"), "text/csv;charset=utf-8");
+      note.textContent = "전체 " + (rows.length - 1) + "곡 목록을 내려받았습니다.";
+    });
+    return el("div", { class: "add-row as-export" }, [el("span", { class: "as-exp-t", text: "내보내기" }), b1, note]);
+  }
   function renderAdminSongs() {
     let q = "", only = "all";
     const search = el("input", { type: "search", placeholder: "곡명 · 가수로 찾기", "aria-label": "곡 찾기" });
@@ -9340,6 +9380,11 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const tbody = el("tbody"), count = el("span", { class: "small muted" });
     search.addEventListener("input", () => { q = search.value.trim().toLowerCase(); draw(); });
     sel.addEventListener("change", () => { only = sel.value; draw(); });
+    // 39단계: 번호는 곡 id가 아니라 지금 있는 곡을 1번부터 차례로 센 것(삭제하면 다시 당겨짐)
+    const liveAll = () => Repo.getSongs().filter(x => !x.deletedAt).sort((a, b) => a.id - b.id);
+    let noMap = new Map(); const renumber = () => { noMap = new Map(liveAll().map((x, i) => [x.id, i + 1])); };
+    const noOf = x => noMap.get(x.id) || songNo(x);
+    renumber();
     const pick = new Set();   // 32단계: 체크해서 한꺼번에 삭제
     const selN = el("span", { class: "as-seln", role: "status", "aria-live": "polite" });
     const selDel = el("button", { type: "button", class: "btn eb-del", text: "선택한 곡 삭제" }), selNone = el("button", { type: "button", class: "btn", text: "선택 해제" });
@@ -9385,10 +9430,10 @@ if (typeof module !== "undefined") module.exports = UploadKit;
           tr.after(el("tr", { class: "lf-tr" }, [el("td", { colspan: "7" }, [lyricsFileBox(s.id, () => { view(); })])]));
         });
         const vid = youtubeId(s.videoUrl || "");
-        tr.replaceChildren(cbCell(), el("td", { class: "num", text: String(s.id) }),
+        tr.replaceChildren(cbCell(), el("td", { class: "num", text: String(noOf(s)) }),
           el("td", null, [el("a", { href: "#/song/" + s.id, lang: "vi", text: s.title })]), el("td", { lang: "vi", text: s.artist || "" }),
           el("td", null, [el("span", { class: "tag" + (s.status === "ready" ? " ok" : ""), text: s.status === "ready" ? "가사 " + (s.lineCount || Repo.getLyrics(s.id).length) + "줄" : "준비 중" })]),
-          el("td", null, [vid ? el("a", { href: canonicalVideoUrl(vid), target: "_blank", rel: "noopener", text: "영상" }) : el("span", { class: "muted", text: "없음" })]),
+          el("td", null, [vid ? el("a", { class: "as-vid on", href: canonicalVideoUrl(vid), target: "_blank", rel: "noopener", title: "유튜브에서 열기", text: "● 영상 있음" }) : el("span", { class: "as-vid off", text: "없음" })]),
           el("td", { class: "as-act" }, [lf, edit, del]));
       };
       const editMode = () => {
@@ -9404,15 +9449,16 @@ if (typeof module !== "undefined") module.exports = UploadKit;
           try { await Repo.updateSong(s.id, { title, artist, videoUrl }); msg.textContent = "'" + title + "' 정보를 고쳤습니다."; view(); }
           catch (e) { save.disabled = false; msg.textContent = "저장하지 못했습니다: " + (e.message || e); }
         });
-        tr.replaceChildren(el("td", { class: "as-ck" }), el("td", { class: "num", text: String(s.id) }), el("td", null, [ti]), el("td", null, [ar]), el("td", { colspan: "2" }, [vu]), el("td", { class: "as-act" }, [save, cancel]));
+        tr.replaceChildren(el("td", { class: "as-ck" }), el("td", { class: "num", text: String(noOf(s)) }), el("td", null, [ti]), el("td", null, [ar]), el("td", { colspan: "2" }, [vu]), el("td", { class: "as-act" }, [save, cancel]));
         ti.focus();
       };
       view(); return tr;
     }
     function draw() {
+      renumber();
       const list = Repo.getSongs().filter(s => !s.deletedAt).filter(s => !q || (s.title + " " + (s.artist || "")).toLowerCase().includes(q))
         .filter(s => only === "all" || (only === "ready" ? s.status === "ready" : only === "empty" ? s.status !== "ready" : !youtubeId(s.videoUrl || "")))
-        .sort((a, b) => b.id - a.id);
+        .sort((a, b) => a.id - b.id);
       count.textContent = list.length + "곡";
       shown = list; tbody.replaceChildren(...list.map(row)); refreshPick();
     }
@@ -9424,7 +9470,8 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     if (delBtn) delBtn.addEventListener("click", () => { const open = delBox.hidden; delBox.hidden = !open; delBtn.setAttribute("aria-expanded", String(open)); delBtn.textContent = (open ? "삭제한 곡 숨기기 (" : "삭제한 곡 보기 (") + delN + ")"; if (open) delBox.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
     setView([el("p", { class: "kicker", text: "관리자 설정 · 곡 설정" }), el("h2", { text: "곡 편집" }),
       el("p", { class: "hint", text: "곡명 · 가수 · 영상 주소를 고치고, 가사 파일을 넣고, 맞지 않는 곡을 삭제합니다. 여러 곡은 체크해서 한꺼번에 지울 수 있습니다. 삭제한 곡은 숨겨지고 학생 기록은 남으며, 맨 아래 [삭제한 곡 보기]에서 되살릴 수 있습니다." }),
-      el("div", { class: "add-row as-tools" }, [search, sel, count, el("a", { class: "btn primary", href: "#/add", text: "＋ 곡 추가" })]), msg,
+      el("div", { class: "add-row as-tools" }, [search, sel, count, el("a", { class: "btn primary", href: "#/add", text: "＋ 곡 추가" })]),
+      songExportBar(liveAll, noOf), msg,
       lyricsBulkBox(() => draw()),
       el("div", { class: "edit-bar as-selbar", role: "toolbar", "aria-label": "선택한 곡" }, [selN, selNone, selDel]),
       el("div", { class: "tbl-wrap" }, [el("table", { class: "qz-table as-table" }, [el("thead", null, [el("tr", null, [el("th", { class: "as-ck" }, [allCb])].concat(["번호", "곡명", "가수", "가사", "영상", ""].map(h => el("th", { text: h }))))]), tbody])]),
@@ -9507,7 +9554,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       : "이 곡은 아직 가사가 없어 핵심 어휘를 만들지 못했습니다. 가사를 올린 뒤 [이 노래로 강의자료 만들기]를 다시 누르세요.";
     const exBody = (arr) => arr.map(w => "## " + w.key + " — " + meaningOf(w) + "\n" + (w.example ? exLine(w.example, w.key) : "")).join("\n");
     const speak = words.slice(0, 4).map(w => "? '" + w.key + "'(" + meaningOf(w) + ")을 넣어 나에 대한 문장 하나를 말해 보세요.").join("\n");
-    const intro = "'" + song.title + "' — " + (song.artist || "") + (song.chartRank ? " · 차트 " + song.chartRank + "위" : "") + (ready ? " · 가사 " + lyr.length + "줄" : "");
+    const intro = "'" + song.title + "' — " + (song.artist || "") + (ready ? " · 가사 " + lyr.length + "줄" : "");
     const slides = [slideK("goals"), slideK("song"), slideK("listen"), slideK("vocab"),
       words.length ? slideC("가사 속 핵심 어휘" + (words.length > 3 ? " ①" : ""), exBody(words.slice(0, 3))) : null,
       words.length > 3 ? slideC("가사 속 핵심 어휘 ②", exBody(words.slice(3, 6))) : null,
@@ -9958,7 +10005,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
           thumbNode(s, "sp-thumb"),
           el("span", { class: "sp-t" }, [el("b", { lang: "vi", text: s.title }), el("span", { class: "muted", lang: "vi", text: s.artist || "" })]),
           el("span", { class: "tag" + (s.status === "ready" ? " ok" : ""), text: s.status === "ready" ? "가사 " + (s.lineCount || Repo.getLyrics(s.id).length) + "줄" : "준비 중" }),
-          s.chartRank ? el("span", { class: "small muted", text: "차트 " + s.chartRank + "위" }) : el("span"), b]);
+          el("span"), b]);
       }));
     }
     q.addEventListener("input", draw); onlyReady.addEventListener("change", draw);
@@ -10224,7 +10271,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       const nodes = [el("div", { class: "lec-hero" }, [s ? thumbNode(s, "lec-thumb") : null, el("div", null, [el("p", { class: "kicker", text: (c ? c.name + " · " : "") + n + "주차" }), el("h2", { text: r.title || n + "주차 강의" })])])];
       if (manage && !r.published) nodes.push(el("p", { class: "notice", role: "status", text: "미리보기 — 비공개 상태라 수강생에게는 아직 보이지 않습니다." }));
       if (r.goals) nodes.push(sec("학습 목표", [el("ul", { class: "lec-list" }, lines(r.goals).map(x => el("li", { text: x })))]));
-      if (s) nodes.push(sec("오늘의 노래", [el("p", { class: "lec-song", lang: "vi", text: s.title }), el("p", { class: "muted", lang: "vi", text: s.artist + (s.chartRank ? " · 차트 " + s.chartRank + "위" : "") }),
+      if (s) nodes.push(sec("오늘의 노래", [el("p", { class: "lec-song", lang: "vi", text: s.title }), el("p", { class: "muted", lang: "vi", text: s.artist }),
         el("div", { class: "row-actions" }, [el("a", { class: "btn primary", href: "#/song/" + s.id, text: "노래 듣고 학습하기 →" }), s.status === "ready" ? el("a", { class: "btn", href: "#/assignments/" + s.id, text: "이 곡 과제" }) : null].filter(Boolean))]));
       // 24단계: 함께 들을 노래
       const extraSongs = weekSongIds(r).slice(1).map(id => Repo.getSong(id)).filter(x => x && !x.deletedAt);
@@ -10393,7 +10440,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       const H = (x) => el("h2", { class: "pz-h", text: x });
       let body;
       if (s.k === "goals") body = [H("오늘의 학습 목표"), lines(r.goals).length ? el("ul", { class: "pz-list" }, lines(r.goals).map(x => el("li", { text: x }))) : el("p", { class: "pz-muted", text: "학습 목표가 아직 없습니다." })];
-      else if (s.k === "song") body = song ? [el("p", { class: "pz-kick", text: "오늘의 노래" }), el("p", { class: "pz-song", lang: "vi", text: song.title }), el("p", { class: "pz-artist", lang: "vi", text: song.artist + (song.chartRank ? " · 차트 " + song.chartRank + "위" : "") }), r.song_intro ? el("p", { class: "pz-text", text: r.song_intro }) : null].filter(Boolean)
+      else if (s.k === "song") body = song ? [el("p", { class: "pz-kick", text: "오늘의 노래" }), el("p", { class: "pz-song", lang: "vi", text: song.title }), el("p", { class: "pz-artist", lang: "vi", text: song.artist }), r.song_intro ? el("p", { class: "pz-text", text: r.song_intro }) : null].filter(Boolean)
         : [H("오늘의 노래"), el("p", { class: "pz-muted", text: "이 주차에는 노래가 정해지지 않았습니다." })];
       else if (s.k === "listen") body = [H("노래 듣기"), vid ? el("p", { class: "pz-muted small", text: "아래 [♪ 재생] 또는 P 키로 재생 · 일시정지합니다. 재생 중에는 자동으로 넘어가지 않습니다." }) : el("p", { class: "pz-muted", text: "이 곡에는 영상이 없습니다." })];
       else if (s.k === "lyrics") body = [H("베트남어 가사"), lyricList(false)];
@@ -11256,7 +11303,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       const pill = (v, label) => { const b = el("button", { type: "button", class: "toggle", "aria-pressed": String(levelFilter === v), text: label });
         b.addEventListener("click", () => { levelFilter = v; listScrollY = window.scrollY; renderList(); }); return b; };
       nodes.push(el("div", { class: "pills", role: "group", "aria-label": "단계 거르기" }, [pill("all", "전체")].concat(LEVEL_NAMES.map((n, i) => pill(i, n)))));
-      nodes.push(el("div", { class: "row-actions", role: "group", "aria-label": "정렬" }, [sortBtn("chart", "차트 순"), sortBtn("level", "단계 순"), favBtn]));
+      nodes.push(el("div", { class: "row-actions", role: "group", "aria-label": "정렬" }, [sortBtn("chart", "기본 순"), sortBtn("level", "단계 순"), favBtn]));
       nodes.push(el("p", { class: "small muted", text: "단계·점수는 " + relativeNote(an.n) + "입니다. 반·개인 곡은 공개 곡 기준에 맞춰 분류합니다." }));
     }
     if (listSort === "chart" || !loggedIn) {
@@ -11487,7 +11534,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       for (const f of Array.from(inp.files || [])) {
         let p = null, err = ""; try { p = parseLyricsFile(await readTextFile(f), f.name); } catch (e) { err = e.message; }
         const song = lfMatchSong(f.name);
-        const sel = el("select", { "aria-label": f.name + " 넣을 곡" }, [el("option", { value: "", text: "— 넣지 않음 —" })].concat(Repo.getSongs().filter(s => !s.deletedAt).map(s => el("option", { value: s.id, text: s.id + ". " + s.title + " — " + (s.artist || ""), selected: song && song.id === s.id }))));
+        const sel = el("select", { "aria-label": f.name + " 넣을 곡" }, [el("option", { value: "", text: "— 넣지 않음 —" })].concat(Repo.getSongs().filter(s => !s.deletedAt).map(s => el("option", { value: s.id, text: songNo(s) + ". " + s.title + " — " + (s.artist || ""), selected: song && song.id === s.id }))));
         const st = el("td", { class: "ut-sm", text: err || (p && p.rows.length ? p.rows.length + "줄 · 한국어 " + p.ko + " · 시간 " + p.timed : "가사 없음") });
         items.push({ f, p, sel, st });
         tbody.appendChild(el("tr", null, [el("td", { text: f.name }), el("td", null, [sel]), st]));
@@ -13052,7 +13099,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       el("label", { for: "f-title", text: "곡명 (필수)" }), f.title,
       el("label", { for: "f-artist", text: "가수 (필수)" }), f.artist,
       el("label", { for: "f-date", text: "발행일" }), f.releaseDate,
-      el("label", { for: "f-rank", text: "차트 순위" }), f.chartRank,
+      el("label", { for: "f-rank", text: "차트 순위", hidden: true }), Object.assign(f.chartRank, { hidden: true }),
       el("label", { for: "f-video", text: "영상 링크 (유튜브)" }), f.videoUrl, videoHint,
       el("h3", { text: "가사 입력 방식" }),
       el("div", { class: "tabs", role: "tablist", "aria-label": "가사 입력 방식" }, [tabSimple, tabExcel]),
@@ -13667,7 +13714,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       const g = Repo.getGlossary();
       const sel = el("select", { id: "g-song", "aria-label": "곡 고르기" }, readySongs.map(s => {
         const n = KeyWords.forSong(s.id).filter(w => !w.meaning).length;
-        return el("option", { value: String(s.id), lang: "vi", selected: s.id === glossSong, text: s.id + ". " + s.title + (n ? " (뜻 필요 " + n + ")" : " (뜻 모두 있음)") });
+        return el("option", { value: String(s.id), lang: "vi", selected: s.id === glossSong, text: songNo(s) + ". " + s.title + (n ? " (뜻 필요 " + n + ")" : " (뜻 모두 있음)") });
       }));
       sel.addEventListener("change", () => { glossSong = Number(sel.value); drawSong(); });
       const kw = KeyWords.forSong(glossSong);
@@ -14716,7 +14763,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       fill(box, el("p", { class: "small muted", text: d.start + " (월) ~ " + d.end + " (일) · 한국 시간" }),
         d.items.length ? el("div", { class: "cards" }, d.items.map(x => el("div", { class: "card" }, [
           el("p", { class: "card-title" }, [el("span", { class: "rank", text: x.rank + "위 " }), el("a", { href: "#/song/" + x.song_id, lang: "vi", text: x.title })]),
-          el("ul", { class: "kv" }, [kv("가수", x.artist), kv("학습 횟수", x.count + "회"), kv("Spotify 차트 순위", x.chart_rank != null ? x.chart_rank + "위" : "-")])])))
+          el("ul", { class: "kv" }, [kv("가수", x.artist), kv("학습 횟수", x.count + "회")])])))
           : el("p", { class: "muted", text: (popularWeeksAgo ? "지난주" : "이번 주") + " 학습 기록이 아직 없습니다." }),
         el("p", { class: "hint", text: "공개 곡만, 상위 10곡. 학습 횟수 = 그 곡을 공부한 '사람 × 날' 수(한 사람이 같은 날 여러 번 해도 1회). 공부 기준은 출석과 같습니다(연습 문제 제출, 녹음 저장, 복습 답). 누가 공부했는지는 보이지 않으며, 화면을 열 때 집계합니다." }));
     }).catch(e => box.replaceChildren(el("p", { class: "bad", text: e.message })));
@@ -15152,7 +15199,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     sel.addEventListener("change", () => { assignClass = sel.value; Course.set(sel.value); renderAssignManage(); });
     const songs = Repo.getSongs().filter(s => s.status === "ready");
     const title = el("input", { type: "text", id: "as-title", maxlength: "80", placeholder: "예: 3주차 – Tìm Em 1절" });
-    const song = el("select", { id: "as-song" }, songs.map(s => el("option", { value: String(s.id), lang: "vi", text: s.id + ". " + s.title })));
+    const song = el("select", { id: "as-song" }, songs.map(s => el("option", { value: String(s.id), lang: "vi", text: songNo(s) + ". " + s.title })));
     const due = el("input", { type: "date", id: "as-due" });
     // 8단계: 과제는 녹음 과제만(연습은 과제가 아니라 학습 현황의 연습 기록으로 확인)
     const msg = el("div", { role: "status" }), listBox = el("div", null, [el("p", { class: "muted", text: "불러오는 중…" })]);
@@ -15883,7 +15930,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       btn.addEventListener("click", () => runTests([s]));
       buttons.push(btn);
       return el("tr", { id: "et-" + s.id }, [
-        el("td", { class: "num", text: String(s.id) }),
+        el("td", { class: "num", text: String(songNo(s)) }),
         el("td", { lang: "vi", text: s.title }),
         el("td", null, [result]),
         el("td", { class: "num" }, [dur ? el("span", { text: dur }) : el("span", { class: "need", text: "영상 길이 확인 필요" })]),
