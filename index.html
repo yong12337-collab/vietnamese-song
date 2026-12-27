@@ -5058,6 +5058,24 @@
   html body:not(.anon):not(.v2x) main#view#view#view#view#view h2 .t-ico .chick, html body:not(.anon):not(.v2x) main#view#view#view#view#view .t-ico .chick { width: 24px !important; height: 24px !important; min-width: 24px !important; }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat-grid .stat { background: transparent !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; backdrop-filter: none !important; padding: 4px 0 !important; }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat-grid .stat::before, html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat-grid .stat::after { display: none !important; }
+
+  /* 43단계: '가사 일괄 등록' 줄을 눌러 펼치는 기능으로 보이게 · 삭제 줄은 분홍 바탕 없이 같은 선상에, 버튼만 색 */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view details.lf-bulk { margin: 22px 0 0 !important; padding: 0 !important; background: transparent !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view details.lf-bulk > summary { list-style: none; display: flex !important; align-items: center; gap: 12px; padding: 12px 0 !important; border-top: 1px solid #E3E7EE; border-bottom: 1px solid #E3E7EE; cursor: pointer; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view details.lf-bulk > summary::-webkit-details-marker { display: none; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view details.lf-bulk > summary::before { content: ""; flex: none; width: 30px; height: 30px; border-radius: 8px; background: #EEF3FC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F62CC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4M7 9l5-5 5 5'/%3E%3Cpath d='M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3'/%3E%3C/svg%3E") center / 17px no-repeat; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view details.lf-bulk > summary .lfb-t { font-weight: 800; font-size: 15px; color: #172033; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view details.lf-bulk > summary .lfb-d { font-size: 13px; color: #7B8494; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view details.lf-bulk > summary::after { content: "펼치기 ▾"; margin-left: auto; flex: none; padding: 6px 14px; border-radius: 999px; background: #3474CF; color: #fff; font-size: 13px; font-weight: 700; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view details.lf-bulk[open] > summary::after { content: "접기 ▴"; background: #E8EDF5; color: #3A4250; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view details.lf-bulk > summary:hover::after { filter: brightness(1.06); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view details.lf-bulk[open] > summary { border-bottom-color: transparent; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .edit-bar.as-selbar { background: transparent !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; padding: 12px 0 !important; margin: 0 !important; border-bottom: 1px solid #E3E7EE !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .edit-bar.as-selbar::before, html body:not(.anon):not(.v2x) main#view#view#view#view#view .edit-bar.as-selbar::after { display: none !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .edit-bar.as-selbar > span, html body:not(.anon):not(.v2x) main#view#view#view#view#view .edit-bar.as-selbar .as-selmsg { color: #3A4250 !important; font-size: 14px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .edit-bar.as-selbar button.eb-del { background: #E5484D !important; color: #fff !important; border: 0 !important; box-shadow: none !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .edit-bar.as-selbar button.eb-del:disabled { background: #F3B7B9 !important; color: #fff !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .edit-bar.as-selbar button:not(.eb-del) { background: #E8EDF5 !important; color: #3A4250 !important; border: 0 !important; box-shadow: none !important; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -11854,7 +11872,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       info.textContent = todo.length + "곡 중 " + ok + "곡에 가사를 넣었습니다.";
       if (onDone) onDone();
     });
-    return el("details", { class: "card lf-bulk" }, [el("summary", { text: "가사 파일 여러 개 한꺼번에 넣기" }),
+    return el("details", { class: "card lf-bulk" }, [el("summary", null, [el("span", { class: "lfb-t", text: "가사 일괄 등록" }), el("span", { class: "lfb-d", text: "가사 파일 · zip을 올려 여러 곡에 한 번에 넣기" })]),
       el("p", { class: "small muted", text: "파일 이름을 '곡명.txt' · '곡명 - 가수.lrc' · '12 곡명.csv'(앞 숫자 = 곡 번호)처럼 지으면 곡을 자동으로 맞춥니다. zip 파일을 그대로 골라도 되고, 여러 곡을 묶은 JSON(all_songs.json)은 곡마다 유튜브 주소로 맞춥니다." }),
       el("div", { class: "lf-row" }, [inp, go]), info,
       el("div", { class: "ut-wrap" }, [el("table", { class: "ut-table" }, [el("thead", null, [el("tr", null, ["파일", "넣을 곡", "내용"].map(h => el("th", { text: h })))]), tbody])])]);
