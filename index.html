@@ -5418,6 +5418,22 @@
     html body.topnav:not(.anon):not(.v2x) > header .tn-left { gap: 10px; }
     html body.topnav:not(.anon):not(.v2x) > header .tn-right { gap: 8px; }
   }
+  /* 52단계: 곡 목록 고르기 칸 */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .pick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 8px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view select.pick-sel.pick-sel { appearance: none; -webkit-appearance: none; width: auto !important; min-width: 0 !important; height: 38px !important; padding: 0 36px 0 16px !important; border-radius: 999px !important; cursor: pointer;
+    font-size: 14px !important; font-weight: 700 !important; color: #2A3344 !important; border: 0 !important; box-shadow: inset 0 0 0 1px rgba(200,210,222,.9), 0 2px 6px rgba(90,110,140,.06) !important;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1.5l5 5 5-5' fill='none' stroke='%236B7A93' stroke-width='1.8' stroke-linecap='round'/></svg>") right 14px center / 11px no-repeat, rgba(255,255,255,.9) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view select.pick-sel.pick-sel:focus { outline: 0; box-shadow: inset 0 0 0 2px #5CB4F0 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view button.pick-fav.pick-fav { height: 38px !important; min-height: 0 !important; padding: 0 16px !important; border-radius: 999px !important; font-size: 14px !important; font-weight: 700 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view button.pick-fav.pick-fav[aria-pressed="true"] { background: #FDECEF !important; color: #E0475F !important; box-shadow: inset 0 0 0 1px #F6B8C4 !important; }
+  /* 52단계: 교과목 동그라미 버튼 */
+  html body.topnav:not(.anon):not(.v2x) > header .tn-cm button.cm-btn.cm-btn.cm-ico { position: relative; display: grid !important; place-items: center !important; width: 40px !important; height: 40px !important; max-width: none !important; padding: 0 !important; border-radius: 50% !important;
+    background: rgba(255,255,255,.75) !important; color: #2A3A58 !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.95), 0 4px 12px rgba(70,100,150,.12) !important; }
+  html body.topnav:not(.anon):not(.v2x) > header .tn-cm button.cm-btn.cm-btn.cm-ico:hover, html body.topnav:not(.anon):not(.v2x) > header .tn-cm button.cm-btn.cm-btn.cm-ico[aria-expanded="true"] { background: #fff !important; color: #1D5FC9 !important; }
+  html body.topnav:not(.anon):not(.v2x) > header .tn-cm .cm-panel { left: auto !important; right: 0 !important; }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-cur { display: grid; gap: 2px; margin: 0 0 6px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(120deg, #DDEEFD, #EEF0FC); }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-cur-l { font-size: 11.5px; font-weight: 800; color: #5B79A8; letter-spacing: .03em; }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-cur b { font-size: 15px; font-weight: 900; color: #1F2A3D; line-height: 1.35; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -11897,8 +11913,14 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       favBtn.addEventListener("click", () => { favOnly = !favOnly; listScrollY = 0; renderList(); });
       const pill = (v, label) => { const b = el("button", { type: "button", class: "toggle", "aria-pressed": String(levelFilter === v), text: label });
         b.addEventListener("click", () => { levelFilter = v; listScrollY = window.scrollY; renderList(); }); return b; };
-      nodes.push(el("div", { class: "pills", role: "group", "aria-label": "단계 거르기" }, [pill("all", "전체")].concat(LEVEL_NAMES.map((n, i) => pill(i, n)))));
-      nodes.push(el("div", { class: "row-actions", role: "group", "aria-label": "정렬" }, [sortBtn("chart", "기본 순"), sortBtn("level", "단계 순"), favBtn]));
+      void pill; void sortBtn;
+      // 52단계: 앱처럼 [단계 ▾] [정렬 ▾] 고르기 칸으로
+      const lvSel = el("select", { class: "pick-sel", "aria-label": "단계 거르기" }, [el("option", { value: "all", text: "전체 단계", selected: levelFilter === "all" })].concat(LEVEL_NAMES.map((n, i) => el("option", { value: String(i), text: n, selected: levelFilter === i }))));
+      lvSel.addEventListener("change", () => { levelFilter = lvSel.value === "all" ? "all" : Number(lvSel.value); listScrollY = 0; renderList(); });
+      const soSel = el("select", { class: "pick-sel", "aria-label": "정렬" }, [["chart", "기본 순"], ["level", "단계 순"]].map(([v, t]) => el("option", { value: v, text: t, selected: listSort === v })));
+      soSel.addEventListener("change", () => { listSort = soSel.value; listScrollY = 0; renderList(); });
+      favBtn.classList.add("pick-fav"); favBtn.textContent = (favOnly ? "♥ " : "♡ ") + "즐겨찾기만";
+      nodes.push(el("div", { class: "pick-row", role: "group", "aria-label": "거르기 · 정렬" }, [lvSel, soSel, favBtn]));
       nodes.push(el("p", { class: "small muted", text: "단계·점수는 " + relativeNote(an.n) + "입니다. 반·개인 곡은 공개 곡 기준에 맞춰 분류합니다." }));
     }
     if (listSort === "chart" || !loggedIn) {
@@ -16849,8 +16871,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     if (on) {
       const left = el("div", { class: "tn-left" }), right = el("div", { class: "tn-right" });
       row.insertBefore(left, row.firstChild); left.appendChild(h1);
-      const cm = buildCourseMenu(); if (cm) left.appendChild(cm);
-      const CENTER = teacherMode() ? { list: "전체 곡", lectures: "수업", assign: "과제" } : { checkin: "출석 체크", list: "전체 곡", weeks: "주차별 수업", assignments: "과제", me: "마이페이지" };
+      const CENTER = teacherMode() ? { dash: "대시보드", list: "전체 곡", lectures: "수업", assign: "과제" } : { checkin: "출석 체크", list: "전체 곡", weeks: "주차별 수업", assignments: "과제", me: "마이페이지" };
       Array.from(nav.children).forEach(ch => {
         const k = ch.dataset ? ch.dataset.nav : "";
         if (k && CENTER[k] && ch.matches("a.big-item")) { const l = ch.querySelector(".bi-label"); if (l) l.textContent = CENTER[k]; ch.classList.remove("tn-off"); }
@@ -16858,6 +16879,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       });
       row.appendChild(right);
       const vt = buildViewToggle(); if (vt) right.appendChild(vt);
+      const cm = buildCourseMenu(); if (cm) right.appendChild(cm);
       const sm = buildSetMenu(); if (sm) right.appendChild(sm);
       right.appendChild(box);
     }
@@ -16889,10 +16911,11 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   function buildCourseMenu() {
     const p = Server.profile(); if (!p || !isActive(p) || Server.noProfile()) return null;
     const cl = Course.list(), cur = Course.cur(), t = teacherMode();
-    const btn = el("button", { type: "button", class: "cm-btn", "aria-expanded": "false", "aria-haspopup": "true", title: cur ? cur.name : "" }, [
-      el("span", { class: "cm-name", text: cur ? cur.name : (cl.length ? "교과목을 고르세요" : (t ? "교과목 만들기" : "교과목 코드 입력")) }), el("span", { class: "cm-car", "aria-hidden": "true", text: "▾" })]);
+    // 52단계: 설정 왼쪽의 동그란 [교과목] 아이콘 버튼 — 누르면 목록
+    const btn = el("button", { type: "button", class: "cm-btn cm-ico", "aria-expanded": "false", "aria-haspopup": "true", "aria-label": "교과목 고르기" + (cur ? " (지금: " + cur.name + ")" : ""), title: cur ? "교과목: " + cur.name : "교과목 고르기" });
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2 2 0 0 0 6 21.5h13v-3.5"/><path d="M9 7h6M9 10.5h4"/></svg>' + (!cur ? '<i class="sm-dot" aria-hidden="true"></i>' : "");
     const pick = id => { closeCourseMenu(); Course.set(id); if (/^#\/(course|lecture|present)\//.test(location.hash) || location.hash === "#/course-pick") location.hash = t ? "#/dash" : "#/checkin"; else { route(); renderNav(); } };
-    const items = [el("p", { class: "cm-head", text: t ? "관리 중인 교과목" : "수강 중인 교과목" })];
+    const items = [cur ? el("div", { class: "cm-cur" }, [el("span", { class: "cm-cur-l", text: "지금 교과목" }), el("b", { text: cur.name })]) : null, el("p", { class: "cm-head", text: t ? "관리 중인 교과목" : "수강 중인 교과목" })].filter(Boolean);
     if (cl.length) cl.forEach(c => { const b = el("button", { type: "button", class: "cm-item" + (cur && c.id === cur.id ? " on" : ""), role: "menuitemradio", "aria-checked": String(!!(cur && c.id === cur.id)) },
       [el("span", { class: "cm-dot", "aria-hidden": "true" }), el("span", { class: "cm-t", text: c.name })]); b.addEventListener("click", () => pick(c.id)); items.push(b); });
     else items.push(el("p", { class: "cm-empty", text: t ? "아직 교과목이 없습니다." : "아직 수강 중인 교과목이 없습니다." }));
@@ -16935,17 +16958,16 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       b.addEventListener("click", () => { closeSetMenu(); viewAsLearner = toLearner; renderNav(); location.hash = toLearner ? "#/checkin" : "#/t"; }); return b; };
     const items = [];
     if (t) {
-      const r = location.hash;
-      const students = [link("#/t", "반 현황"), link("#/t/attendance", "출석 현황"), link("#/t/progress", "학습 현황")];
-      items.push(link("#/dash", "대시보드"), link("#/classes", "교과목 관리"), link("#/glossary", "단어장"));
-      if (Server.isAdmin()) {
-        const songRoute = /^#\/(add|admin\/(songs|sync|lessons))/.test(r);
-        items.push(el("hr"), ...group("관리자 설정" + cnt(navCounts.pending), [
-          head("수강생 관리"), ...students,
-          head("관리"), link("#/admin/users", "학생 승인 · 정보" + cnt(navCounts.pending)),
-          ...group("곡 설정", [link("#/add", "곡 추가"), link("#/admin/songs", "곡 편집"), link("#/admin/sync", "싱크 맞추기"), link("#/admin/lessons", "수업 편집")], songRoute),
-          link("#/admin/lesson-data", "수업 데이터 추가"), link("#/admin/data", "내보내기 · 백업")], /^#\/(t|admin|add)(\/|$)/.test(r)));
-      } else items.push(el("hr"), ...group("수강생 관리", students, /^#\/t(\/|$)/.test(r)));
+      // 52단계: 설정 = 교과목 관리 · 수강생 관리 · 곡 관리 · 내보내기 · 백업
+      const r = location.hash, adm = Server.isAdmin();
+      items.push(link("#/classes", "교과목 관리"));
+      items.push(...group("수강생 관리" + (adm ? cnt(navCounts.pending) : ""), [link("#/t", "반 현황"), link("#/t/attendance", "출석 현황"), link("#/t/progress", "학습 현황"),
+        adm ? link("#/admin/users", "학생 승인 · 정보" + cnt(navCounts.pending)) : null].filter(Boolean), /^#\/(t|admin\/users)(\/|$)/.test(r)));
+      if (adm) {
+        items.push(...group("곡 관리", [link("#/add", "곡 추가"), link("#/admin/songs", "곡 편집"), link("#/admin/sync", "싱크 맞추기"), link("#/admin/lessons", "수업 편집"), link("#/admin/lesson-data", "수업 데이터 추가")],
+          /^#\/(add|admin\/(songs|sync|lessons|lesson-data))/.test(r)));
+        items.push(link("#/admin/data", "내보내기 · 백업"));
+      }
     } else {
       items.push(link("#/classes", "내 교과목"), link("#/review", "오늘의 복습"));
       void swap;
