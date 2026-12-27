@@ -5188,7 +5188,7 @@
   html body:not(.anon):not(.v2x) main#view#view#view#view#view table { border-top: 0 !important; }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view table thead th { background: rgba(238,243,250,.9) !important; }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view :is(button, .btn).primary { background: linear-gradient(135deg, #3FB6F2, #2D8BE8) !important; color: #fff !important; border: 0 !important; box-shadow: 0 4px 12px rgba(45,139,232,.28) !important; }
-  html body:not(.anon):not(.v2x) main#view#view#view#view#view :is(button, .btn):not(.primary):not(.pz-b):not(.danger):not(.eb-del):not(.tag):not([role="tab"]):not(.ck-c) { background: rgba(255,255,255,.85) !important; color: #2A3344 !important; border: 0 !important; box-shadow: inset 0 0 0 1px rgba(200,210,222,.8), 0 2px 6px rgba(90,110,140,.06) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view :is(button, .btn):not(.primary):not(.pz-b):not(.danger):not(.eb-del):not(.tag):not([role="tab"]):not(.ck-c):not(.lb-ck):not(.ck-go):not(.ck-nav):not(.ck-today) { background: rgba(255,255,255,.85) !important; color: #2A3344 !important; border: 0 !important; box-shadow: inset 0 0 0 1px rgba(200,210,222,.8), 0 2px 6px rgba(90,110,140,.06) !important; }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view :is(input[type=text], input[type=search], input[type=url], input[type=email], input[type=number], select, textarea) { background: rgba(255,255,255,.9) !important; border: 1px solid rgba(200,210,222,.9) !important; border-radius: 12px !important; box-shadow: none !important; }
   html body:not(.anon):not(.v2x) > footer.app-footer, html body:not(.anon):not(.v2x).lobby > footer.app-footer { background: var(--hb) !important; }
   /* 학생 과목 고르기(입장) 화면 */
@@ -5434,6 +5434,58 @@
   html body.topnav:not(.anon):not(.v2x) > header .cm-cur { display: grid; gap: 2px; margin: 0 0 6px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(120deg, #DDEEFD, #EEF0FC); }
   html body.topnav:not(.anon):not(.v2x) > header .cm-cur-l { font-size: 11.5px; font-weight: 800; color: #5B79A8; letter-spacing: .03em; }
   html body.topnav:not(.anon):not(.v2x) > header .cm-cur b { font-size: 15px; font-weight: 900; color: #1F2A3D; line-height: 1.35; }
+  /* ===== 53단계: 연분홍 파스텔 출석 달력 ===== */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-wrap { --pk1: #FFF5F9; --pk2: #FDEAF2; --pk3: #F9D3E3; --pk4: #F2A7C3; --pk5: #E27AA2; --pkt: #8A4566; max-width: 860px; margin: 4px auto 0; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin-bottom: 6px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-title { display: grid; justify-items: center; gap: 4px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-title b { font-size: 28px; font-weight: 900; color: #5E2A44; letter-spacing: -.02em; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-sum { font-size: 13px; font-weight: 700; color: var(--pk5); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-head button.ck-nav.ck-nav { width: 52px !important; height: 52px !important; min-width: 52px !important; border-radius: 18px !important; padding: 0 !important; display: grid !important; place-items: center !important;
+    background: #fff !important; color: var(--pkt) !important; border: 0 !important; box-shadow: 0 6px 16px rgba(226,122,162,.16), inset 0 0 0 1px #fff !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-head button.ck-nav.ck-nav:disabled { opacity: .35 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view button.ck-today.ck-today { display: block; margin: 0 auto 10px !important; height: 30px !important; min-height: 0 !important; padding: 0 14px !important; border-radius: 999px !important; font-size: 12.5px !important; font-weight: 700 !important;
+    background: var(--pk2) !important; color: var(--pk5) !important; box-shadow: none !important; border: 0 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view button.ck-today[hidden] { display: none !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-cal { margin-top: 12px; padding: 22px 22px 18px; border-radius: 28px; background: linear-gradient(170deg, var(--pk1), var(--pk2)); box-shadow: 0 14px 34px rgba(226,122,162,.14), inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255,255,255,.9); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 4px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-h.ck-h { border: 0 !important; margin: 0 0 6px !important; padding: 4px 0 8px !important; font-size: 12.5px !important; font-weight: 800 !important; color: var(--pk5) !important; letter-spacing: .04em; text-align: center; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-grid .ck-c.ck-c.ck-c { height: 64px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c .ck-d { width: 50px !important; height: 50px !important; font-size: 17px !important; font-weight: 800 !important; color: var(--pkt) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c.sun .ck-d, html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c.sat .ck-d { color: var(--pkt) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c.future .ck-d { color: #D9B3C4 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c.on .ck-d { background: linear-gradient(140deg, #F6B5CD, #E888AC) !important; color: #fff !important; box-shadow: 0 8px 18px rgba(232,136,172,.35), inset 0 1px 0 rgba(255,255,255,.5) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c .ck-mark { display: none !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c.on::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--pk5); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c.today .ck-d.ck-d { background: radial-gradient(circle at 35% 30%, #fff 0 45%, #FCE8F0 100%) !important; color: #5E2A44 !important; box-shadow: 0 0 0 4px rgba(255,255,255,.9), 0 0 0 6px var(--pk3), 0 10px 20px rgba(226,122,162,.25) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c.today.on .ck-d.ck-d { background: linear-gradient(140deg, #F6B5CD, #E888AC) !important; color: #fff !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view button.ck-c.tap:hover .ck-d.ck-d { transform: scale(1.06); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c .ck-d { transition: transform .15s; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-legend { display: flex; gap: 18px; margin: 14px 4px 0; font-size: 13.5px; font-weight: 700; color: var(--pkt); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-legend span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-legend .lg-on::before { background: linear-gradient(140deg, #F6B5CD, #E888AC); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-legend .lg-today::before { background: #fff; box-shadow: 0 0 0 2px var(--pk3); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-day { margin-top: 18px; padding: 22px 24px; border-radius: 26px; background: linear-gradient(170deg, var(--pk1), #FDF0F5); box-shadow: 0 14px 34px rgba(226,122,162,.12), inset 0 0 0 1px rgba(255,255,255,.9); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-day-t { margin: 0 0 14px; font-size: 18px; font-weight: 900; color: #5E2A44; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view button.ck-go.ck-go { display: block; width: 100% !important; height: 54px !important; border-radius: 18px !important; border: 0 !important; font-size: 16px !important; font-weight: 800 !important; color: #fff !important;
+    background: linear-gradient(120deg, #EE9BBB, #E57AA3) !important; box-shadow: 0 8px 20px rgba(229,122,163,.3) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view button.ck-go.ck-go:hover { filter: brightness(1.04); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-done { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 18px; background: var(--pk2); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-done-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(140deg, #F6B5CD, #E888AC); color: #fff; font-weight: 900; font-size: 18px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-done b { display: block; font-size: 16px; color: #5E2A44; } html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-done span span { font-size: 13px; color: var(--pkt); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-day .ck-note { margin: 12px 0 0; padding: 0; border: 0; font-size: 13px; color: #A06A84; }
+  /* 53단계: 학생 홈 인사 */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .lb-greet { margin: 34px 0 10px; padding: 30px 34px; border-radius: 28px; background: linear-gradient(120deg, #FFF5F9 0%, #FDEFF5 45%, #EEF3FD 100%); box-shadow: 0 14px 34px rgba(150,120,170,.12), inset 0 0 0 1px rgba(255,255,255,.95); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .lb-hi { margin: 0; font-size: 30px; font-weight: 800; color: #3A2A40; letter-spacing: -.02em; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .lb-hi b { color: #D9668F; font-weight: 900; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .lb-hi-sub { margin: 8px 0 20px; font-size: 15px; color: #7A6A80; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view button.lb-ck.lb-ck { display: inline-flex !important; align-items: center; gap: 12px; height: 56px !important; padding: 0 22px 0 10px !important; border-radius: 999px !important; border: 0 !important; font-size: 17px !important; font-weight: 800 !important; color: #fff !important;
+    background: linear-gradient(120deg, #EE9BBB, #E57AA3) !important; box-shadow: 0 10px 22px rgba(229,122,163,.32) !important; width: auto !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view button.lb-ck.lb-ck:hover { filter: brightness(1.04); transform: translateY(-1px); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view button.lb-ck.lb-ck:disabled { opacity: .5; transform: none; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .lb-ck-ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.95); color: #E57AA3; font-weight: 900; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .lb-ck-arr { font-size: 18px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .lb-hero h2 { font-size: 22px !important; margin-top: 26px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-wrap .ck-sum { padding: 4px 12px; border-radius: 999px; background: #FDEAF2 !important; color: #D9668F !important; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -11802,8 +11854,15 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     logo.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 10v4M7 7v10M11 4v16M15 8v8M19 10.5v3"/></svg>';
     setView([el("div", { class: "lb-topbar" }, [el("span", { class: "lb-brand" }, [logo, el("b", { text: "노래 베트남어" })]),
         el("span", { class: "lb-user" }, [el("span", { class: "lb-uname", text: (me.display_name || "") + "님" }), out])]),
-      el("section", { class: "lb-hero" }, [el("p", { class: "kicker", text: "안녕하세요, " + (me.display_name || "") + "님" }), el("h2", { text: "수업 입장하기" }),
-      ]), grid], "course-pick");
+      (() => { // 53단계: 홈 맨 위 인사 + [출석 체크하러 가기]
+        const mine = Course.list(), cur = Course.cur() || mine[0];
+        const ck = el("button", { type: "button", class: "lb-ck" }, [el("span", { class: "lb-ck-ico", "aria-hidden": "true", text: "✓" }), el("span", { text: "출석 체크하러 가기" }), el("span", { class: "lb-ck-arr", "aria-hidden": "true", text: "→" })]);
+        if (!cur) { ck.disabled = true; ck.title = "먼저 아래에서 수업에 입장해 주세요"; }
+        ck.addEventListener("click", () => { if (!cur) return; Course.set(cur.id, true); location.hash = "#/checkin"; });
+        return el("section", { class: "lb-greet" }, [el("p", { class: "lb-hi" }, [el("span", { text: "안녕하세요, " }), el("b", { text: (me.display_name || "") }), el("span", { text: "님" })]),
+          el("p", { class: "lb-hi-sub", text: cur ? "오늘도 노래로 베트남어를 배워 볼까요? 먼저 출석부터 찍어요." : "아래에서 수업에 입장하면 출석 체크를 할 수 있어요." }), ck]);
+      })(),
+      el("section", { class: "lb-hero" }, [el("h2", { text: "수업 입장하기" })]), grid], "course-pick");
     document.body.classList.add("lobby");
     window.scrollTo(0, 0);
     Server.courseCatalog().then(rows => {
@@ -15212,19 +15271,25 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       while ((cells.length - 7) % 7) cells.push(el("div", { class: "ck-c empty" }));
       const prev = el("button", { type: "button", class: "ck-nav", "aria-label": "이전 달" }); prev.innerHTML = ARR(-1);
       const next = el("button", { type: "button", class: "ck-nav", "aria-label": "다음 달" }); next.innerHTML = ARR(1);
-      const today = el("button", { type: "button", class: "ck-today", text: "이번 달" });
-      next.disabled = isCur || isFuture; today.disabled = isCur;
+      const today = el("button", { type: "button", class: "ck-today", text: "이번 달로" });
+      next.disabled = isCur || isFuture; today.hidden = isCur;
       prev.addEventListener("click", () => { let ny = y, nm = m - 1; if (nm < 1) { nm = 12; ny--; } load(ny, nm); });
       next.addEventListener("click", () => { let ny = y, nm = m + 1; if (nm > 12) { nm = 1; ny++; } load(ny, nm); });
       today.addEventListener("click", () => load(ty, tm));
       const doneToday = stamps.has(T);
-      fill(box, el("section", { class: "card ck-cal", "aria-label": y + "년 " + m + "월 출석 달력" }, [
-        el("div", { class: "ck-top" }, [
-          el("div", { class: "ck-title" }, [el("span", { class: "ck-y", text: y + "년" }), el("span", { class: "ck-m", text: m + "월" })]),
-          el("span", { class: "ck-sum", text: "출석 " + cnt + "일" }),
-          el("div", { class: "ck-navs" }, [today, prev, next])]),
-        el("div", { class: "ck-grid" }, cells),
-        el("p", { class: "ck-note", role: "status", text: isCur ? (doneToday ? "오늘 출석을 마쳤습니다." : "오늘 날짜를 누르면 출석이 체크됩니다.") : "지난 달 출석 기록입니다. 출석은 오늘 날짜에서만 할 수 있습니다." })]));
+      // 53단계: 연분홍 달력 — 가운데 '2026년 12월'과 양옆 동그란 넘김 버튼, 아래에 오늘 카드
+      const WD = ["일", "월", "화", "수", "목", "금", "토"][new Date(ty, tm - 1, Number(T.slice(8))).getDay()];
+      let act;
+      if (doneToday) act = el("div", { class: "ck-done" }, [el("span", { class: "ck-done-ico", "aria-hidden": "true", text: "✓" }), el("span", null, [el("b", { text: "출석 완료" }), el("span", { text: "오늘도 잘 왔어요!" })])]);
+      else { act = el("button", { type: "button", class: "ck-go" }, [el("span", { text: "＋ 오늘 출석하기" })]);
+        act.addEventListener("click", async () => { act.disabled = true; try { await Server.checkIn(); load(ty, tm); } catch (e) { act.disabled = false; box.appendChild(el("p", { class: "bad", text: e.message })); } }); }
+      fill(box, el("div", { class: "ck-wrap" }, [
+        el("div", { class: "ck-head" }, [prev, el("div", { class: "ck-title" }, [el("b", { text: y + "년 " + m + "월" }), el("span", { class: "ck-sum", text: "이번 달 출석 " + cnt + "일" })]), next]),
+        today,
+        el("section", { class: "ck-cal", "aria-label": y + "년 " + m + "월 출석 달력" }, [el("div", { class: "ck-grid" }, cells)]),
+        el("div", { class: "ck-legend", "aria-hidden": "true" }, [el("span", { class: "lg-on", text: "출석" }), el("span", { class: "lg-today", text: "오늘" })]),
+        el("section", { class: "ck-day" }, [el("p", { class: "ck-day-t", text: tm + "월 " + Number(T.slice(8)) + "일 " + WD + "요일 · 오늘" }), act,
+          el("p", { class: "ck-note", role: "status", text: isCur ? (doneToday ? "내일 또 만나요." : "달력의 오늘 날짜를 눌러도 출석됩니다.") : "지난 달 기록을 보는 중입니다. 출석은 오늘만 할 수 있습니다." })])]));
     }
     function load(y, m) {
       vy = y; vm = m; const my = ++seq;
