@@ -5085,6 +5085,56 @@
   html body:not(.anon):not(.v2x) main#view#view#view#view#view .bs-main button, html body:not(.anon):not(.v2x) main#view#view#view#view#view .bs-sel button { padding: 7px 14px !important; font-size: 13.5px !important; min-height: 0 !important; height: auto !important; border-radius: 999px !important; }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view .bs-sel { align-items: center; gap: 6px !important; margin: 4px 0 8px !important; }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view .bs-sel button { padding: 5px 12px !important; font-size: 13px !important; background: #E8EDF5 !important; color: #3A4250 !important; box-shadow: none !important; border: 0 !important; }
+
+  /* 45단계: 수업 데이터 추가 화면 정돈 — 단계마다 선으로 나누고, 버튼 · 입력칸 크기를 통일 */
+  html body:not(.anon):not(.v2x)[data-route="lesson-data"] main#view#view#view#view#view section.ld-step { border-top: 1px solid #E3E7EE !important; padding-top: 22px !important; margin-top: 26px !important; }
+  html body:not(.anon):not(.v2x)[data-route="lesson-data"] main#view#view#view#view#view section.ld-step > h3 { display: flex !important; align-items: center; gap: 10px; font-size: 17px !important; margin: 0 0 14px !important; }
+  html body:not(.anon):not(.v2x)[data-route="lesson-data"] main#view#view#view#view#view section.ld-step > h3 .ut-num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #3474CF !important; color: #fff !important; font-size: 13px; font-weight: 800; }
+  html body:not(.anon):not(.v2x)[data-route="lesson-data"] main#view#view#view#view#view .lf-row { display: flex !important; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 10px !important; }
+  html body:not(.anon):not(.v2x)[data-route="lesson-data"] main#view#view#view#view#view .lf-row > label { font-weight: 700; font-size: 14px; min-width: 52px; }
+  html body:not(.anon):not(.v2x)[data-route="lesson-data"] main#view#view#view#view#view .lf-row > input[type=checkbox] + label { font-weight: 500; min-width: 0; }
+  html body:not(.anon):not(.v2x)[data-route="lesson-data"] main#view#view#view#view#view button, html body:not(.anon):not(.v2x)[data-route="lesson-data"] main#view#view#view#view#view .btn { padding: 8px 16px !important; font-size: 13.5px !important; min-height: 0 !important; height: auto !important; border-radius: 999px !important; box-shadow: none !important; line-height: 1.3 !important; }
+  html body:not(.anon):not(.v2x)[data-route="lesson-data"] main#view#view#view#view#view button:not(.primary), html body:not(.anon):not(.v2x)[data-route="lesson-data"] main#view#view#view#view#view .btn:not(.primary) { background: #E8EDF5 !important; color: #2B3340 !important; border: 0 !important; }
+  html body:not(.anon):not(.v2x)[data-route="lesson-data"] main#view#view#view#view#view button.primary, html body:not(.anon):not(.v2x)[data-route="lesson-data"] main#view#view#view#view#view .btn.primary { background: #3474CF !important; color: #fff !important; border: 0 !important; }
+  html body:not(.anon):not(.v2x)[data-route="lesson-data"] main#view#view#view#view#view button:disabled { opacity: .45 !important; }
+  html body:not(.anon):not(.v2x)[data-route="lesson-data"] main#view#view#view#view#view input[type=file] { width: auto !important; max-width: 100%; padding: 6px 10px !important; font-size: 13.5px !important; border: 1px dashed #C9D3E3 !important; border-radius: 10px !important; background: #fff !important; min-height: 0 !important; }
+  html body:not(.anon):not(.v2x)[data-route="lesson-data"] main#view#view#view#view#view select { height: auto !important; min-height: 0 !important; padding: 7px 30px 7px 12px !important; font-size: 13.5px !important; border-radius: 10px !important; max-width: 100% !important; }
+  html body:not(.anon):not(.v2x)[data-route="lesson-data"] main#view#view#view#view#view details > summary { font-size: 13.5px; color: #3474CF; cursor: pointer; margin: 2px 0 4px; font-weight: 600; }
+  html body:not(.anon):not(.v2x)[data-route="lesson-data"] main#view#view#view#view#view section.ld-step > p.small { margin: -4px 0 12px !important; }
+  html body:not(.anon):not(.v2x)[data-route="lesson-data"] main#view#view#view#view#view .row-actions { margin-top: 8px !important; }
+
+  /* 46단계: 발표 화면을 실제 칠판처럼 — 초록 칠판 + 나무 테두리 + 분필 글씨, 안쪽 네모 상자 없앰 */
+  .pz { background: #F3EFE8 !important; }
+  .pz-stage { margin: 8px 22px 4px; border: 16px solid #9A6B3C; border-image: linear-gradient(135deg, #B9844E, #8A5A2E 30%, #C08B55 55%, #7E5229 80%, #A97540) 1; box-shadow: inset 0 0 0 2px rgba(0,0,0,.25), inset 0 0 80px rgba(0,0,0,.35), 0 10px 24px rgba(60,40,20,.25);
+    background: radial-gradient(ellipse at 50% 45%, #3F7A55 0%, #336A48 45%, #275a3c 100%) !important; color: #F4F4EC; padding: 3vh 4vw !important; }
+  .pz-stage, .pz-stage * { text-shadow: 0 0 1px rgba(255,255,255,.35); }
+  .pz-stage .pz-h { color: #FFFFFF !important; letter-spacing: 0; border-bottom: 2px dashed rgba(255,255,255,.35); padding-bottom: .4vh; }
+  .pz-stage .pz-h3 { color: #FDE68A !important; }
+  .pz-stage .pz-kick { color: #FDE68A !important; }
+  .pz-stage .pz-artist, .pz-stage .pz-d-ko, .pz-stage .pz-one-ko, .pz-stage .pz-ex .ko, .pz-stage .pz-qx, .pz-stage .pz-vc span { color: rgba(244,244,236,.82) !important; }
+  .pz-stage .pz-muted, .pz-stage .pz-one-n, .pz-stage .pz-lyr li .ko, .pz-stage .pz-qa { color: rgba(244,244,236,.62) !important; }
+  .pz-stage .pz-text, .pz-stage .pz-p, .pz-stage .pz-list, .pz-stage .pz-ul, .pz-stage .pz-song, .pz-stage .pz-d-vi, .pz-stage .pz-one-vi, .pz-stage .pz-qw, .pz-stage .pz-qq, .pz-stage .pz-ex .vi, .pz-stage .pz-vc b { color: #F8F8F2 !important; }
+  .pz-stage :is(.pz-vc, .pz-tone, .pz-detail, .pz-one, .pz-quiz, .pz-ex, .pz-slide.k-board) { background: transparent !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; }
+  .pz-stage .pz-vocab { gap: 2.4vh 3vw; }
+  .pz-stage .pz-vc { padding: 0 !important; border-bottom: 1px solid rgba(255,255,255,.18) !important; padding-bottom: 1vh !important; }
+  .pz-stage .pz-detail { border-left: 2px solid rgba(255,255,255,.25) !important; padding: 0 0 0 2vw !important; }
+  .pz-stage .pz-lyr li.on { background: rgba(255,255,255,.12) !important; box-shadow: none !important; color: #FFF !important; border-radius: 8px; }
+  .pz-stage .pz-lyr li.on .vi, .pz-stage .pz-qa.on { color: #FDE68A !important; }
+  .pz-stage .pz-ex { border-left: 3px solid rgba(253,230,138,.7) !important; padding: .4vh 0 .4vh 1.2vw !important; }
+  .pz-stage .pz-q { background: transparent !important; border-left-color: rgba(253,230,138,.7) !important; color: #F8F8F2; }
+  .pz-stage .pz-em { color: #FDE68A !important; background: transparent !important; text-decoration: underline wavy rgba(253,230,138,.6); }
+  .pz-stage .pz-qopts li.ok { background: rgba(168,230,161,.18) !important; color: #C8F2C2 !important; box-shadow: none !important; }
+  /* 성조: 단어 한 번 + 음절 아래 성조 이름만 */
+  .pz-stage .pz-tonegrid { display: flex; flex-wrap: wrap; gap: 3.2vh 4vw; align-items: flex-end; }
+  .pz-stage .pz-tw { display: inline-flex; gap: .5em; align-items: flex-end; }
+  .pz-stage .pz-tone { padding: 0 !important; display: inline-flex; flex-direction: column; align-items: center; }
+  .pz-stage .pz-tone b { font-size: 2em; color: #F8F8F2; font-weight: 800; }
+  .pz-stage .pz-detail .pz-tone b { font-size: 1.2em; }
+  .pz-stage .pz-tone small { font-size: 1em; font-weight: 700; margin-top: .15em; }
+  .pz-stage .pz-tone.t-huyền small { color: #9AD0F5 !important; } .pz-stage .pz-tone.t-sắc small { color: #FFB38A !important; } .pz-stage .pz-tone.t-hỏi small { color: #D2B4FF !important; }
+  .pz-stage .pz-tone.t-ngã small { color: #FF9CC7 !important; } .pz-stage .pz-tone.t-nặng small { color: #A8E6A1 !important; } .pz-stage .pz-tone.t-ngang small { color: #E8E8DC !important; }
+  .pz-stage .pz-legend { display: none !important; }
+  .pz .pz-dot.on { box-shadow: 0 0 0 3px #3F7A55 !important; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -10584,7 +10634,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const vid = song && song.videoUrl ? youtubeId(song.videoUrl) : null;
     const lines = (x) => String(x || "").split(/\n+/).map(v => v.trim()).filter(Boolean);
     const vocab = lines(r.vocab).map(x => { const k = x.split(/\s+[-–—:]\s+/); return { w: k[0], m: k.slice(1).join(" - ") }; });
-    const slides = normSlides(r.slides);
+    const slides = normSlides(r.slides).filter(x => x.k !== "board");   // 46단계: 모든 슬라이드에서 판서가 되므로 빈 '판서 칠판' 장은 발표에서 뺀다
     const st = { i: 0, auto: false, sec: Math.max(5, Math.min(300, r.auto_sec || 20)), start: Date.now(), playing: false, hi: 0, q: 0, reveal: false, player: null, stopAt: null };
     const back = "#/lecture/" + c.id + "/" + n;
     // --- 틀
@@ -10604,10 +10654,10 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     // 25단계: 판서(슬라이드 위에 펜으로 쓰기) — 슬라이드마다 따로 남고, 발표를 닫으면 지워진다
     const ink = el("canvas", { class: "pz-ink", "aria-hidden": "true" });
     const inkSaved = new Map();
-    const pen = { on: false, color: "#E11D48", size: 4, erase: false, drawing: false, last: null };
+    const pen = { on: false, color: "#F8F8F2", size: 4, erase: false, drawing: false, last: null };
     const bPen = el("button", { type: "button", class: "pz-b pz-pen", text: "✎ 판서", "aria-pressed": "false", "aria-label": "판서 켜기 · 끄기(D)" });
     const penTools = el("span", { class: "pz-pentools hide" });
-    [["#1F2937", "검정"], ["#E11D48", "빨강"], ["#2563EB", "파랑"], ["#16A34A", "초록"]].forEach(([c, nm]) => {
+    [["#F8F8F2", "흰 분필"], ["#FDE68A", "노랑 분필"], ["#F9A8D4", "분홍 분필"], ["#93C5FD", "하늘 분필"]].forEach(([c, nm]) => {
       const b = el("button", { type: "button", class: "pz-dot", title: nm, "aria-label": nm + " 펜" }); b.style.setProperty("background", c, "important");
       b.addEventListener("click", () => { pen.color = c; pen.erase = false; markTools(); }); b.dataset.c = c; penTools.appendChild(b);
     });
@@ -10699,10 +10749,10 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       else if (s.k === "lyrics") body = [H("베트남어 가사"), lyricList(false)];
       else if (s.k === "translation") body = [H("가사와 한국어 번역"), lyricList(true)];
       else if (s.k === "vocab") body = [H("핵심 어휘"), vocab.length ? el("div", { class: "pz-vocab" }, vocab.map(v => el("div", { class: "pz-vc" }, [el("b", { lang: "vi", text: v.w }), el("span", { text: v.m })]))) : el("p", { class: "pz-muted", text: "핵심 어휘가 아직 없습니다(주차 편집에서 등록)." })];
-      else if (s.k === "tones") body = [H("성조 및 발음 분석"), r.pron_notes ? el("p", { class: "pz-text", text: r.pron_notes }) : null,
-        vocab.length ? el("div", { class: "pz-tonegrid" }, vocab.map(v => el("div", { class: "pz-vc" }, [el("b", { lang: "vi", text: v.w }),
-          el("div", { class: "pz-tones" }, v.w.split(/\s+/).map(x => x.replace(/[^\p{L}]/gu, "")).filter(Boolean).map(x => { const tn = VocabEngine.toneOf(x) || "확인 필요"; return el("span", { class: "pz-tone t-" + tn }, [el("b", { lang: "vi", text: x }), el("small", { text: tn + (TONE_KO[tn] ? " · " + TONE_KO[tn] : "") })]); }))]))) : null,
-        el("div", { class: "pz-legend" }, Object.entries(TONE_KO).map(([k, d]) => el("span", { class: "pz-tone t-" + k }, [el("b", { text: k }), el("small", { text: d })])))].filter(Boolean);
+      else if (s.k === "tones") body = [H("성조 및 발음 분석"),   // 46단계: 단어는 한 번만, 음절 아래에 성조 이름만
+        vocab.length ? el("div", { class: "pz-tonegrid" }, vocab.map(v => el("div", { class: "pz-tw" },
+          v.w.split(/\s+/).map(x => x.replace(/[^\p{L}]/gu, "")).filter(Boolean).map(x => { const tn = VocabEngine.toneOf(x) || "?"; return el("span", { class: "pz-tone t-" + tn }, [el("b", { lang: "vi", text: x }), el("small", { text: tn })]); }))))
+          : el("p", { class: "pz-muted", text: "핵심 어휘가 아직 없습니다." })];
       else if (s.k === "shadow") {
         if (!lyr.length) body = [H("따라 부르기 · 쉐도잉"), el("p", { class: "pz-muted", text: "가사가 있는 곡에서 쓸 수 있습니다." })];
         else {
@@ -16179,7 +16229,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         el("div", { class: "lf-row" }, [el("label", { for: "ld-course", text: "교과목" }), csel]), el("div", { class: "lf-row" }, [bExport, bBlank]),
         el("details", null, [el("summary", { text: "서식 설명 보기" }), el("pre", { class: "ld-pre", text:
           "=== 3주차 ===\n제목: 3주차 제목\n노래: 12            (곡 번호 · 곡명 · '곡명 - 가수')\n[학습 목표]\n- 목표 한 줄\n[노래 소개]\n…\n[핵심 어휘]\ntừ - 뜻\n[발음 노트]\n…\n[학습 정리]\n…\n[슬라이드] 슬라이드 제목\n## 소제목\n- 목록\n> 베트남어 예문 || 한국어 뜻\n**강조**\n[퀴즈]\n객관식 | 질문 | 보기 | *정답 | 보기 | 보기 // 해설\nOX | 질문 | O\n빈칸 | 질문 | 정답\n해석 | 문장 | 모범 답" })])]),
-      el("section", { class: "card ld-step" }, [el("h3", null, [el("span", { class: "ut-num", text: "2" }), " 고친 파일 올리기"]),
+      el("section", { class: "card ld-step" }, [el("h3", null, [el("span", { class: "ut-num", text: "2" }), " 파일 올려서 수업 내용 넣기"]),
         el("div", { class: "lf-row" }, [inp]), el("div", { class: "lf-row" }, [mode, slideMode]), el("div", { class: "lf-row" }, [withQuiz, el("label", { for: "ld-quiz", text: "퀴즈도 넣기(그 주차 퀴즈를 파일 것으로 바꿈)" })]),
         msg, prev, el("div", { class: "row-actions" }, [go])]),
       el("section", { class: "card ld-step" }, [el("h3", null, [el("span", { class: "ut-num", text: "3" }), " 곡 데이터 — 곡 목록 한꺼번에 추가"]),
