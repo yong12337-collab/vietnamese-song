@@ -5820,6 +5820,41 @@ html body:not(.anon):not(.v2x) main#view#view#view#view#view#view#view#view .ck-
   html body #hxHelp.hx.hx .hx-card { position: relative; margin-top: 56px; padding-top: 30px !important; }
   html body #hxHelp.hx.hx .hx-card::before { content: ""; position: absolute; left: 50%; top: -62px; width: 112px; height: 90px; transform: translateX(-50%); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 96'%3E%3Cdefs%3E%3ClinearGradient id='p' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23B9A6F0'/%3E%3Cstop offset='1' stop-color='%238E78DC'/%3E%3C/linearGradient%3E%3ClinearGradient id='k' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23FFC7D3'/%3E%3Cstop offset='1' stop-color='%23F79AB0'/%3E%3C/linearGradient%3E%3Cfilter id='s' x='-20%25' y='-20%25' width='140%25' height='150%25'%3E%3CfeDropShadow dx='0' dy='4' stdDeviation='3' flood-color='%234A3A7A' flood-opacity='.25'/%3E%3C/filter%3E%3C/defs%3E%3Cellipse cx='60' cy='90' rx='40' ry='4' fill='%23000' opacity='.08'/%3E%3Cg filter='url(%23s)'%3E%3Cpath d='M58 8h46a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10h-8l1 12-12-12H58a10 10 0 0 1-10-10V18a10 10 0 0 1 10-10z' fill='url(%23k)'/%3E%3Cpath d='M60 11h42a8 8 0 0 1 8 6' stroke='%23fff' stroke-opacity='.7' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ctext x='81' y='41' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='24' fill='%23fff'%3EA%3C/text%3E%3C/g%3E%3Cg filter='url(%23s)'%3E%3Cpath d='M16 32h46a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10H34L20 88l2-12h-6A10 10 0 0 1 6 66V42a10 10 0 0 1 10-10z' fill='url(%23p)'/%3E%3Cpath d='M18 35h40a8 8 0 0 1 8 6' stroke='%23fff' stroke-opacity='.55' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ctext x='39' y='64' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='24' fill='%23fff'%3EQ%3C/text%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; pointer-events: none; }
   @media (max-width: 1640px) { html body #hxHelp.hx.hx .hx-card { margin-top: 0; } }
+  html:root body.anon.anon { background: #FDFFFA !important; }
+  html body.topnav:not(.anon):not(.v2x) > header .tn-cm .cm-panel .cm-item.cm-item { justify-content: flex-start !important; text-align: left !important; }
+  html body.topnav:not(.anon):not(.v2x) > header .tn-cm .cm-panel .cm-item .cm-t { text-align: left !important; flex: 1; }
+  /* 63단계: 과제 카드 5개 — 위 3개, 아래 2개는 가운데. 게이지와 폭을 맞추고 검정 테두리 */
+  @media (min-width: 900px) {
+    html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .pcards { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; max-width: none !important; width: 100% !important; gap: 16px !important; }
+    html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .pcards > .pcard { grid-column: span 2 !important; }
+    html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .pcards > .pcard:nth-child(4) { grid-column: 2 / span 2 !important; }
+    html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .pcards > .pcard:nth-child(5) { grid-column: 4 / span 2 !important; }
+  }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .pcard, html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .hw-gauge { border: 1.5px solid #1A1A1A !important; box-shadow: none !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .hw-gauge { max-width: none !important; width: 100% !important; box-sizing: border-box; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .hw-g-bar { border: 1.5px solid #1A1A1A !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .hw-g-lbl, html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .hw-g-bar { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .hw-g-lbl > span { text-align: center !important; }
+  /* 64단계: 앱 머리 줄 · 풋터 선 + 로고 외곽선 + 퀴즈 카드 도트 무늬 */
+  html body:not(.anon):not(.v2x) > header { border-bottom: 1.5px solid #1A1A1A !important; }
+  html body:not(.anon):not(.v2x) > footer.app-footer#appFooter::before { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path fill='%23D1E8FC' d='M0 34C220 6 470 8 720 28S1210 52 1440 22V60H0Z'/><path d='M0 34C220 6 470 8 720 28S1210 52 1440 22' fill='none' stroke='%231A1A1A' stroke-width='1.5' vector-effect='non-scaling-stroke'/></svg>") no-repeat 0 0 / 100% 100% !important; }
+  html body > header h1 .brand-link::before, html body > header h1 svg, html body > header h1 img { filter: drop-shadow(1px 0 0 #1A1A1A) drop-shadow(-1px 0 0 #1A1A1A) drop-shadow(0 1px 0 #1A1A1A) drop-shadow(0 -1px 0 #1A1A1A); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .pcards > .pcard { position: relative; overflow: hidden; transition: transform .15s, box-shadow .15s; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .pcards > .pcard:hover { transform: translateY(-3px); box-shadow: 4px 4px 0 #1A1A1A !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .pcards > .pcard:nth-child(-n+4) { background-size: 16px 16px !important; background-position: 0 0 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .pcards > .pcard:nth-child(1) { background: radial-gradient(#8FC9FF 1.6px, transparent 1.8px) 0 0 / 16px 16px, #F0F8FF !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .pcards > .pcard:nth-child(2) { background: radial-gradient(#9FCDBD 1.6px, transparent 1.8px) 0 0 / 16px 16px, #F5FFFA !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .pcards > .pcard:nth-child(3) { background: radial-gradient(#BFD69E 1.6px, transparent 1.8px) 0 0 / 16px 16px, #FBFFF2 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .pcards > .pcard:nth-child(4) { background: radial-gradient(#E2B0C5 1.6px, transparent 1.8px) 0 0 / 16px 16px, #FFF6FA !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .pcards > .pcard:nth-child(-n+4)::after { content: "Q"; position: absolute; right: 14px; top: 10px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    font: 900 17px/1 "Arial Black", Arial, sans-serif; color: #10182F; background: #FFFFFF; border: 1.5px solid #1A1A1A; box-shadow: 2px 2px 0 #1A1A1A; transform: rotate(-8deg); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .pcards > .pcard .pc-title { background: rgba(255,255,255,.85); display: inline-flex; padding: 2px 8px; border-radius: 8px; margin-left: -8px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .pcards > .pcard .pc-desc, html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .pcards > .pcard > span:nth-child(2) { background: rgba(255,255,255,.85); border-radius: 6px; padding: 1px 6px; margin-left: -6px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view#view .pcards > .pcard > span { width: fit-content !important; max-width: calc(100% - 50px); align-self: flex-start !important; }
+  /* 65단계: 내부 머리 줄 · 풋터 선 없애기, 로고 외곽선 없애기 */
+  html body:not(.anon):not(.v2x) > header.zz, html:root body:not(.anon):not(.v2x) > header { border-bottom: 0 !important; }
+  html:root body:not(.anon):not(.v2x) > footer.app-footer#appFooter::before { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path fill='%23D1E8FC' d='M0 34C220 6 470 8 720 28S1210 52 1440 22V60H0Z'/></svg>") no-repeat 0 0 / 100% 100% !important; }
+  html:root body > header h1 .brand-link::before, html:root body > header h1 svg, html:root body > header h1 img { filter: none !important; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -7062,11 +7097,10 @@ if (typeof module !== "undefined") module.exports = UploadKit;
 
   // 진도 = 곡별 마지막 학습일 + 연습 종류별 최고 정답률. 즐겨찾기.
   const PRACTICE_KINDS = [["flash", "플래시카드"], ["meaning", "뜻"], ["blank", "빈칸"], ["tone", "성조"], ["game", "30초 게임"]];
-  const HW_KINDS = [["flash", "플래시카드"], ["meaning", "뜻 고르기"], ["blank", "빈칸 고르기"], ["tone", "성조 고르기"], ["game", "30초 게임"], ["list", "단어 목록 · 뜻"]];
+  const HW_KINDS = [["flash", "플래시카드"], ["meaning", "뜻 고르기"], ["blank", "빈칸 고르기"], ["tone", "성조 고르기"], ["game", "30초 게임"]];   // 63단계: 단어 목록은 과제에서 뺌(5가지)
   function hwDone(rows, songId) { // 한 곡의 연습 기록 → 끝낸 과제 종류
     const d = new Set();
-    rows.forEach(r => { if (r.finished === false) return; if (r.kind === "list" || r.total) d.add(r.kind); });
-    if (songId != null) { try { if (JSON.parse(localStorage.getItem("nbv-hw-list") || "[]").includes(songId)) d.add("list"); } catch (e) {} }
+    rows.forEach(r => { if (r.finished === false) return; if (r.kind !== "list" && r.total) d.add(r.kind); });
     return d;
   }
   const Progress = (function () {
@@ -9124,6 +9158,89 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   .hp.hp.hp.hp .hp-foot { background: #D1E8FC !important; }
   /* 49단계: 학습 방법 포스터의 네모 아이콘 지우기 */
   .hp.hp.hp.hp .hp-pico { display: none !important; }
+  /* 69단계: 대문 검정 테두리 모두 없애기 */
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp.hp :is(.hp-card, .hp-gi, .hp-pin-in, .hp-shot, .hp-key, .cn-bubble, .ip-body, .ip-screen, .ip-wheel, .ip-center) { border-color: transparent !important; border-width: 0 !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp.hp .ip-screen { border: 0 !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp.hp .hp-film { outline: 0 !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp.hp .hp-lesson { border: 1px solid rgba(225,230,238,.9) !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp.hp .hp-lesson::before { border-left: 1px solid rgba(225,230,238,.9) !important; border-bottom: 1px solid rgba(225,230,238,.9) !important; }
+  /* 68단계: 학습 방법 포스터 5장을 크게 · 15주 흐름 없앰 · 첫 화면 그림에 테두리 */
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp .hp-posters { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 34px !important; padding: 0 10px !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp .hp-poster { width: auto !important; max-width: none !important; margin: 0 !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp .hp-poster:nth-child(even) { transform: translateY(60px); }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp .hp-pin-in { min-height: 225px !important; padding: 30px 26px !important; box-sizing: border-box; }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp .hp-pno { font-size: 58px !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp .hp-pin-in b { font-size: 22px !important; margin-top: 16px !important; display: block; }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp .hp-pp { font-size: 16px !important; line-height: 1.6 !important; margin-top: 8px !important; display: block; }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp .hp-pboard { padding-bottom: 80px !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp .ip-body { border: 1.5px solid #1A1A1A !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp .ip-screen { border: 1.5px solid #1A1A1A !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp .ip-wheel { border: 1.5px solid #1A1A1A !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp .ip-center { border: 1.5px solid #1A1A1A !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp .hp-lesson { border: 1.5px solid #1A1A1A !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp .hp-lesson::before { border-left: 1.5px solid #1A1A1A !important; border-bottom: 1.5px solid #1A1A1A !important; }
+  /* 67단계: 기능 줄은 첫 화면 아래(그림자와 떨어지게) · 아티스트/노래 카드는 테두리 없이 흰색 */
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp .hp-feats { margin-top: 70px !important; margin-bottom: 0 !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp .hp-hero { padding-top: 60px !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp .hp-vpop { margin-top: 70px !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp.hp .hp-card { border: 0 !important; background: #FFFFFF !important; }
+  /* 66단계: 기능 줄 · 아티스트 구역 위아래 여백 넓히기 */
+  .hp.hp.hp.hp.hp.hp.hp.hp .hp-feats { margin-top: 48px !important; margin-bottom: 36px !important; padding-top: 10px !important; padding-bottom: 10px !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp .hp-vpop { margin-top: 90px !important; padding-top: 20px !important; }
+  /* 65단계: 선 되돌리기 · 하늘색 구름 버튼 · iPod 작게 · 말풍선 학습 카드 · 파스텔 배경 빛 */
+  .hp.hp.hp.hp.hp.hp.hp.hp .hp-head { border-bottom: 0 !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp .hp-foot::before { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path fill='%23D1E8FC' d='M0 34C220 6 470 8 720 28S1210 52 1440 22V60H0Z'/></svg>") no-repeat 0 0 / 100% 100% !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp .hp-brand svg, .hp.hp.hp.hp.hp.hp.hp.hp .hp-logo-wave { filter: none !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp .hp-hr button, .hp.hp.hp.hp.hp.hp.hp.hp .hp-hr .hp-glogin, .hp.hp.hp.hp.hp.hp.hp.hp .hp-hr > * > button { border: 0 !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp a.hp-btn.hp-btn-line { width: 226px !important; height: 86px !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -8 224 84'%3E%3Cpath d='M35.0 6.0 A19.9 19.9 0 0 1 70.5 6.0 A19.9 19.9 0 0 1 106.0 6.0 A19.9 19.9 0 0 1 141.5 6.0 A19.9 19.9 0 0 1 177.0 6.0 A15.1 15.1 0 0 1 200.4 19.5 A15.1 15.1 0 0 1 200.4 46.5 A15.1 15.1 0 0 1 177.0 60.0 A19.9 19.9 0 0 1 141.5 60.0 A19.9 19.9 0 0 1 106.0 60.0 A19.9 19.9 0 0 1 70.5 60.0 A19.9 19.9 0 0 1 35.0 60.0 A15.1 15.1 0 0 1 11.6 46.5 A15.1 15.1 0 0 1 11.6 19.5 A15.1 15.1 0 0 1 35.0 6.0Z' fill='%23FFFFFF' stroke='%23A9D3F5' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M35.0 6.0 A19.9 19.9 0 0 1 70.5 6.0 A19.9 19.9 0 0 1 106.0 6.0 A19.9 19.9 0 0 1 141.5 6.0 A19.9 19.9 0 0 1 177.0 6.0 A15.1 15.1 0 0 1 200.4 19.5 A15.1 15.1 0 0 1 200.4 46.5 A15.1 15.1 0 0 1 177.0 60.0 A19.9 19.9 0 0 1 141.5 60.0 A19.9 19.9 0 0 1 106.0 60.0 A19.9 19.9 0 0 1 70.5 60.0 A19.9 19.9 0 0 1 35.0 60.0 A15.1 15.1 0 0 1 11.6 46.5 A15.1 15.1 0 0 1 11.6 19.5 A15.1 15.1 0 0 1 35.0 6.0Z' fill='none' stroke='%235E9FDB' stroke-width='2.4' stroke-linecap='round' stroke-dasharray='0 6.5'/%3E%3C/svg%3E") !important; filter: drop-shadow(0 6px 10px rgba(60,110,170,.15)) !important; color: #1F4E86 !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp a.hp-btn.hp-btn-line svg { color: #1F4E86 !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp .ip-wrap, .hp.hp.hp.hp.hp.hp.hp.hp .ip-buds { transform: scale(.88); transform-origin: 50% 45%; }
+  .hp.hp.hp.hp.hp.hp.hp.hp .hp-lesson { position: relative; background: rgba(255,255,255,.96) !important; backdrop-filter: none !important; border: 1.5px solid #E1E6EE !important; border-radius: 28px !important; box-shadow: 0 14px 30px rgba(60,80,120,.12) !important; overflow: visible !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp .hp-lesson::before { content: ""; position: absolute; left: -15px; top: 46%; width: 26px; height: 26px; background: #FFFFFF; border-left: 1.5px solid #E1E6EE; border-bottom: 1.5px solid #E1E6EE; transform: rotate(45deg); border-radius: 0 0 0 6px; box-shadow: -4px 4px 8px rgba(60,80,120,.05); }
+  .hp.hp.hp.hp.hp.hp.hp.hp .hp-hero::after { background: radial-gradient(38% 42% at 30% 35%, rgba(246,210,220,.75) 0%, rgba(246,210,220,0) 70%), radial-gradient(34% 40% at 72% 30%, rgba(255,241,184,.7) 0%, rgba(255,241,184,0) 70%),
+    radial-gradient(36% 42% at 40% 75%, rgba(210,240,213,.7) 0%, rgba(210,240,213,0) 70%), radial-gradient(36% 40% at 78% 72%, rgba(209,232,252,.8) 0%, rgba(209,232,252,0) 70%) !important; filter: blur(40px) !important; opacity: .7 !important; }
+  .hp.hp.hp.hp.hp.hp.hp.hp .hp-orb { opacity: .35 !important; filter: blur(30px) saturate(.6) !important; }
+  /* 64단계: 대문 검정 테두리 · 로고 외곽선 · 머리 줄/풋터 선 · 글자 크기에 맞춘 구름 버튼 */
+  .hp.hp.hp.hp.hp.hp.hp :is(.hp-card, .hp-gi, .hp-pin-in, .hp-shot, .hp-key, .cn-bubble) { border: 1.5px solid #1A1A1A !important; }
+  .hp.hp.hp.hp.hp.hp.hp .hp-poster { filter: none; }
+  .hp.hp.hp.hp.hp.hp.hp .hp-film { outline: 1.5px solid #1A1A1A; outline-offset: 0; }
+  .hp.hp.hp.hp.hp.hp.hp .hp-head { border-bottom: 1.5px solid #1A1A1A !important; }
+  .hp.hp.hp.hp.hp.hp.hp .hp-foot::before { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path fill='%23D1E8FC' d='M0 34C220 6 470 8 720 28S1210 52 1440 22V60H0Z'/><path d='M0 34C220 6 470 8 720 28S1210 52 1440 22' fill='none' stroke='%231A1A1A' stroke-width='1.5' vector-effect='non-scaling-stroke'/></svg>") no-repeat 0 0 / 100% 100% !important; }
+  .hp.hp.hp.hp.hp.hp.hp .hp-brand svg, .hp.hp.hp.hp.hp.hp.hp .hp-logo-wave { filter: drop-shadow(1px 0 0 #1A1A1A) drop-shadow(-1px 0 0 #1A1A1A) drop-shadow(0 1px 0 #1A1A1A) drop-shadow(0 -1px 0 #1A1A1A); }
+  .hp.hp.hp.hp.hp.hp.hp .hp-hr button, .hp.hp.hp.hp.hp.hp.hp .hp-hr .hp-glogin, .hp.hp.hp.hp.hp.hp.hp .hp-hr > * > button { border: 1.5px solid #1A1A1A !important; }
+  .hp.hp.hp.hp.hp.hp.hp a.hp-btn.hp-btn-line { width: 218px !important; height: 80px !important; padding: 0 !important; font-size: 15.5px !important; color: #1F2A3D !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -6 220 80'%3E%3Cpath d='M35.0 6.0 A19.9 19.9 0 0 1 70.5 6.0 A19.9 19.9 0 0 1 106.0 6.0 A19.9 19.9 0 0 1 141.5 6.0 A19.9 19.9 0 0 1 177.0 6.0 A15.1 15.1 0 0 1 200.4 19.5 A15.1 15.1 0 0 1 200.4 46.5 A15.1 15.1 0 0 1 177.0 60.0 A19.9 19.9 0 0 1 141.5 60.0 A19.9 19.9 0 0 1 106.0 60.0 A19.9 19.9 0 0 1 70.5 60.0 A19.9 19.9 0 0 1 35.0 60.0 A15.1 15.1 0 0 1 11.6 46.5 A15.1 15.1 0 0 1 11.6 19.5 A15.1 15.1 0 0 1 35.0 6.0Z' fill='%23FFFFFF' stroke='%231A1A1A' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") !important; filter: drop-shadow(0 6px 10px rgba(30,40,70,.14)); }
+  .hp.hp.hp.hp.hp.hp.hp a.hp-btn.hp-btn-line svg { color: #1F2A3D !important; }
+  /* 63단계: 기능 줄을 위로 · 아이콘 작게 + 검정 테두리 · 몽실 구름 버튼(작게) · 머리 줄 메뉴 없음 */
+  .hp.hp.hp.hp.hp.hp .hp-menu, .hp.hp.hp.hp.hp.hp .hp-burger { display: none !important; }
+  .hp.hp.hp.hp.hp.hp .hp-head-in { display: flex !important; justify-content: space-between !important; align-items: center !important; }
+  .hp.hp.hp.hp.hp.hp .hp-hr { margin-left: auto !important; }
+  .hp.hp.hp.hp.hp.hp .hp-hero { padding-top: 40px !important; }
+  .hp.hp.hp.hp.hp.hp .hp-feats { margin-top: 18px !important; margin-bottom: 8px !important; }
+  .hp.hp.hp.hp.hp.hp .hp-fico.hp-fico3 { width: 34px !important; height: 34px !important; min-width: 34px !important; filter: none !important; }
+  .hp.hp.hp.hp.hp.hp .hp-fico-phones { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2394BCF2'/%3E%3Cstop offset='1' stop-color='%233676CC'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23g)' stroke='%231A1A1A' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M8 28a16 16 0 0 1 32 0v4h-5v-4a11 11 0 0 0-22 0v4H8z'/%3E%3Crect x='5' y='27' width='11' height='16' rx='5'/%3E%3Crect x='32' y='27' width='11' height='16' rx='5'/%3E%3C/g%3E%3Crect x='8' y='29.5' width='5' height='5' rx='2.5' fill='%23fff' opacity='.55'/%3E%3Crect x='35' y='29.5' width='5' height='5' rx='2.5' fill='%23fff' opacity='.55'/%3E%3C/svg%3E") !important; } .hp.hp.hp.hp.hp.hp .hp-fico-wave { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='tEF4E42' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23F58C84'/%3E%3Cstop offset='1' stop-color='%23D2453A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='0' y='0' width='0' height='0' rx='5' fill='url(%23tEF4E42)'/%3E%3Crect x='2' y='1.5' width='13' height='6' rx='3' fill='%23fff' opacity='.5'/%3E%3Crect x='5' y='18.0' width='5' height='12' rx='2.5' fill='%23EF4E42' stroke='%231A1A1A' stroke-width='2'/%3E%3Crect x='12.5' y='12.0' width='5' height='24' rx='2.5' fill='%23FF9F1C' stroke='%231A1A1A' stroke-width='2'/%3E%3Crect x='20' y='7.0' width='5' height='34' rx='2.5' fill='%23F6BE2C' stroke='%231A1A1A' stroke-width='2'/%3E%3Crect x='27.5' y='12.0' width='5' height='24' rx='2.5' fill='%2343B649' stroke='%231A1A1A' stroke-width='2'/%3E%3Crect x='35' y='17.0' width='5' height='14' rx='2.5' fill='%233D86E8' stroke='%231A1A1A' stroke-width='2'/%3E%3Cg fill='%23fff' opacity='.45'%3E%3Crect x='6' y='19.5' width='3' height='3' rx='1.5'/%3E%3Crect x='13.5' y='13.5' width='3' height='3' rx='1.5'/%3E%3Crect x='21' y='8.5' width='3' height='3' rx='1.5'/%3E%3Crect x='28.5' y='13.5' width='3' height='3' rx='1.5'/%3E%3Crect x='36' y='18.5' width='3' height='3' rx='1.5'/%3E%3C/g%3E%3C/svg%3E") !important; }
+  .hp.hp.hp.hp.hp.hp .hp-fico-book { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238DB9F1'/%3E%3Cstop offset='1' stop-color='%232970CA'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23g)' stroke='%231A1A1A' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M4 10c6-2.5 12-2.5 19 1.5V41c-7-4-13-4-19-1.5z'/%3E%3Cpath d='M44 10c-6-2.5-12-2.5-19 1.5V41c7-4 13-4 19-1.5z'/%3E%3C/g%3E%3Cpath d='M7 13.5c4.5-1.3 9-1 13 1M7 19c4.5-1.3 9-1 13 1M28 14.5c4-2 8.5-2.3 13-1M28 20c4-2 8.5-2.3 13-1' stroke='%23fff' stroke-opacity='.75' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") !important; } .hp.hp.hp.hp.hp.hp .hp-fico-check { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2398D79B'/%3E%3Cstop offset='1' stop-color='%233BA040'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23g)' stroke='%231A1A1A' stroke-width='2.2' stroke-linejoin='round'%3E%3Ccircle cx='24' cy='24' r='19'/%3E%3C/g%3E%3Cpath d='M15 24.5l6 6 12-13' stroke='%23fff' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cellipse cx='17' cy='13' rx='6' ry='3' fill='%23fff' opacity='.35'/%3E%3C/svg%3E") !important; }
+  .hp.hp.hp.hp.hp.hp a.hp-btn.hp-btn-line { width: 220px !important; height: 98px !important; padding: 6px 0 0 !important; font-size: 15.5px !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -6 230 102'%3E%3Cg transform='translate(0,3)' opacity='.12'%3E%3Ccircle cx='30' cy='40' r='22' fill='%233D6FA8'/%3E%3Ccircle cx='60' cy='26' r='25' fill='%233D6FA8'/%3E%3Ccircle cx='96' cy='20' r='27' fill='%233D6FA8'/%3E%3Ccircle cx='132' cy='22' r='26' fill='%233D6FA8'/%3E%3Ccircle cx='164' cy='30' r='23' fill='%233D6FA8'/%3E%3Ccircle cx='186' cy='44' r='19' fill='%233D6FA8'/%3E%3Ccircle cx='34' cy='62' r='20' fill='%233D6FA8'/%3E%3Ccircle cx='66' cy='70' r='22' fill='%233D6FA8'/%3E%3Ccircle cx='102' cy='72' r='23' fill='%233D6FA8'/%3E%3Ccircle cx='138' cy='70' r='22' fill='%233D6FA8'/%3E%3Ccircle cx='170' cy='62' r='20' fill='%233D6FA8'/%3E%3Ccircle cx='16' cy='52' r='18' fill='%233D6FA8'/%3E%3Ccircle cx='198' cy='54' r='17' fill='%233D6FA8'/%3E%3Crect x='17' y='29' width='182' height='44' rx='10' fill='%233D6FA8'/%3E%3C/g%3E%3Ccircle cx='30' cy='40' r='22' fill='%23BFDDF7'/%3E%3Ccircle cx='60' cy='26' r='25' fill='%23BFDDF7'/%3E%3Ccircle cx='96' cy='20' r='27' fill='%23BFDDF7'/%3E%3Ccircle cx='132' cy='22' r='26' fill='%23BFDDF7'/%3E%3Ccircle cx='164' cy='30' r='23' fill='%23BFDDF7'/%3E%3Ccircle cx='186' cy='44' r='19' fill='%23BFDDF7'/%3E%3Ccircle cx='34' cy='62' r='20' fill='%23BFDDF7'/%3E%3Ccircle cx='66' cy='70' r='22' fill='%23BFDDF7'/%3E%3Ccircle cx='102' cy='72' r='23' fill='%23BFDDF7'/%3E%3Ccircle cx='138' cy='70' r='22' fill='%23BFDDF7'/%3E%3Ccircle cx='170' cy='62' r='20' fill='%23BFDDF7'/%3E%3Ccircle cx='16' cy='52' r='18' fill='%23BFDDF7'/%3E%3Ccircle cx='198' cy='54' r='17' fill='%23BFDDF7'/%3E%3Crect x='17' y='29' width='182' height='44' rx='10' fill='%23BFDDF7'/%3E%3Ccircle cx='30' cy='40' r='19.5' fill='none' stroke='%236FA9E0' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='0 6'/%3E%3Ccircle cx='60' cy='26' r='22.5' fill='none' stroke='%236FA9E0' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='0 6'/%3E%3Ccircle cx='96' cy='20' r='24.5' fill='none' stroke='%236FA9E0' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='0 6'/%3E%3Ccircle cx='132' cy='22' r='23.5' fill='none' stroke='%236FA9E0' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='0 6'/%3E%3Ccircle cx='164' cy='30' r='20.5' fill='none' stroke='%236FA9E0' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='0 6'/%3E%3Ccircle cx='186' cy='44' r='16.5' fill='none' stroke='%236FA9E0' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='0 6'/%3E%3Ccircle cx='34' cy='62' r='17.5' fill='none' stroke='%236FA9E0' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='0 6'/%3E%3Ccircle cx='66' cy='70' r='19.5' fill='none' stroke='%236FA9E0' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='0 6'/%3E%3Ccircle cx='102' cy='72' r='20.5' fill='none' stroke='%236FA9E0' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='0 6'/%3E%3Ccircle cx='138' cy='70' r='19.5' fill='none' stroke='%236FA9E0' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='0 6'/%3E%3Ccircle cx='170' cy='62' r='17.5' fill='none' stroke='%236FA9E0' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='0 6'/%3E%3Ccircle cx='16' cy='52' r='15.5' fill='none' stroke='%236FA9E0' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='0 6'/%3E%3Ccircle cx='198' cy='54' r='14.5' fill='none' stroke='%236FA9E0' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='0 6'/%3E%3Ccircle cx='30' cy='40' r='17' fill='%23FFFFFF'/%3E%3Ccircle cx='60' cy='26' r='20' fill='%23FFFFFF'/%3E%3Ccircle cx='96' cy='20' r='22' fill='%23FFFFFF'/%3E%3Ccircle cx='132' cy='22' r='21' fill='%23FFFFFF'/%3E%3Ccircle cx='164' cy='30' r='18' fill='%23FFFFFF'/%3E%3Ccircle cx='186' cy='44' r='14' fill='%23FFFFFF'/%3E%3Ccircle cx='34' cy='62' r='15' fill='%23FFFFFF'/%3E%3Ccircle cx='66' cy='70' r='17' fill='%23FFFFFF'/%3E%3Ccircle cx='102' cy='72' r='18' fill='%23FFFFFF'/%3E%3Ccircle cx='138' cy='70' r='17' fill='%23FFFFFF'/%3E%3Ccircle cx='170' cy='62' r='15' fill='%23FFFFFF'/%3E%3Ccircle cx='16' cy='52' r='13' fill='%23FFFFFF'/%3E%3Ccircle cx='198' cy='54' r='12' fill='%23FFFFFF'/%3E%3Crect x='22' y='34' width='172' height='34' rx='10' fill='%23FFFFFF'/%3E%3Cg fill='none' stroke='%239AA3AE' stroke-width='1.6'%3E%3Cpath d='M62 -2v6'/%3E%3Cpath d='M150 -2v4'/%3E%3C/g%3E%3Ccircle cx='62' cy='8' r='2.6' fill='%232A2A2A'/%3E%3Ccircle cx='150' cy='8' r='2.6' fill='%232A2A2A'/%3E%3C/svg%3E") !important; }
+  /* 62단계: 대문 배경 · 메뉴 아이콘 · 기능 아이콘 · 구름 버튼 */
+  :host, .hp { --ic-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23F8F6F1'/%3E%3Cstop offset='1' stop-color='%23D6D2CA'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23g)' stroke='%23AFACA6' stroke-opacity='.18' stroke-width='1'%3E%3Cpath d='M24 5 4 22h6v20h28V22h6z' opacity='0'/%3E%3Crect x='10' y='21' width='28' height='21' rx='3'/%3E%3C/g%3E%3Cpath d='M24 4 3 22.5a2.5 2.5 0 0 0 3.3 3.7L24 10.6l17.7 15.6a2.5 2.5 0 0 0 3.3-3.7z' fill='%23EF4E42'/%3E%3Cpath d='M8 21 24 7.5 40 21' stroke='%23fff' stroke-opacity='.45' stroke-width='2' fill='none'/%3E%3Crect x='20' y='29' width='8' height='13' rx='2' fill='%238B5A3C'/%3E%3Crect x='12.5' y='27' width='5' height='5' rx='1' fill='%235FB4F0'/%3E%3Crect x='30.5' y='27' width='5' height='5' rx='1' fill='%235FB4F0'/%3E%3C/svg%3E"); --ic-target: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23F69E97'/%3E%3Cstop offset='1' stop-color='%23D2453A'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23g)' stroke='%23AC3830' stroke-opacity='.18' stroke-width='1'%3E%3Ccircle cx='24' cy='24' r='19'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='13' fill='%23fff'/%3E%3Ccircle cx='24' cy='24' r='8.5' fill='%23EF4E42'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%23fff'/%3E%3Cpath d='M24 24 40 8' stroke='%233D86E8' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M37 5l5 1 1 5-4-1z' fill='%23F6BE2C'/%3E%3C/svg%3E"); --ic-phones: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2394BCF2'/%3E%3Cstop offset='1' stop-color='%233676CC'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23g)' stroke='%232C60A7' stroke-opacity='.18' stroke-width='1'%3E%3Cpath d='M8 28a16 16 0 0 1 32 0v4h-5v-4a11 11 0 0 0-22 0v4H8z'/%3E%3Crect x='5' y='27' width='11' height='16' rx='5'/%3E%3Crect x='32' y='27' width='11' height='16' rx='5'/%3E%3C/g%3E%3Crect x='8' y='29.5' width='5' height='5' rx='2.5' fill='%23fff' opacity='.55'/%3E%3Crect x='35' y='29.5' width='5' height='5' rx='2.5' fill='%23fff' opacity='.55'/%3E%3C/svg%3E"); --ic-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='tEF4E42' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23F58C84'/%3E%3Cstop offset='1' stop-color='%23D2453A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='0' y='0' width='0' height='0' rx='5' fill='url(%23tEF4E42)'/%3E%3Crect x='2' y='1.5' width='13' height='6' rx='3' fill='%23fff' opacity='.5'/%3E%3Crect x='5' y='18.0' width='5' height='12' rx='2.5' fill='%23EF4E42'/%3E%3Crect x='12.5' y='12.0' width='5' height='24' rx='2.5' fill='%23FF9F1C'/%3E%3Crect x='20' y='7.0' width='5' height='34' rx='2.5' fill='%23F6BE2C'/%3E%3Crect x='27.5' y='12.0' width='5' height='24' rx='2.5' fill='%2343B649'/%3E%3Crect x='35' y='17.0' width='5' height='14' rx='2.5' fill='%233D86E8'/%3E%3Cg fill='%23fff' opacity='.45'%3E%3Crect x='6' y='19.5' width='3' height='3' rx='1.5'/%3E%3Crect x='13.5' y='13.5' width='3' height='3' rx='1.5'/%3E%3Crect x='21' y='8.5' width='3' height='3' rx='1.5'/%3E%3Crect x='28.5' y='13.5' width='3' height='3' rx='1.5'/%3E%3Crect x='36' y='18.5' width='3' height='3' rx='1.5'/%3E%3C/g%3E%3C/svg%3E"); --ic-checkc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2398D79B'/%3E%3Cstop offset='1' stop-color='%233BA040'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23g)' stroke='%23308335' stroke-opacity='.18' stroke-width='1'%3E%3Ccircle cx='24' cy='24' r='19'/%3E%3C/g%3E%3Cpath d='M15 24.5l6 6 12-13' stroke='%23fff' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cellipse cx='17' cy='13' rx='6' ry='3' fill='%23fff' opacity='.35'/%3E%3C/svg%3E"); }
+  .hp.hp.hp.hp.hp { background: #FDFFFA !important; }
+  .hp.hp.hp.hp.hp .hp-hero::before { background: #FDFFFA !important; }
+  .hp.hp.hp.hp.hp :is(.hp-feats, .hp-vpop) { box-shadow: 0 0 0 1440px #FDFFFA !important; background-color: #FDFFFA !important; }
+  .hp.hp.hp.hp.hp :is(.hp-sec, .hp-panel, section) { background-color: #FDFFFA !important; background-image: none !important; box-shadow: 0 0 0 1440px #FDFFFA !important; }
+  .hp.hp.hp.hp.hp :is(.hp-sec, .hp-panel, section)::before { background-color: #FDFFFA !important; }
+  .hp.hp.hp.hp.hp .hp-hero { box-shadow: none !important; }
+  .hp.hp.hp.hp.hp :is(.hp-sec, .hp-panel, .hp-feats, .hp-vpop, .hp-main) { background-color: transparent; }
+  .hp.hp.hp.hp.hp .hp-mlink { display: inline-flex !important; align-items: center; gap: 7px; }
+  .hp.hp.hp.hp.hp .hp-mico { width: 22px; height: 22px; flex: none; background: center / contain no-repeat; filter: drop-shadow(0 2px 2px rgba(16,24,47,.18)); }
+  .hp.hp.hp.hp.hp .hp-mico-home { background-image: var(--ic-home); } .hp.hp.hp.hp.hp .hp-mico-target { background-image: var(--ic-target); } .hp.hp.hp.hp.hp .hp-mico-book { background-image: var(--ic-book); }
+  .hp.hp.hp.hp.hp .hp-fico.hp-fico3 { width: 46px !important; height: 46px !important; background-color: transparent !important; background-position: center !important; background-size: contain !important; background-repeat: no-repeat !important; box-shadow: none !important; border: 0 !important; filter: drop-shadow(0 3px 3px rgba(16,24,47,.18)); }
+  .hp.hp.hp.hp.hp .hp-fico.hp-fico3 > * { display: none !important; }
+  .hp.hp.hp.hp.hp .hp-fico-phones { background-image: var(--ic-phones) !important; } .hp.hp.hp.hp.hp .hp-fico-wave { background-image: var(--ic-wave) !important; }
+  .hp.hp.hp.hp.hp .hp-fico-book { background-image: var(--ic-book) !important; } .hp.hp.hp.hp.hp .hp-fico-check { background-image: var(--ic-checkc) !important; }
+  .hp.hp.hp.hp.hp a.hp-btn.hp-btn-line { display: inline-flex !important; align-items: center; justify-content: center; gap: 8px; width: 280px !important; height: 102px !important; padding: 14px 0 0 !important; border: 0 !important; border-radius: 0 !important;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -6 280 102'%3E%3Cg transform='translate(0,3)' opacity='.12'%3E%3Ccircle cx='40' cy='55' r='30' fill='%233D6FA8'/%3E%3Ccircle cx='78' cy='38' r='32' fill='%233D6FA8'/%3E%3Ccircle cx='122' cy='30' r='34' fill='%233D6FA8'/%3E%3Ccircle cx='166' cy='34' r='33' fill='%233D6FA8'/%3E%3Ccircle cx='206' cy='44' r='30' fill='%233D6FA8'/%3E%3Ccircle cx='232' cy='60' r='25' fill='%233D6FA8'/%3E%3Ccircle cx='28' cy='66' r='22' fill='%233D6FA8'/%3E%3Crect x='18' y='44' width='226' height='42' rx='20' fill='%233D6FA8'/%3E%3C/g%3E%3Ccircle cx='40' cy='55' r='30' fill='%23BFDDF7'/%3E%3Ccircle cx='78' cy='38' r='32' fill='%23BFDDF7'/%3E%3Ccircle cx='122' cy='30' r='34' fill='%23BFDDF7'/%3E%3Ccircle cx='166' cy='34' r='33' fill='%23BFDDF7'/%3E%3Ccircle cx='206' cy='44' r='30' fill='%23BFDDF7'/%3E%3Ccircle cx='232' cy='60' r='25' fill='%23BFDDF7'/%3E%3Ccircle cx='28' cy='66' r='22' fill='%23BFDDF7'/%3E%3Crect x='18' y='44' width='226' height='42' rx='20' fill='%23BFDDF7'/%3E%3Ccircle cx='40' cy='55' r='27' fill='none' stroke='%236FA9E0' stroke-width='2.6' stroke-linecap='round' stroke-dasharray='0 7'/%3E%3Ccircle cx='78' cy='38' r='29' fill='none' stroke='%236FA9E0' stroke-width='2.6' stroke-linecap='round' stroke-dasharray='0 7'/%3E%3Ccircle cx='122' cy='30' r='31' fill='none' stroke='%236FA9E0' stroke-width='2.6' stroke-linecap='round' stroke-dasharray='0 7'/%3E%3Ccircle cx='166' cy='34' r='30' fill='none' stroke='%236FA9E0' stroke-width='2.6' stroke-linecap='round' stroke-dasharray='0 7'/%3E%3Ccircle cx='206' cy='44' r='27' fill='none' stroke='%236FA9E0' stroke-width='2.6' stroke-linecap='round' stroke-dasharray='0 7'/%3E%3Ccircle cx='232' cy='60' r='22' fill='none' stroke='%236FA9E0' stroke-width='2.6' stroke-linecap='round' stroke-dasharray='0 7'/%3E%3Ccircle cx='28' cy='66' r='19' fill='none' stroke='%236FA9E0' stroke-width='2.6' stroke-linecap='round' stroke-dasharray='0 7'/%3E%3Crect x='21' y='47' width='220' height='36' rx='17' fill='none' stroke='%236FA9E0' stroke-width='2.6' stroke-linecap='round' stroke-dasharray='0 7'/%3E%3Ccircle cx='40' cy='55' r='24' fill='%23FFFFFF'/%3E%3Ccircle cx='78' cy='38' r='26' fill='%23FFFFFF'/%3E%3Ccircle cx='122' cy='30' r='28' fill='%23FFFFFF'/%3E%3Ccircle cx='166' cy='34' r='27' fill='%23FFFFFF'/%3E%3Ccircle cx='206' cy='44' r='24' fill='%23FFFFFF'/%3E%3Ccircle cx='232' cy='60' r='19' fill='%23FFFFFF'/%3E%3Ccircle cx='28' cy='66' r='16' fill='%23FFFFFF'/%3E%3Crect x='24' y='50' width='214' height='30' rx='14' fill='%23FFFFFF'/%3E%3C/svg%3E") center / 100% 100% no-repeat !important; box-shadow: none !important; color: #2F6FB5 !important; font-weight: 800 !important; font-size: 17px !important; transition: transform .15s; }
+  .hp.hp.hp.hp.hp a.hp-btn.hp-btn-line:hover { transform: translateY(-2px) scale(1.02); background-color: transparent !important; }
+  .hp.hp.hp.hp.hp a.hp-btn.hp-btn-line svg { color: #2F6FB5 !important; stroke: currentColor; }
+  .hp.hp.hp.hp.hp a.hp-btn.hp-btn-line::before, .hp.hp.hp.hp.hp a.hp-btn.hp-btn-line::after { display: none !important; }
   .hp.hp.hp.hp .hp-foot::before { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path fill='%23D1E8FC' d='M0 34C220 6 470 8 720 28S1210 52 1440 22V60H0Z'/></svg>") no-repeat 0 0 / 100% 100% !important; }
 `;
   // 이미지 우선순위: 관리자가 올린 그림 → 관리자가 적은 URL → (노래만) 유튜브 미리보기 이미지 → 기본 그림
@@ -9246,8 +9363,8 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     gWrap.addEventListener("keydown", ev => { if (ev.key === "Escape") { gSet(false); gBtn.focus(); } });
     gWrap.addEventListener("focusout", ev => { if (!gWrap.contains(ev.relatedTarget)) gSet(false); });
     document.addEventListener("click", ev => { if (!ev.composedPath().includes(gWrap)) gSet(false); });
-    const MENU = [["hp-home", "홈"], ["hp-goals", "학습 목표"], ["hp-method", "학습 방법"], ["hp-vpop", "V-POP"]];
-    const menuBtns = MENU.map(([id, label]) => { const a = el("a", { class: "hp-mlink", href: "#" + id, "data-target": id, text: label });
+    const MENU = [["hp-home", "홈", "home"], ["hp-goals", "학습 목표", "target"], ["hp-method", "학습 방법", "book"]];   // 63단계: 머리 줄에서는 숨김(CSS)   // 62단계: V-POP 메뉴 뺌 · 글씨 앞 아이콘
+    const menuBtns = MENU.map(([id, label, ico]) => { const a = el("a", { class: "hp-mlink", href: "#" + id, "data-target": id }, [el("span", { class: "hp-mico hp-mico-" + ico, "aria-hidden": "true" }), el("span", { class: "hp-mtxt", text: label })]);
       a.addEventListener("click", ev => { ev.preventDefault(); goSection(id); head.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }); return a; });
     const brand = el("a", { class: "hp-brand", href: "#/", "aria-label": "노래 베트남어 홈" }, [hpIco("wave", "hp-logo-wave"), el("span", { text: "노래 베트남어" })]);
     brand.addEventListener("click", ev => { ev.preventDefault(); goSection("hp-home"); });
@@ -9500,7 +9617,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const feats = el("section", { class: "hp-feats", "aria-label": "핵심 학습 기능" }, [
       ["phones", "노래로 듣기·말하기 연습", "실제 노래로 자연스럽게 학습"], ["wave", "여섯 가지 성조 익히기", "성조의 높낮이를 듣고 반복 연습"],
       ["book", "가사로 배우는 어휘와 표현", "노래 속 유용한 단어와 문장 학습"], ["check", "퀴즈와 과제로 실력 점검", "학습 내용을 문제로 확인하고 과제 제출"]].map(([ic, h, p]) =>
-      el("div", { class: "hp-feat" }, [el("span", { class: "hp-fico" }, [hpIco(ic)]), el("div", null, [el("h3", { text: h }), el("p", { text: p })])])));
+      el("div", { class: "hp-feat" }, [el("span", { class: "hp-fico hp-fico3 hp-fico-" + ic }, [hpIco(ic)]), el("div", null, [el("h3", { text: h }), el("p", { text: p })])])));
 
     /* V-POP: 가수 · 노래 소개(관리자가 등록한 실제 데이터만) */
     const artistGrid = el("div", { class: "hp-grid4" }), songGrid = el("div", { class: "hp-grid4" });
@@ -9540,7 +9657,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         el("div", { class: "hp-grow" }, GOALS.map(([ic, h, p], k) => el("article", { class: "hp-gi rv", "data-rv": "up", style: "--d:" + (k * 0.09) + "s" }, [
           el("span", { class: "hp-gico" }, [hpIco(ic)]), el("h3", { text: h }), el("p", { text: p })])))])]);
     /* 학습 방법 — 샌드 패널(번호 카드 7개 + 바깥 상자 없는 15주 타임라인) */
-    const flow = [["note", "노래 선택", "이번 주 노래를 고릅니다"], ["phones", "노래 듣기", "영상과 함께 끝까지"], ["book", "가사와 어휘 학습", "번역 · 핵심 단어"], ["wave", "성조·발음 연습", "한 줄씩 따라 하기"], ["quiz", "퀴즈", "배운 내용 점검"], ["mic", "녹음 과제", "따라 부르기 제출"], ["chat", "교수자 피드백", "발음 · 표현 코멘트"]];
+    const flow = [["note", "노래 선택", "이번 주 노래를 고릅니다"], ["phones", "노래 듣기", "영상과 함께 끝까지"], ["book", "가사와 어휘 학습", "번역 · 핵심 단어"], ["wave", "성조·발음 연습", "한 줄씩 따라 하기"], ["quiz", "퀴즈", "배운 내용 점검"]];
     const WEEKS = [["1주", "오리엔테이션 · 수준 진단"], ["2~7주", "주차별 노래 학습 · 단어 과제"], ["8주", "중간평가"], ["9~14주", "노래 학습 · 응용 활동 · 피드백"], ["15주", "기말평가 · 학습 성과 발표"]];
     const method = el("section", { class: "hp-sec hp-method hp-panel pv-sand", id: "hp-method" }, [
       el("div", { class: "hp-phead rv", "data-rv": "up" }, [el("div", null, [el("p", { class: "hp-skick", text: "HOW IT WORKS" }), el("h2", { class: "hp-sh hp-shi" }, [shIco("method"), el("span", { text: "학습 방법" })])])]),
@@ -9553,7 +9670,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
           style: "--d:" + (k * 0.07) + "s;--fr:" + PC[k][0] + ";--pin:" + PC[k][1] + ";--ac:" + PC[k][2] }, [el("span", { class: "hp-pin", "aria-hidden": "true" }),
           el("div", { class: "hp-pin-in" }, [el("span", { class: "hp-pico" }, [hpIco(ic)]), el("span", { class: "hp-pno", text: String(k + 1).padStart(2, "0") }), el("b", { text: h }), el("span", { class: "hp-pp", text: p })])])))]);
       })(),
-      el("div", { class: "hp-tl rv", "data-rv": "draw" }, [el("h3", { text: "15주 수업 흐름" }), el("ol", null, WEEKS.map(([w, x], k) =>
+      false && el("div", { class: "hp-tl rv", "data-rv": "draw" }, [el("h3", { text: "15주 수업 흐름" }), el("ol", null, WEEKS.map(([w, x], k) =>
         el("li", { class: k === 2 || k === 4 ? "ev" : "", style: "--d:" + (0.25 + k * 0.12) + "s" }, [el("span", { class: "tl-dot", "aria-hidden": "true" }), el("b", { text: w }), el("span", { text: x })])))])]);
     /* 58단계: V-POP 소개(메뉴 V-POP → 이 구역) — 흐름은 필름 스트립으로 */
     const ERAS = [
@@ -15178,12 +15295,12 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   function renderPracticePick(next) {
     const songs = Repo.getSongs().filter(s => s.status === "ready");
     setView([el("h2", { text: "과제" }),
-      el("p", { class: "hint", text: "곡을 고르면 핵심 단어 6가지 과제를 할 수 있습니다. 한 기록은 교수자가 확인합니다." }),
+      el("p", { class: "hint", text: "곡을 고르면 핵심 단어 5가지 과제를 할 수 있습니다. 한 기록은 교수자가 확인합니다." }),
       el("ul", { class: "songs" }, songs.map(s => {
         const done = Progress.doneKinds(s.id).size;
         return el("li", null, [el("a", { class: "song", href: "#/assignments/" + s.id }, [thumbNode(s),
           el("span", { class: "body" }, [el("span", { class: "title", lang: "vi", text: s.title }), el("br"), el("span", { class: "artist", lang: "vi", text: s.artist })]),
-          el("span", { class: "tags" }, [el("span", { class: "tag", text: "과제 " + done + "/6" })])])]);
+          el("span", { class: "tags" }, [el("span", { class: "tag", text: "과제 " + done + "/5" })])])]);
       }))], "assignments");
     window.scrollTo(0, 0);
   }
@@ -15204,14 +15321,13 @@ if (typeof module !== "undefined") module.exports = UploadKit;
           HW_KINDS.map(([k, label]) => el("span", { class: "hw-seg" + (done.has(k) ? " on" : ""), title: label + (done.has(k) ? " · 완료" : " · 아직") }))),
         el("div", { class: "hw-g-lbl" }, HW_KINDS.map(([k, label]) => el("span", { class: done.has(k) ? "on" : "", text: label })))]);
       body = [gauge,
-        el("p", { class: "small muted", text: "아래 6가지를 끝까지 하면 게이지가 다 찹니다. 핵심 단어 " + words.length + "개 · 뜻이 있는 단어 " + withMeaning + "개 · 선생님이 학생별로 확인합니다." }),
+        el("p", { class: "small muted", text: "아래 5가지를 끝까지 하면 게이지가 다 찹니다. 핵심 단어 " + words.length + "개 · 뜻이 있는 단어 " + withMeaning + "개 · 선생님이 학생별로 확인합니다." }),
         el("div", { class: "pcards" }, [
           card("flash", "플래시카드", "단어를 보고 뜻 떠올리기", "#/practice/" + id + "/flash"),
           card("meaning", "뜻 고르기", "4지선다", "#/practice/" + id + "/meaning"),
           card("blank", "빈칸 고르기", "가사 빈칸에 알맞은 단어", "#/practice/" + id + "/blank"),
           card("tone", "성조 고르기", "같은 글자, 다른 성조", "#/practice/" + id + "/tone"),
-          card("game", "30초 게임", "짝 맞추기", "#/practice/" + id + "/game"),
-          card("list", "단어 목록 · 뜻", "핵심 단어 " + words.length + "개 한눈에 보기", "#/words/" + id)])];
+          card("game", "30초 게임", "짝 맞추기", "#/practice/" + id + "/game")])];
     }
     setView([el("h2", { text: "과제" }), hwSongPick(id), el("h3", { class: "hw-song", lang: "vi", text: s.title + " — " + s.artist })].concat(body), "assignments");
     Progress.touch(id);
@@ -16351,7 +16467,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     sel.addEventListener("change", () => { qhClass = sel.value; Course.set(sel.value); renderWordHomework(); });
     const box = el("div", null, [el("p", { class: "muted", text: "불러오는 중…" })]);
     setView([el("h2", { text: "과제 · 학생별 현황" }),
-      el("p", { class: "hint", text: "과제를 따로 내지 않습니다. 과제는 주차별 곡의 핵심 단어 6가지(플래시카드 · 뜻 고르기 · 빈칸 고르기 · 성조 고르기 · 30초 게임 · 단어 목록)이고, 학생이 끝까지 하면 여기에 바로 표시됩니다." }),
+      el("p", { class: "hint", text: "과제를 따로 내지 않습니다. 과제는 주차별 곡의 핵심 단어 5가지(플래시카드 · 뜻 고르기 · 빈칸 고르기 · 성조 고르기 · 30초 게임)이고, 학생이 끝까지 하면 여기에 바로 표시됩니다." }),
       el("div", { class: "add-row" }, [el("label", { for: "qh-cls", text: "교과목" }), sel]), box], "assign");
     (async () => {
       let weeks, people;
@@ -16365,11 +16481,11 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       const head = el("tr", null, [el("th", { text: "이름" })].concat(W.map(w => { const so = Repo.getSong(w.song_id);
         return el("th", { class: "qh-wk" + (w.week_no === now ? " now" : ""), title: so ? so.title : "" }, [el("span", { text: w.week_no + "주" }), el("small", { lang: "vi", text: so ? so.title : "" })]); }), [el("th", { text: "다 한 주차" })]));
       const body = S.map(p => { let full = 0;
-        const tds = W.map(w => { const n = cnt(p.user_id, w.song_id); if (n >= 6) full++;
-          return el("td", { class: "qh-c hw-c " + (n >= 6 ? "ok" : n > 0 ? "part" : (due(w) ? "no" : "wait")), title: n + " / 6", text: n >= 6 ? "✓" : (n > 0 ? n + "/6" : (due(w) ? "0/6" : "·")) }); });
+        const tds = W.map(w => { const n = cnt(p.user_id, w.song_id); if (n >= 5) full++;
+          return el("td", { class: "qh-c hw-c " + (n >= 5 ? "ok" : n > 0 ? "part" : (due(w) ? "no" : "wait")), title: n + " / 5", text: n >= 5 ? "✓" : (n > 0 ? n + "/5" : (due(w) ? "0/5" : "·")) }); });
         return el("tr", null, [el("td", { class: "nowrap" }, [el("a", { href: "#/status/" + p.user_id, text: p.display_name })])].concat(tds, [el("td", { class: "nowrap", text: full + " / " + W.length })])); });
-      const foot = el("tr", { class: "qh-foot" }, [el("td", { text: "다 한 학생" })].concat(W.map(w => el("td", { class: "qh-c", text: S.filter(p => cnt(p.user_id, w.song_id) >= 6).length + "/" + S.length })), [el("td", { text: "" })]));
-      fill(box, el("section", { class: "card" }, [el("p", { class: "small muted", text: "✓ 6가지 다 함 · 3/6 하는 중 · 0/6 아직 안 함(이번 주까지) · · 아직 차례가 아님. 이름을 누르면 그 학생의 학습 현황을 봅니다." }),
+      const foot = el("tr", { class: "qh-foot" }, [el("td", { text: "다 한 학생" })].concat(W.map(w => el("td", { class: "qh-c", text: S.filter(p => cnt(p.user_id, w.song_id) >= 5).length + "/" + S.length })), [el("td", { text: "" })]));
+      fill(box, el("section", { class: "card" }, [el("p", { class: "small muted", text: "✓ 5가지 다 함 · 3/5 하는 중 · 0/5 아직 안 함(이번 주까지) · · 아직 차례가 아님. 이름을 누르면 그 학생의 학습 현황을 봅니다." }),
         S.length ? el("div", { class: "tbl-wrap" }, [el("table", { class: "qz-table qh-table hw-table" }, [el("thead", null, [head]), el("tbody", null, body.concat([foot]))])]) : el("p", { class: "muted", text: "아직 수강생이 없습니다." })]));
     })();
     window.scrollTo(0, 0);
@@ -17489,7 +17605,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
         big("#/learn", "list", "전체 곡", "곡 목록 · 검색"),
         big("#/weeks", "weeks", "주차별 학습", "1~15주차 한 주 한 곡"),
         big("#/classes", "classes", "내 교과목", "교과목 코드로 수강 등록"),
-        big("#/assignments", "assignments", "과제", "핵심 단어 6가지", "assign"),
+        big("#/assignments", "assignments", "과제", "핵심 단어 5가지", "assign"),
         big("#/me", "me", "마이페이지", "나의 정보 · 피드백"));
       if (Server.canTeach()) {
         const sw = el("button", { type: "button", class: "mode-btn" }, [el("span", { class: "lbl", text: "교수자 화면으로" })]);
