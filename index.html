@@ -5052,6 +5052,12 @@
   html body:not(.anon):not(.v2x) main#view#view#view#view#view table thead th { border-radius: 0 !important; background: #F4F6F9 !important; }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view table th:first-child, html body:not(.anon):not(.v2x) main#view#view#view#view#view table td:first-child { border-radius: 0 !important; }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view table tbody tr td { border-bottom: 1px solid #ECEFF3 !important; background: transparent !important; }
+
+  /* 42단계: 페이지 제목 글씨 조금 작게 · 숫자 칸(stat) 바깥 틀 없앰 */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view h2 { font-size: clamp(21px, 1.7vw, 25px) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view h2 .t-ico .chick, html body:not(.anon):not(.v2x) main#view#view#view#view#view .t-ico .chick { width: 24px !important; height: 24px !important; min-width: 24px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat-grid .stat { background: transparent !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; backdrop-filter: none !important; padding: 4px 0 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat-grid .stat::before, html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat-grid .stat::after { display: none !important; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
