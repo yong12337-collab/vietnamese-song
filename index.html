@@ -5188,7 +5188,7 @@
   html body:not(.anon):not(.v2x) main#view#view#view#view#view table { border-top: 0 !important; }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view table thead th { background: rgba(238,243,250,.9) !important; }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view :is(button, .btn).primary { background: linear-gradient(135deg, #3FB6F2, #2D8BE8) !important; color: #fff !important; border: 0 !important; box-shadow: 0 4px 12px rgba(45,139,232,.28) !important; }
-  html body:not(.anon):not(.v2x) main#view#view#view#view#view :is(button, .btn):not(.primary):not(.pz-b):not(.danger):not(.eb-del):not(.tag):not([role="tab"]) { background: rgba(255,255,255,.85) !important; color: #2A3344 !important; border: 0 !important; box-shadow: inset 0 0 0 1px rgba(200,210,222,.8), 0 2px 6px rgba(90,110,140,.06) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view :is(button, .btn):not(.primary):not(.pz-b):not(.danger):not(.eb-del):not(.tag):not([role="tab"]):not(.ck-c) { background: rgba(255,255,255,.85) !important; color: #2A3344 !important; border: 0 !important; box-shadow: inset 0 0 0 1px rgba(200,210,222,.8), 0 2px 6px rgba(90,110,140,.06) !important; }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view :is(input[type=text], input[type=search], input[type=url], input[type=email], input[type=number], select, textarea) { background: rgba(255,255,255,.9) !important; border: 1px solid rgba(200,210,222,.9) !important; border-radius: 12px !important; box-shadow: none !important; }
   html body:not(.anon):not(.v2x) > footer.app-footer, html body:not(.anon):not(.v2x).lobby > footer.app-footer { background: var(--hb) !important; }
   /* 학생 과목 고르기(입장) 화면 */
@@ -5320,6 +5320,104 @@
   /* 대시보드·목록의 일반 유리판: 살짝 더 맑게 */
   html body:not(.anon):not(.v2x) main#view#view#view#view#view :is(section, details, div, form).card { backdrop-filter: blur(18px) saturate(1.2); }
   html body:not(.anon):not(.v2x) { background: radial-gradient(900px 500px at 8% 0%, rgba(214,236,252,.7), transparent 60%), radial-gradient(800px 500px at 100% 30%, rgba(232,226,250,.55), transparent 60%), linear-gradient(170deg, #F7F9FB 0%, #EEF2F7 55%, #E9EDF2 100%) !important; background-attachment: fixed !important; }
+
+  /* ===== 50단계: 머리 줄 3칸(왼쪽 · 가운데 · 오른쪽) + 교과목 목록 + 프로필 + 출석 달력 ===== */
+  html body.topnav:not(.anon):not(.v2x) > header .top-row.top-row.top-row { display: grid !important; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr) !important; align-items: center !important; column-gap: 20px !important; }
+  html body.topnav:not(.anon):not(.v2x) > header nav#mainNav#mainNav#mainNav#mainNav#mainNav#mainNav { position: static !important; transform: none !important; grid-column: 2; justify-self: center; }
+  html body.topnav:not(.anon):not(.v2x) > header .tn-left { grid-column: 1; display: flex; align-items: center; gap: 14px; min-width: 0; justify-self: start; }
+  html body.topnav:not(.anon):not(.v2x) > header .tn-left > h1 { margin: 0 !important; flex: none; }
+  html body.topnav:not(.anon):not(.v2x) > header .tn-right { grid-column: 3; display: flex; align-items: center; gap: 10px; justify-self: end; }
+  html body.topnav:not(.anon):not(.v2x) > header .tn-right .tn-set { margin-left: 0 !important; }
+  html body.topnav:not(.anon):not(.v2x) > header .tn-cm { position: relative; }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-btn { display: inline-flex; align-items: center; gap: 8px; max-width: 340px; height: 38px; padding: 0 14px 0 16px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 800; color: #fff;
+    background: linear-gradient(135deg, #3FB6F2, #2D8BE8); box-shadow: 0 4px 12px rgba(45,139,232,.3); }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-btn .cm-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-btn .cm-car { font-size: 11px; opacity: .9; transition: transform .15s; }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-btn[aria-expanded="true"] .cm-car { transform: rotate(180deg); }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-panel { position: absolute; left: 0; top: calc(100% + 12px); z-index: 80; width: 320px; max-height: calc(100vh - 100px); overflow: auto; display: grid; gap: 2px; padding: 10px;
+    background: rgba(255,255,255,.97); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.95); border-radius: 20px; box-shadow: 0 0 0 1px rgba(200,210,222,.5), 0 18px 40px rgba(60,80,120,.2); }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-panel[hidden] { display: none !important; }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-head { margin: 4px 12px 4px; font-size: 11.5px; font-weight: 800; color: #8A94A6; letter-spacing: .04em; }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-empty { margin: 6px 12px; font-size: 13.5px; color: #6B7484; }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-panel .cm-item { display: flex !important; align-items: center; gap: 10px; width: 100%; padding: 10px 12px !important; border-radius: 12px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; min-height: 0 !important;
+    font: inherit; font-size: 14.5px !important; font-weight: 600; color: #2A3344 !important; text-align: left; text-decoration: none !important; cursor: pointer; }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-panel .cm-item:hover { background: #EEF3FC !important; }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-panel .cm-item.on { background: #E3EDFD !important; color: #1D5FC9 !important; font-weight: 800; }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 2px #C3CEDE; }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-item.on .cm-dot { box-shadow: inset 0 0 0 3px #2D8BE8; background: #fff; }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-t { white-space: normal; line-height: 1.35; }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-panel hr { border: 0; height: 1px; background: #E8EDF4; margin: 6px 4px; }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-plus { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #E3EDFD; color: #2D8BE8; font-weight: 900; font-size: 15px; line-height: 1; }
+  html body.topnav:not(.anon):not(.v2x) > header .cm-panel .cm-add { color: #1D5FC9 !important; font-weight: 700; }
+  /* 프로필(이름 · 역할 + 로그아웃) */
+  html body:not(.anon):not(.v2x) > header #userBox#userBox#userBox#userBox#userBox .top-prof { display: inline-flex !important; align-items: center !important; gap: 10px !important; height: 44px !important; padding: 4px 4px 4px 4px !important; margin: 0 !important; border: 0 !important; border-radius: 999px !important;
+    background: rgba(255,255,255,.8) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.95), 0 4px 12px rgba(70,100,150,.12) !important; }
+  html body:not(.anon):not(.v2x) > header #userBox#userBox#userBox#userBox#userBox .top-prof .tp-ava { display: grid !important; place-items: center !important; width: 36px !important; height: 36px !important; min-width: 36px !important; border-radius: 50% !important; border: 0 !important; margin: 0 !important;
+    background: linear-gradient(140deg, #5CC8F5, #2D8BE8) !important; color: #fff !important; font-size: 15px !important; font-weight: 800 !important; box-shadow: 0 3px 8px rgba(45,139,232,.3) !important; }
+  html body:not(.anon):not(.v2x) > header #userBox#userBox#userBox#userBox#userBox .top-prof .tp-text { display: flex !important; flex-direction: column !important; justify-content: center; line-height: 1.15 !important; padding-right: 2px; }
+  html body:not(.anon):not(.v2x) > header #userBox#userBox#userBox#userBox#userBox .top-prof .tp-name { display: block !important; font-size: 13.5px !important; font-weight: 800 !important; color: #1F2A3D !important; white-space: nowrap; max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
+  html body:not(.anon):not(.v2x) > header #userBox#userBox#userBox#userBox#userBox .top-prof .tp-role { display: block !important; font-size: 11px !important; font-weight: 600 !important; color: #7A8597 !important; white-space: nowrap; }
+  html body:not(.anon):not(.v2x) > header #userBox#userBox#userBox#userBox#userBox .top-prof .hp-out { display: grid !important; place-items: center !important; width: 36px !important; height: 36px !important; border-radius: 50% !important; border: 0 !important; margin: 0 0 0 2px !important; padding: 0 !important; cursor: pointer;
+    background: #F1F5FB !important; color: #51607A !important; box-shadow: none !important; }
+  html body:not(.anon):not(.v2x) > header #userBox#userBox#userBox#userBox#userBox .top-prof .hp-out:hover { background: #FDECEF !important; color: #E0475F !important; }
+  html body:not(.anon):not(.v2x) > header #userBox#userBox#userBox#userBox#userBox .top-prof::before, html body:not(.anon):not(.v2x) > header #userBox#userBox#userBox#userBox#userBox .top-prof::after { display: none !important; }
+  /* 긴 값(날짜 등)은 숫자 칸에서 작게 */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat-grid .stat.stat strong.long { font-size: clamp(16px, 1.45vw, 22px) !important; line-height: 1.3 !important; padding-top: 10px !important; white-space: nowrap !important; overflow: hidden; text-overflow: clip; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat-grid .stat.stat strong { overflow-wrap: anywhere; }
+  /* 출석 달력 */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view section.card.ck-cal { max-width: none; padding: 26px 34px 22px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-title { display: flex; align-items: baseline; gap: 8px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-y { font-size: 16px; font-weight: 700; color: #7A8597; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-m { font-size: 30px; font-weight: 900; color: #141A26; letter-spacing: -.02em; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-sum { padding: 4px 11px; border-radius: 999px; background: #E3EDFD; color: #1D5FC9; font-size: 13px; font-weight: 800; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-navs { margin-left: auto; display: flex; gap: 6px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-navs button.ck-nav { display: grid !important; place-items: center; width: 38px; height: 38px; padding: 0 !important; border-radius: 50% !important; min-height: 0 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-navs button.ck-today { height: 38px; padding: 0 14px !important; border-radius: 999px !important; font-size: 13.5px !important; min-height: 0 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-navs button:disabled { opacity: .35; cursor: default; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 6px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-h { text-align: center; font-size: 13px; font-weight: 700; color: #7A8597; padding: 6px 0 10px; border-bottom: 1px solid #E8EDF4; margin-bottom: 6px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-h.sun { color: #E0607A; } html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-h.sat { color: #3B82D6; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c { position: relative; display: grid; place-items: center; height: 58px; margin: 0; padding: 0; border: 0 !important; background: none !important; box-shadow: none !important; font: inherit; color: #3A4458; min-height: 0 !important; width: auto !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c .ck-d { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-size: 15.5px; font-weight: 600; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c.sun .ck-d { color: #E0607A; } html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c.sat .ck-d { color: #3B82D6; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c.future .ck-d { color: #B9C2D0; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c.on .ck-d { background: linear-gradient(140deg, #5CC8F5, #2D8BE8); color: #fff !important; font-weight: 800; box-shadow: 0 6px 14px rgba(45,139,232,.3); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c .ck-mark { position: absolute; left: 50%; top: 50%; transform: translate(10px, 8px); width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #2D8BE8; box-shadow: 0 2px 6px rgba(45,139,232,.3); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c.today:not(.on) .ck-d { background: #fff; color: #1D5FC9 !important; font-weight: 800; box-shadow: inset 0 0 0 2px #5CB4F0, 0 0 0 5px rgba(92,180,240,.16); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view button.ck-c.tap { cursor: pointer; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view button.ck-c.tap:hover .ck-d { background: #E3F1FD; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c .ck-tip { position: absolute; bottom: -2px; font-size: 10.5px; font-weight: 800; color: #2D8BE8; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-note { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid #E8EDF4; font-size: 13.5px; color: #6B7484; }
+  html body.topnav:not(.anon):not(.v2x) > header .tn-cm button.cm-btn.cm-btn { background: linear-gradient(135deg, #3FB6F2, #2D8BE8) !important; color: #fff !important; border: 0 !important; box-shadow: 0 4px 12px rgba(45,139,232,.3) !important; height: 38px !important; min-height: 0 !important; padding: 0 14px 0 16px !important; border-radius: 999px !important; font-size: 14px !important; font-weight: 800 !important; width: auto !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-navs button.ck-nav.ck-nav { width: 38px !important; height: 38px !important; min-width: 38px !important; padding: 0 !important; border-radius: 50% !important; display: grid !important; place-items: center !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-navs button.ck-today.ck-today { height: 38px !important; padding: 0 16px !important; border-radius: 999px !important; font-size: 13.5px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-grid button.ck-c.ck-c { background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; height: 58px !important; width: auto !important; border-radius: 0 !important; color: inherit !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-c .ck-tip { display: none !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-grid .ck-c.ck-c.ck-c { outline: 0 !important; background: none !important; box-shadow: none !important; border: 0 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .ck-grid button.ck-c:focus-visible .ck-d { outline: 2px solid #2D8BE8; outline-offset: 3px; }
+  /* 51단계: 화면 바꾸기 스위치 · 설정 아이콘 */
+  html body.topnav:not(.anon):not(.v2x) > header button.vt.vt { position: relative; display: inline-grid !important; grid-template-columns: 1fr 1fr; align-items: center; width: 132px !important; height: 40px !important; min-height: 0 !important; padding: 4px !important; margin: 0 !important; border: 0 !important; border-radius: 999px !important; cursor: pointer;
+    background: rgba(255,255,255,.55) !important; box-shadow: inset 0 1px 3px rgba(60,80,120,.18), inset 0 0 0 1px rgba(255,255,255,.8) !important; font: inherit; }
+  html body.topnav:not(.anon):not(.v2x) > header button.vt .vt-knob { position: absolute; top: 4px; left: 4px; width: calc(50% - 4px); height: 32px; border-radius: 999px; background: linear-gradient(135deg, #3FB6F2, #2D8BE8); box-shadow: 0 3px 9px rgba(45,139,232,.35); transition: transform .22s cubic-bezier(.3,1.4,.5,1); }
+  html body.topnav:not(.anon):not(.v2x) > header button.vt.is-learner .vt-knob { transform: translateX(100%); background: linear-gradient(135deg, #34D399, #10A37F); box-shadow: 0 3px 9px rgba(16,163,127,.35); }
+  html body.topnav:not(.anon):not(.v2x) > header button.vt .vt-opt { position: relative; z-index: 1; text-align: center; font-size: 13px; font-weight: 800; color: #6B7A93; transition: color .2s; white-space: nowrap; }
+  html body.topnav:not(.anon):not(.v2x) > header button.vt:not(.is-learner) .vt-t, html body.topnav:not(.anon):not(.v2x) > header button.vt.is-learner .vt-s { color: #fff; }
+  html body.topnav:not(.anon):not(.v2x) > header button.vt:active .vt-knob { width: calc(50% + 4px); }
+  html body.topnav:not(.anon):not(.v2x) > header button.vt:disabled { opacity: 1 !important; cursor: default; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-btn.sm-btn { width: 40px !important; height: 40px !important; padding: 0 !important; justify-content: center !important; border-radius: 50% !important; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-btn svg { transition: transform .3s; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-btn[aria-expanded="true"] svg { transform: rotate(60deg); }
+  @media (max-width: 1460px) {
+    html body.topnav:not(.anon):not(.v2x) > header nav#mainNav#mainNav#mainNav#mainNav#mainNav#mainNav .big-item.big-item { padding: 8px 12px !important; }
+    html body.topnav:not(.anon):not(.v2x) > header nav#mainNav#mainNav#mainNav#mainNav#mainNav#mainNav .big-item.big-item, html body.topnav:not(.anon):not(.v2x) > header nav#mainNav#mainNav#mainNav#mainNav#mainNav#mainNav .big-item.big-item .bi-label { font-size: 14px !important; }
+    html body.topnav:not(.anon):not(.v2x) > header nav#mainNav#mainNav#mainNav#mainNav#mainNav#mainNav { gap: 2px !important; }
+    html body.topnav:not(.anon):not(.v2x) > header .top-row.top-row.top-row { column-gap: 12px !important; padding: 0 24px !important; }
+    html body.topnav:not(.anon):not(.v2x) > header .tn-cm button.cm-btn.cm-btn { max-width: 210px !important; }
+    html body:not(.anon):not(.v2x) > header #userBox#userBox#userBox#userBox#userBox .top-prof .tp-text { display: none !important; }
+    html body.topnav:not(.anon):not(.v2x) > header .tn-left { gap: 10px; }
+    html body.topnav:not(.anon):not(.v2x) > header .tn-right { gap: 8px; }
+  }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -6742,6 +6840,9 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     a.addEventListener("click", ev => { if (inAppHops > 0 && history.length > 1) { ev.preventDefault(); history.back(); } else { ev.preventDefault(); location.hash = href; } });
   }
   function navGroupOf(k) { k = k || ""; return /^(practice|vault|review|assignments|submit|recordings)/.test(k) ? "assign" : /^(assign|submissions)/.test(k) ? "tassign" : ""; }
+  // 50단계: 숫자 칸 값이 길면(날짜 등) 글씨를 줄여 잘리지 않게 — 나중에 채워지는 값도 지켜본다
+  function markLongStats() { view.querySelectorAll(".stat strong").forEach(x => x.classList.toggle("long", (x.textContent || "").trim().length > 7)); }
+  try { new MutationObserver(() => markLongStats()).observe(document.getElementById("view"), { childList: true, subtree: true, characterData: true }); } catch (e) {}
   function setView(nodes, navKey) {
     nodes = (nodes || []).filter(n => n !== null && n !== undefined && n !== false); // 빈 칸이 'null' 글자로 찍히지 않게
     while (viewCleanups.length) { try { viewCleanups.pop()(); } catch (e) { console.error(e); } }
@@ -6751,6 +6852,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const navEl = document.getElementById("mainNav"); if (navEl) navEl.dataset.group = navGroupOf(navKey);
     const ns = document.querySelector("#navSticker img"); if (ns) { const s = STK[PAGE_STK[navKey] || "c_headphones"]; ns.src = s.src; }
     view.replaceChildren.apply(view, nodes);
+    markLongStats();
     makeBackButton();
     document.body.classList.remove("more-open");
     document.querySelectorAll("#mainNav a, #tabBar a").forEach(a => {
@@ -14614,8 +14716,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
           el("a", { class: "btn small-btn", href: ck.summary.today ? "#/assignments" : "#/checkin", text: ck.summary.today ? "과제 보기" : "출석하러 가기" })),
         el("div", { class: "card" }, [el("p", { class: "card-title", text: "교수자 피드백" }),
           cls.length ? el("ul", { class: "kv" }, cls.map(c => { const f = fb.find(x => x.class_id === c.id); return kv(c.name, f && f.text ? f.text : "아직 없음"); })) : el("p", { class: "small muted", text: "반에 참여하면 보입니다." }),
-          lastFb ? el("p", { class: "small" }, ["최근 녹음 피드백: ", el("strong", { text: [lastFb.feedback_pron, lastFb.feedback_tone, lastFb.feedback_note].filter(Boolean).join(" / ") })]) : null,
-          el("a", { class: "btn small-btn", href: "#/recordings", text: "녹음 피드백 보기" })].filter(Boolean)));
+          void lastFb].filter(Boolean)));
     }).catch(e => info.replaceChildren(el("p", { class: "bad", text: "⚠ " + e.message })));
     setView([
       titleDeco([el("h2", { text: "마이페이지" }), el("p", { class: "kicker", text: "나의 정보 · 출석 · 과제 · 피드백" })], "e_relax"), info,
@@ -15054,58 +15155,61 @@ if (typeof module !== "undefined") module.exports = UploadKit;
 
   // 출석 체크(학습자 첫 화면): 이번 달 달력 + 도장 찍기 + 오늘 할 일
   function renderCheckin() {
+    // 50단계: 출석 화면 = 달력만. 지난 달로 넘겨 볼 수 있고, 누를 수 있는 칸은 오늘 하나뿐.
     const box = el("div", null, [el("p", { class: "muted", text: "불러오는 중…" })]);
-    const todo = el("div", { class: "todo" });
-    setView([courseHead(), titleDeco([el("p", { class: "kicker", text: "안녕하세요, " + Server.profile().display_name + "님" }), el("h2", { text: "출석 체크" })], "e_fighting"), box,
-      el("h3", { text: "오늘 할 일" }), todo], "checkin");
+    setView([courseHead(), titleDeco([el("p", { class: "kicker", text: "안녕하세요, " + Server.profile().display_name + "님" }), el("h2", { text: "출석 체크" })], "e_fighting"), box], "checkin");
     addLearnerSummary();
     const T = todayStr(), me = Server.user().id;
-    let justStamped = false;
-    const CK = () => { const x = el("span", { class: "cal-ck", "aria-hidden": "true" }); x.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; return x; };
-    function draw(d) {
-      const a = d.summary, stamps = new Set(d.stamps), studied = new Set(d.studied);
-      const [y, m] = T.split("-").map(Number);
+    const [ty, tm] = T.split("-").map(Number);
+    let vy = ty, vm = tm, seq = 0;
+    const CK = () => { const x = el("span", { class: "ck-mark", "aria-hidden": "true" }); x.innerHTML = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; return x; };
+    const ARR = d => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="' + (d < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7") + '"/></svg>';
+    function draw(d, y, m) {
+      const stamps = new Set((d && d.stamps) || []);
+      const ym = y + "-" + String(m).padStart(2, "0");
       const lead = (new Date(y, m - 1, 1).getDay() + 6) % 7, nDays = new Date(y, m, 0).getDate();
-      const cells = ["월", "화", "수", "목", "금", "토", "일"].map(w => el("div", { class: "cal-h", text: w }));
-      for (let i = 0; i < lead; i++) cells.push(el("div", { class: "cal-c empty" }));
+      const isCur = y === ty && m === tm, isFuture = y > ty || (y === ty && m > tm);
+      const cells = ["월", "화", "수", "목", "금", "토", "일"].map((w, i) => el("div", { class: "ck-h" + (i === 5 ? " sat" : i === 6 ? " sun" : ""), text: w }));
+      for (let i = 0; i < lead; i++) cells.push(el("div", { class: "ck-c empty" }));
+      let cnt = 0;
       for (let dd = 1; dd <= nDays; dd++) {
-        const ds = y + "-" + String(m).padStart(2, "0") + "-" + String(dd).padStart(2, "0");
-        const on = stamps.has(ds), st = studied.has(ds);
+        const ds = ym + "-" + String(dd).padStart(2, "0"), on = stamps.has(ds), wd = (lead + dd - 1) % 7;
+        if (on) cnt++;
+        const cls = "ck-c" + (on ? " on" : "") + (ds === T ? " today" : "") + (ds > T ? " future" : "") + (wd === 5 ? " sat" : wd === 6 ? " sun" : "");
         if (ds === T && !on) {
-          // 오늘 칸 자체가 출석 버튼(다른 날짜는 누를 수 없음)
-          const tb = el("button", { type: "button", class: "cal-c today tap-today", "aria-label": m + "월 " + dd + "일 오늘, 눌러서 출석하기" },
-            [el("span", { class: "cal-d", text: String(dd) })]);
+          const tb = el("button", { type: "button", class: cls + " tap", "aria-label": m + "월 " + dd + "일 오늘, 눌러서 출석하기" }, [el("span", { class: "ck-d", text: String(dd) })]);
           tb.addEventListener("click", async () => {
-            tb.disabled = true; tb.classList.add("on"); tb.classList.remove("tap-today"); tb.appendChild(CK());
-            try { await Server.checkIn(); justStamped = true; draw(await Server.checkinDetail(me, T)); }
-            catch (e) { tb.disabled = false; tb.classList.remove("on"); tb.classList.add("tap-today"); tb.querySelectorAll(".cal-ck").forEach(x => x.remove()); box.appendChild(el("p", { class: "bad", text: e.message })); }
+            tb.disabled = true;
+            try { await Server.checkIn(); load(ty, tm); }
+            catch (e) { tb.disabled = false; box.appendChild(el("p", { class: "bad", text: e.message })); }
           });
           cells.push(tb); continue;
         }
-        cells.push(el("div", { class: "cal-c" + (on ? " on" : "") + (ds === T ? " today" : ""), "aria-label": ds + (on ? " 출석" : "") },
-          [el("span", { class: "cal-d", text: String(dd) }), on ? CK() : null, on ? el("span", { class: "sr-only", text: " 출석" }) : null].filter(Boolean)));
+        cells.push(el("div", { class: cls, "aria-label": ds + (on ? " 출석" : "") }, [el("span", { class: "ck-d", text: String(dd) }), on ? CK() : null].filter(Boolean)));
       }
-      while ((cells.length - 7) % 7) cells.push(el("div", { class: "cal-c empty" }));
-      const btn = el("p", { class: "sr-only", role: "status", text: a.today ? "오늘 출석 완료" : "달력에서 오늘 날짜를 누르면 출석합니다." });
-      const stat = (k, v) => el("div", { class: "stat" }, [el("span", { class: "small muted", text: k }), el("strong", { text: v })]);
-      const badge = (label, date) => el("li", null, [el("span", { class: "badge-word" + (date ? " got" : ""), text: label }), el("span", { class: "small", text: date ? date + " 받음" : "아직" })]);
-      fill(box, el("div", { class: "row-actions" }, [btn]),
-        el("div", { class: "stat-grid" }, [stat("연속 출석", a.streak + "일"), stat("최장 연속", a.longest + "일"), stat("이번 달 출석", a.month + "일"), stat("이번 학기 출석", a.semester + "일")]),
-        el("div", { class: "cal", "aria-label": y + "년 " + m + "월 출석 달력" }, [el("p", { class: "cal-month", text: y + "년 " + m + "월" })].concat(cells)),
-        el("p", { class: "small muted cal-note", text: "오늘 날짜를 누르면 출석이 체크됩니다." }));
+      while ((cells.length - 7) % 7) cells.push(el("div", { class: "ck-c empty" }));
+      const prev = el("button", { type: "button", class: "ck-nav", "aria-label": "이전 달" }); prev.innerHTML = ARR(-1);
+      const next = el("button", { type: "button", class: "ck-nav", "aria-label": "다음 달" }); next.innerHTML = ARR(1);
+      const today = el("button", { type: "button", class: "ck-today", text: "이번 달" });
+      next.disabled = isCur || isFuture; today.disabled = isCur;
+      prev.addEventListener("click", () => { let ny = y, nm = m - 1; if (nm < 1) { nm = 12; ny--; } load(ny, nm); });
+      next.addEventListener("click", () => { let ny = y, nm = m + 1; if (nm > 12) { nm = 1; ny++; } load(ny, nm); });
+      today.addEventListener("click", () => load(ty, tm));
+      const doneToday = stamps.has(T);
+      fill(box, el("section", { class: "card ck-cal", "aria-label": y + "년 " + m + "월 출석 달력" }, [
+        el("div", { class: "ck-top" }, [
+          el("div", { class: "ck-title" }, [el("span", { class: "ck-y", text: y + "년" }), el("span", { class: "ck-m", text: m + "월" })]),
+          el("span", { class: "ck-sum", text: "출석 " + cnt + "일" }),
+          el("div", { class: "ck-navs" }, [today, prev, next])]),
+        el("div", { class: "ck-grid" }, cells),
+        el("p", { class: "ck-note", role: "status", text: isCur ? (doneToday ? "오늘 출석을 마쳤습니다." : "오늘 날짜를 누르면 출석이 체크됩니다.") : "지난 달 출석 기록입니다. 출석은 오늘 날짜에서만 할 수 있습니다." })]));
     }
-    Server.checkinDetail(me, T).then(draw).catch(e => box.replaceChildren(el("p", { class: "bad", text: e.message })));
-    Promise.all([myQuizTodo().catch(() => ({ open: [] })), Promise.resolve(Learner.due().length), Server.weeks().catch(() => [])]).then(([qt, due, weeks]) => {
-      const nw = currentWeek(), wk = weeks.find(w => w.week_no === nw), ws = wk && wk.song_id ? Repo.getSong(wk.song_id) : null;
-      const open = qt.open;
-      const last = Repo.getSongs().filter(s => Progress.lastStudied(s.id)).sort((a, b) => String(Progress.lastStudied(b.id)).localeCompare(String(Progress.lastStudied(a.id))))[0];
-      const item = (title, text, href, label) => el("div", { class: "card" }, [el("p", { class: "card-title", text: title }), el("p", { class: "small", text }), el("a", { class: "btn small-btn", href, text: label })]);
-      fill(todo, el("div", { class: "cards todo-cards" }, [
-        item(nw ? nw + "주차 노래" : "주차별 학습", ws ? ws.title : (nw ? "이번 주 곡이 아직 정해지지 않았습니다" : "학기 시작 전입니다"), ws && ws.status === "ready" ? "#/song/" + ws.id : "#/weeks", ws && ws.status === "ready" ? "이번 주 노래 학습" : "주차별 학습 보기"),
-        item("과제", ws && ws.status === "ready" ? "이번 주 곡 핵심 단어 " + Progress.doneKinds(ws.id).size + " / 6 완료" : "핵심 단어 6가지", ws && ws.status === "ready" ? "#/assignments/" + ws.id : "#/assignments", "과제 하기"),
-        item("오늘의 복습", due ? "복습할 단어 " + due + "개" : "오늘 복습할 단어가 없습니다", "#/review", "복습하기"),
-        last ? item("이어서 학습", last.title, "#/song/" + last.id, "학습하기") : item("학습 시작", "곡을 골라 학습해 보세요", "#/learn", "학습하기")]));
-    });
+    function load(y, m) {
+      vy = y; vm = m; const my = ++seq;
+      Server.checkinDetail(me, y + "-" + String(m).padStart(2, "0") + "-01").then(d => { if (my === seq) draw(d, y, m); })
+        .catch(e => { if (my === seq) { if (y === ty && m === tm) box.replaceChildren(el("p", { class: "bad", text: e.message })); else draw({ stamps: [] }, y, m); } });
+    }
+    load(ty, tm); void vy; void vm;
     window.scrollTo(0, 0);
   }
 
@@ -16734,22 +16838,28 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const nav = document.getElementById("mainNav"), row = document.querySelector("body > header .top-row"), box = document.getElementById("userBox"), layout = document.querySelector("body > .layout");
     if (!nav || !row || !layout) return;
     const on = TOPNAV_MQ.matches && !document.body.classList.contains("anon") && nav.children.length > 0;
-    row.querySelectorAll(":scope > .tn-course, :scope > .tn-set").forEach(x => x.remove());
+    // 50단계: 넓은 화면 머리 줄 = [로고 · 교과목 목록] | [가운데 메뉴] | [설정 · 프로필]
+    const h1 = row.querySelector("h1");
+    row.querySelectorAll(".tn-left, .tn-right").forEach(w => { Array.from(w.children).forEach(c => { if (c === h1 || c === box) row.appendChild(c); }); w.remove(); });
+    if (h1 && row.firstChild !== h1) row.insertBefore(h1, row.firstChild);
+    if (box && box.parentNode !== row) row.appendChild(box);
     if (on) { if (nav.parentNode !== row) row.insertBefore(nav, box); }
     else if (nav.parentNode !== layout) layout.insertBefore(nav, layout.firstChild);
     document.body.classList.toggle("topnav", on);
-    const shortC = t => String(t || "").replace(/^노래로\s*배우는\s*베트남(어)?\s*/, "").trim() || t;
-    nav.querySelectorAll(".nav-course-top .nc-name, .nav-course-top option").forEach(o => { if (!o.dataset.full) o.dataset.full = o.textContent; o.textContent = on ? shortC(o.dataset.full) : o.dataset.full; });
-    if (on) {   // 49단계: 가운데에는 [전체 곡 · 수업 · 과제]만, 교과목은 로고 옆, 나머지는 오른쪽 [설정] 메뉴로
-      const cp = nav.querySelector(".nav-course-top");
-      if (cp) row.insertBefore(el("div", { class: "tn-course" }, [cp]), nav);
-      const CENTER = teacherMode() ? { list: "전체 곡", lectures: "수업", assign: "과제" } : { list: "전체 곡", weeks: "수업", assignments: "과제" };
+    if (on) {
+      const left = el("div", { class: "tn-left" }), right = el("div", { class: "tn-right" });
+      row.insertBefore(left, row.firstChild); left.appendChild(h1);
+      const cm = buildCourseMenu(); if (cm) left.appendChild(cm);
+      const CENTER = teacherMode() ? { list: "전체 곡", lectures: "수업", assign: "과제" } : { checkin: "출석 체크", list: "전체 곡", weeks: "주차별 수업", assignments: "과제", me: "마이페이지" };
       Array.from(nav.children).forEach(ch => {
         const k = ch.dataset ? ch.dataset.nav : "";
         if (k && CENTER[k] && ch.matches("a.big-item")) { const l = ch.querySelector(".bi-label"); if (l) l.textContent = CENTER[k]; ch.classList.remove("tn-off"); }
         else ch.classList.add("tn-off");
       });
-      const sm = buildSetMenu(); if (sm) row.insertBefore(sm, box);
+      row.appendChild(right);
+      const vt = buildViewToggle(); if (vt) right.appendChild(vt);
+      const sm = buildSetMenu(); if (sm) right.appendChild(sm);
+      right.appendChild(box);
     }
     nav.querySelectorAll(".mode-btn .lbl").forEach(l => { if (!l.dataset.full) l.dataset.full = l.textContent; l.textContent = on ? (/학생/.test(l.dataset.full) ? "학생 화면" : "교수자 화면") : l.dataset.full; });
     if (on && !nav.dataset.ddBound) {
@@ -16774,6 +16884,42 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     m.querySelector(".sm-btn").classList.toggle("on", any);
   }
   function closeSetMenu() { const m = document.querySelector("body > header .tn-set"); if (!m) return; m.querySelector(".sm-panel").hidden = true; m.querySelector(".sm-btn").setAttribute("aria-expanded", "false"); }
+  // 50단계: 교과목 알약 — 전체 이름, 누르면 왼쪽 아래로 목록(교과목 바꾸기 + 코드 입력/만들기)
+  function closeCourseMenu() { const m = document.querySelector("body > header .tn-cm"); if (!m) return; m.querySelector(".cm-panel").hidden = true; m.querySelector(".cm-btn").setAttribute("aria-expanded", "false"); }
+  function buildCourseMenu() {
+    const p = Server.profile(); if (!p || !isActive(p) || Server.noProfile()) return null;
+    const cl = Course.list(), cur = Course.cur(), t = teacherMode();
+    const btn = el("button", { type: "button", class: "cm-btn", "aria-expanded": "false", "aria-haspopup": "true", title: cur ? cur.name : "" }, [
+      el("span", { class: "cm-name", text: cur ? cur.name : (cl.length ? "교과목을 고르세요" : (t ? "교과목 만들기" : "교과목 코드 입력")) }), el("span", { class: "cm-car", "aria-hidden": "true", text: "▾" })]);
+    const pick = id => { closeCourseMenu(); Course.set(id); if (/^#\/(course|lecture|present)\//.test(location.hash) || location.hash === "#/course-pick") location.hash = t ? "#/dash" : "#/checkin"; else { route(); renderNav(); } };
+    const items = [el("p", { class: "cm-head", text: t ? "관리 중인 교과목" : "수강 중인 교과목" })];
+    if (cl.length) cl.forEach(c => { const b = el("button", { type: "button", class: "cm-item" + (cur && c.id === cur.id ? " on" : ""), role: "menuitemradio", "aria-checked": String(!!(cur && c.id === cur.id)) },
+      [el("span", { class: "cm-dot", "aria-hidden": "true" }), el("span", { class: "cm-t", text: c.name })]); b.addEventListener("click", () => pick(c.id)); items.push(b); });
+    else items.push(el("p", { class: "cm-empty", text: t ? "아직 교과목이 없습니다." : "아직 수강 중인 교과목이 없습니다." }));
+    items.push(el("hr"), el("a", { class: "cm-item cm-add", href: "#/classes" }, [el("span", { class: "cm-plus", "aria-hidden": "true", text: "+" }), el("span", { text: t ? "교과목 만들기 · 관리" : "교과목 코드 입력" })]));
+    const panel = el("div", { class: "cm-panel", role: "menu" }, items); panel.hidden = true;
+    btn.addEventListener("click", ev => { ev.stopPropagation(); const open = panel.hidden; panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); if (open) closeSetMenu(); });
+    panel.addEventListener("click", ev => { if (ev.target.closest("a[href]")) setTimeout(closeCourseMenu, 0); });
+    if (!document.body.dataset.cmBound) {
+      document.body.dataset.cmBound = "1";
+      document.addEventListener("click", ev => { if (!ev.target.closest(".tn-cm")) closeCourseMenu(); });
+      document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeCourseMenu(); });
+      window.addEventListener("hashchange", closeCourseMenu);
+    }
+    return el("div", { class: "tn-cm" }, [btn, panel]);
+  }
+  // 51단계: [교수자 | 학생] 딸깍 스위치 — 지금 보고 있는 화면 쪽에 흰 손잡이
+  function buildViewToggle() {
+    const p = Server.profile(); if (!p || !isActive(p) || Server.noProfile() || !Server.canTeach()) return null;
+    const learner = !teacherMode();
+    const b = el("button", { type: "button", class: "vt" + (learner ? " is-learner" : ""), role: "switch", "aria-checked": String(learner), "aria-label": "학생 화면으로 보기", title: learner ? "교수자 화면으로 돌아가기" : "학생 화면으로 보기" }, [
+      el("span", { class: "vt-knob", "aria-hidden": "true" }), el("span", { class: "vt-opt vt-t", text: "교수자" }), el("span", { class: "vt-opt vt-s", text: "학생" })]);
+    b.addEventListener("click", () => {
+      const toLearner = !learner; b.classList.toggle("is-learner", toLearner); b.setAttribute("aria-checked", String(toLearner)); b.disabled = true;
+      setTimeout(() => { viewAsLearner = toLearner; renderNav(); location.hash = toLearner ? "#/checkin" : "#/t"; }, 220);
+    });
+    return b;
+  }
   function buildSetMenu() {
     const p = Server.profile(); if (!p || !isActive(p) || Server.noProfile()) return null;
     const t = teacherMode(), cnt = n => n ? " (" + n + ")" : "";
@@ -16800,15 +16946,14 @@ if (typeof module !== "undefined") module.exports = UploadKit;
           ...group("곡 설정", [link("#/add", "곡 추가"), link("#/admin/songs", "곡 편집"), link("#/admin/sync", "싱크 맞추기"), link("#/admin/lessons", "수업 편집")], songRoute),
           link("#/admin/lesson-data", "수업 데이터 추가"), link("#/admin/data", "내보내기 · 백업")], /^#\/(t|admin|add)(\/|$)/.test(r)));
       } else items.push(el("hr"), ...group("수강생 관리", students, /^#\/t(\/|$)/.test(r)));
-      items.push(el("hr"), swap("학생 화면으로 보기", true));
     } else {
-      items.push(link("#/checkin", "출석 체크"), link("#/classes", "내 교과목"), link("#/me", "마이페이지"));
-      if (Server.canTeach()) items.push(el("hr"), swap("교수자 화면으로", false));
+      items.push(link("#/classes", "내 교과목"), link("#/review", "오늘의 복습"));
+      void swap;
     }
     const panel = el("div", { class: "sm-panel", role: "menu", "aria-label": "설정 메뉴" }, items); panel.hidden = true;
     const btn = el("button", { type: "button", class: "sm-btn", "aria-expanded": "false", "aria-haspopup": "true", title: "설정" });
-    btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>설정</span>' + (navCounts.pending && t ? '<i class="sm-dot" aria-hidden="true"></i>' : "");
-    btn.addEventListener("click", ev => { ev.stopPropagation(); const open = panel.hidden; panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); if (open) { closeNavMenus(); markSetMenu(); } });
+    btn.setAttribute("aria-label", "설정"); btn.innerHTML = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>' + (navCounts.pending && t ? '<i class="sm-dot" aria-hidden="true"></i>' : "");
+    btn.addEventListener("click", ev => { ev.stopPropagation(); const open = panel.hidden; panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); if (open) { closeNavMenus(); closeCourseMenu(); markSetMenu(); } });
     panel.addEventListener("click", ev => { if (ev.target.closest("a[href]")) setTimeout(closeSetMenu, 0); });
     if (!document.body.dataset.smBound) {
       document.body.dataset.smBound = "1";
