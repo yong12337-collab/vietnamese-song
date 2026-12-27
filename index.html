@@ -11750,18 +11750,88 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     return songs.find(s => lfNorm(s.title + " - " + (s.artist || "")) === n) || songs.find(s => lfNorm(s.title) === n)
       || songs.find(s => n.startsWith(lfNorm(s.title) + " ")) || null;
   }
+  // 43단계: 묶음 JSON의 곡 하나를 지금 곡 목록에서 찾는다 — 유튜브 영상 id가 같으면 확실, 아니면 곡명(+가수)으로
+  // 43단계: zip 풀기(외부 라이브러리 없이) — 저장(0) · deflate(8)만. 브라우저 DecompressionStream("deflate-raw") 사용
+  async function unzipEntries(file) {
+    const buf = new Uint8Array(await file.arrayBuffer()), dv = new DataView(buf.buffer);
+    let eocd = -1;
+    for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--) { if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; } }
+    if (eocd < 0) throw new Error("zip 형식이 아닙니다");
+    const count = dv.getUint16(eocd + 10, true); let p = dv.getUint32(eocd + 16, true);
+    const out = [], dec = new TextDecoder("utf-8");
+    for (let k = 0; k < count; k++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), loc = dv.getUint32(p + 42, true);
+      const name = dec.decode(buf.subarray(p + 46, p + 46 + nlen));
+      p += 46 + nlen + xlen + clen;
+      if (name.endsWith("/")) continue;
+      const start = loc + 30 + dv.getUint16(loc + 26, true) + dv.getUint16(loc + 28, true), raw = buf.subarray(start, start + csize);
+      let data;
+      if (method === 0) data = raw;
+      else if (method === 8) {
+        if (typeof DecompressionStream === "undefined") throw new Error("이 브라우저는 zip 풀기를 지원하지 않습니다. 압축을 풀어 all_songs.json을 올려 주세요");
+        data = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+      } else continue;
+      out.push({ name, data });
+    }
+    return out;
+  }
+  function jsonMatchSong(o) {
+    const live = Repo.getSongs().filter(s => !s.deletedAt);
+    const vid = youtubeId(o.youtube_url || o.video_url || o.youtube || "");
+    const norm = t => String(t || "").normalize("NFC").toLowerCase().replace(/[“”"'’`!?.,…:;()\[\]\-–—_~&\s]+/g, "");
+    const t = norm(o.title);
+    if (vid) {
+      const hits = live.filter(s => youtubeId(s.videoUrl || "") === vid);
+      if (hits.length === 1 && (!t || norm(hits[0].title) === t || norm(hits[0].title).includes(t) || t.includes(norm(hits[0].title)) || !live.some(s => norm(s.title) === t))) return hits[0];
+      if (hits.length > 1) { const byT = hits.find(s => norm(s.title) === t); if (byT) return byT; }   // 같은 영상 주소가 두 곡에 들어 있을 때는 곡명으로 고른다
+    }
+    if (!t) return null;
+    const same = live.filter(s => norm(s.title) === t || norm(s.title).startsWith(t) || t.startsWith(norm(s.title)) && norm(s.title).length >= 4);
+    if (same.length === 1) return same[0];
+    const a = norm(String(o.artist || "").split(",")[0]);
+    return same.find(s => a && norm(s.artist).includes(a)) || null;
+  }
   function lyricsBulkBox(onDone) {
-    const inp = el("input", { type: "file", multiple: true, accept: ".txt,.lrc,.srt,.vtt,.csv,.tsv", "aria-label": "가사 파일 여러 개 고르기" });
+    const inp = el("input", { type: "file", multiple: true, accept: ".txt,.lrc,.srt,.vtt,.csv,.tsv,.json,.zip", "aria-label": "가사 파일 여러 개 고르기" });
     const tbody = el("tbody"), info = el("p", { class: "small", role: "status" });
     const go = el("button", { type: "button", class: "primary small-btn", text: "맞춘 곡에 모두 넣기" }); go.disabled = true;
     let items = [];
     inp.addEventListener("change", async () => {
       items = []; tbody.replaceChildren(); go.disabled = true;
+      // 43단계: 묶음 JSON(all_songs.json 등) — 곡마다 유튜브 주소로 먼저 맞추고, 없으면 곡명으로 맞춘다(곡 번호는 삭제로 바뀌므로 쓰지 않음)
+      const units = [];
+      // zip은 브라우저 안에서 풀어서 안의 파일을 쓴다. 묶음 all_songs.json이 있으면 그것 하나만(같은 곡이 json/ · txt/에도 있어 겹치므로)
+      const picked = [];
       for (const f of Array.from(inp.files || [])) {
+        if (!/\.zip$/i.test(f.name)) { picked.push(f); continue; }
+        try {
+          const ents = (await unzipEntries(f)).filter(e => /\.(json|txt|lrc|srt|vtt|csv|tsv)$/i.test(e.name) && !/(^|\/)(readme[^/]*|index\.csv)$/i.test(e.name) && !/__MACOSX\//.test(e.name));
+          const bundle = ents.find(e => /(^|\/)all_songs\.json$/i.test(e.name));
+          const use = bundle ? [bundle] : (ents.some(e => /\.json$/i.test(e.name)) ? ents.filter(e => /\.json$/i.test(e.name)) : ents);
+          use.forEach(e => picked.push(new File([e.data], e.name.split("/").pop(), { type: "text/plain" })));
+          if (!use.length) units.push({ name: f.name, err: "zip 안에 가사 파일이 없습니다" });
+        } catch (e) { units.push({ name: f.name, err: "zip을 풀지 못했습니다: " + (e.message || e) }); }
+      }
+      for (const f of picked) {
+        if (/\.json$/i.test(f.name)) {
+          let data = null; try { data = JSON.parse(String(await readTextFile(f)).replace(/^\uFEFF/, "")); } catch (e) { units.push({ name: f.name, err: "JSON을 읽지 못했습니다" }); continue; }
+          const list = Array.isArray(data) ? data : (data && Array.isArray(data.songs) ? data.songs : [data]);
+          list.forEach(o => {
+            if (!o || !Array.isArray(o.lyrics)) return;
+            const rows = o.lyrics.map(l => ({ vi: String((l && (l.vi || l.vietnamese)) || "").trim(), ko: String((l && (l.ko || l.korean)) || "").trim(), t: l && typeof l.t === "number" ? l.t : null, verse: (l && l.verse) || 1 })).filter(r => r.vi);
+            units.push({ name: (o.number != null ? o.number + ". " : "") + (o.title || f.name) + (o.artist ? " — " + o.artist : ""), p: { rows, ko: rows.filter(r => r.ko).length, timed: rows.filter(r => typeof r.t === "number").length }, song: jsonMatchSong(o) });
+          });
+          continue;
+        }
         let p = null, err = ""; try { p = parseLyricsFile(await readTextFile(f), f.name); } catch (e) { err = e.message; }
-        const song = lfMatchSong(f.name);
+        units.push({ name: f.name, p, err, song: lfMatchSong(f.name) });
+      }
+      for (const u of units) {
+        const f = { name: u.name }, p = u.p, err = u.err || "", song = u.song;
         const sel = el("select", { "aria-label": f.name + " 넣을 곡" }, [el("option", { value: "", text: "— 넣지 않음 —" })].concat(Repo.getSongs().filter(s => !s.deletedAt).map(s => el("option", { value: s.id, text: songNo(s) + ". " + s.title + " — " + (s.artist || ""), selected: song && song.id === s.id }))));
-        const st = el("td", { class: "ut-sm", text: err || (p && p.rows.length ? p.rows.length + "줄 · 한국어 " + p.ko + " · 시간 " + p.timed : "가사 없음") });
+        const had = song ? Repo.getLyrics(song.id).length : 0;
+        const st = el("td", { class: "ut-sm", text: err || (p && p.rows.length ? p.rows.length + "줄 · 한국어 " + p.ko + " · 시간 " + p.timed + (had ? " · ⚠ 이미 가사 " + had + "줄(바뀜)" : "") : "가사 없음") });
         items.push({ f, p, sel, st });
         tbody.appendChild(el("tr", null, [el("td", { text: f.name }), el("td", null, [sel]), st]));
       }
@@ -11785,7 +11855,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       if (onDone) onDone();
     });
     return el("details", { class: "card lf-bulk" }, [el("summary", { text: "가사 파일 여러 개 한꺼번에 넣기" }),
-      el("p", { class: "small muted", text: "파일 이름을 '곡명.txt' · '곡명 - 가수.lrc' · '12 곡명.csv'(앞 숫자 = 곡 번호)처럼 지으면 곡을 자동으로 맞춥니다." }),
+      el("p", { class: "small muted", text: "파일 이름을 '곡명.txt' · '곡명 - 가수.lrc' · '12 곡명.csv'(앞 숫자 = 곡 번호)처럼 지으면 곡을 자동으로 맞춥니다. zip 파일을 그대로 골라도 되고, 여러 곡을 묶은 JSON(all_songs.json)은 곡마다 유튜브 주소로 맞춥니다." }),
       el("div", { class: "lf-row" }, [inp, go]), info,
       el("div", { class: "ut-wrap" }, [el("table", { class: "ut-table" }, [el("thead", null, [el("tr", null, ["파일", "넣을 곡", "내용"].map(h => el("th", { text: h })))]), tbody])])]);
   }
