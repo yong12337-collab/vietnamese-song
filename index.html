@@ -5233,6 +5233,93 @@
   html body:not(.anon):not(.v2x) main#view#view#view#view#view .lb-card.lb-card { background: linear-gradient(160deg, rgba(255,255,255,.88), rgba(244,247,250,.62)) !important; border: 1px solid rgba(255,255,255,.95) !important; box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(200,210,222,.45), 0 12px 28px rgba(90,110,140,.10) !important; }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view .lb-card.lb-card .lb-ico { background: linear-gradient(135deg, #E3F2FD, #D8E4FA) !important; box-shadow: none !important; }
   html body:not(.anon):not(.v2x).lobby main#view#view#view#view#view .lb-hero .lb-chip, html body:not(.anon):not(.v2x) main#view#view#view#view#view .lb-chip { background: #fff !important; color: #2D8BE8 !important; box-shadow: inset 0 0 0 1px rgba(200,210,222,.8) !important; }
+
+  /* ===== 49단계: 머리 줄 = 로고 · 교과목 | 가운데 [전체 곡 · 수업 · 과제] | 오른쪽 [설정] + 프로필 ===== */
+  html body.topnav:not(.anon):not(.v2x) > header .top-row { position: relative !important; }
+  html body.topnav:not(.anon):not(.v2x) > header nav#mainNav#mainNav#mainNav#mainNav#mainNav { position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; flex: none !important; gap: 6px !important; justify-content: center !important; }
+  html body.topnav:not(.anon):not(.v2x) > header nav#mainNav#mainNav#mainNav#mainNav#mainNav > .tn-off { display: none !important; }
+  html body.topnav:not(.anon):not(.v2x) > header nav#mainNav#mainNav#mainNav#mainNav#mainNav .big-item { padding: 9px 20px !important; font-size: 15px !important; }
+  html body.topnav:not(.anon):not(.v2x) > header nav#mainNav#mainNav#mainNav#mainNav#mainNav .big-item .bi-label { font-size: 15px !important; }
+  html body.topnav:not(.anon):not(.v2x) > header .tn-course { flex: none; display: flex; align-items: center; }
+  html body.topnav:not(.anon):not(.v2x) > header .tn-course .nav-course-top { display: inline-flex !important; align-items: center; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+  html body.topnav:not(.anon):not(.v2x) > header .tn-course .nc-label { display: none !important; }
+  html body.topnav:not(.anon):not(.v2x) > header .tn-course :is(.nc-name, select, .nc-empty) { display: inline-block !important; padding: 7px 14px !important; border-radius: 999px !important; border: 0 !important; font-size: 13.5px !important; font-weight: 800 !important; color: #fff !important; max-width: 170px !important; width: auto !important; min-height: 0 !important; height: auto !important;
+    background: linear-gradient(135deg, #3FB6F2, #2D8BE8) !important; box-shadow: 0 4px 12px rgba(45,139,232,.3) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none !important; }
+  html body.topnav:not(.anon):not(.v2x) > header .tn-course select { appearance: none; -webkit-appearance: none; padding-right: 30px !important; cursor: pointer;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='white' stroke-width='2'/></svg>") right 12px center / 10px no-repeat, linear-gradient(135deg, #3FB6F2, #2D8BE8) !important; }
+  html body.topnav:not(.anon):not(.v2x) > header .tn-course select option { color: #141A26; background: #fff; }
+  html body.topnav:not(.anon):not(.v2x) > header .tn-set { position: relative; flex: none; margin-left: auto; }
+  html body.topnav:not(.anon):not(.v2x) > header .user-box { margin-left: 0 !important; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-btn { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 16px; border-radius: 999px; border: 0; cursor: pointer; font: inherit; font-size: 14px; font-weight: 700; color: #2A3A58;
+    background: rgba(255,255,255,.75); box-shadow: inset 0 0 0 1px rgba(255,255,255,.95), 0 4px 12px rgba(70,100,150,.12); position: relative; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-btn:hover, html body.topnav:not(.anon):not(.v2x) > header .sm-btn[aria-expanded="true"] { background: #fff; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-btn.on { color: #1D5FC9; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-dot { position: absolute; top: 7px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: #F0506E; box-shadow: 0 0 0 2px #fff; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-panel { position: absolute; right: 0; top: calc(100% + 12px); z-index: 80; width: 270px; max-height: calc(100vh - 100px); overflow: auto; display: grid; gap: 2px; padding: 10px;
+    background: rgba(255,255,255,.97); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.95); border-radius: 20px; box-shadow: 0 0 0 1px rgba(200,210,222,.5), 0 18px 40px rgba(60,80,120,.2); }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-panel[hidden], html body.topnav:not(.anon):not(.v2x) > header .sm-sub[hidden] { display: none !important; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-item { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 10px 13px; border-radius: 12px; border: 0; background: transparent; font: inherit; font-size: 14.5px; font-weight: 600; color: #2A3344; text-align: left; text-decoration: none; cursor: pointer; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-item:hover { background: #EEF3FC; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-item[aria-current="page"] { background: #E3EDFD; color: #1D5FC9; font-weight: 800; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-tog[aria-expanded="true"] { color: #1D5FC9; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-tog[aria-expanded="true"] .sm-car { transform: rotate(180deg); }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-car { font-size: 11px; transition: transform .15s; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-sub { display: grid; gap: 1px; padding: 2px 0 6px 12px; margin-left: 6px; border-left: 2px solid #E3EAF5; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-sub .sm-item { font-size: 14px; padding: 8px 12px; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-head { margin: 8px 12px 2px; font-size: 11.5px; font-weight: 800; color: #8A94A6; letter-spacing: .04em; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-panel hr { border: 0; height: 1px; background: #E8EDF4; margin: 6px 4px; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-swap { color: #2D8BE8; justify-content: center; font-weight: 700; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-panel button.sm-item { background: transparent !important; box-shadow: none !important; border: 0 !important; min-height: 0 !important; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-panel button.sm-item:hover { background: #EEF3FC !important; }
+  html body.topnav:not(.anon):not(.v2x) > header .sm-panel button.sm-swap { background: #F1F6FE !important; }
+  html body.topnav:not(.anon):not(.v2x) .layout.layout.layout { padding-left: 0 !important; padding-right: 0 !important; }
+  html body.topnav:not(.anon):not(.v2x) .layout.layout.layout > .content { padding-left: 40px !important; padding-right: 40px !important; }
+  html body.topnav:not(.anon):not(.v2x) main#view#view#view#view#view { padding-right: 0 !important; }
+  html body.topnav:not(.anon):not(.v2x) > header .top-row.top-row { padding: 0 40px !important; }
+  /* 메뉴가 왼쪽에 없으면 본문이 항상 전체 폭을 쓴다(한 줄로 좁아지는 문제 방지) */
+  html body .layout:not(:has(> #mainNav)) { grid-template-columns: minmax(0, 1fr) !important; }
+  html body .layout:not(:has(> #mainNav)) > .content { grid-column: 1 / -1 !important; width: auto !important; max-width: none !important; }
+
+  /* ===== 49단계: 시안(맑은 유리 + 파스텔 색 카드) 따라 안쪽 화면 다듬기 ===== */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat-grid .stat.stat:nth-child(5n+1) { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'><path d='M0 38 C 70 14, 140 54, 220 32 S 340 12, 400 30 V60 H0Z' fill='%238EDBA8' fill-opacity='.35'/></svg>") bottom / 100% 46% no-repeat, linear-gradient(155deg, #E3F7EA 0%, #F4FBF6 60%, rgba(255,255,255,.9) 100%) !important; --tc: #22A55B; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat-grid .stat.stat:nth-child(5n+2) { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'><path d='M0 38 C 70 14, 140 54, 220 32 S 340 12, 400 30 V60 H0Z' fill='%23FDBA8C' fill-opacity='.35'/></svg>") bottom / 100% 46% no-repeat, linear-gradient(155deg, #FFEBDD 0%, #FFF6EF 60%, rgba(255,255,255,.9) 100%) !important; --tc: #EA6A1F; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat-grid .stat.stat:nth-child(5n+3) { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'><path d='M0 38 C 70 14, 140 54, 220 32 S 340 12, 400 30 V60 H0Z' fill='%238CCDF5' fill-opacity='.35'/></svg>") bottom / 100% 46% no-repeat, linear-gradient(155deg, #DDF0FD 0%, #F1F8FE 60%, rgba(255,255,255,.9) 100%) !important; --tc: #1E8BD6; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat-grid .stat.stat:nth-child(5n+4) { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'><path d='M0 38 C 70 14, 140 54, 220 32 S 340 12, 400 30 V60 H0Z' fill='%23BDAAF0' fill-opacity='.35'/></svg>") bottom / 100% 46% no-repeat, linear-gradient(155deg, #ECE6FB 0%, #F6F3FD 60%, rgba(255,255,255,.9) 100%) !important; --tc: #7A5AD8; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat-grid .stat.stat:nth-child(5n+5) { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'><path d='M0 38 C 70 14, 140 54, 220 32 S 340 12, 400 30 V60 H0Z' fill='%239AD9BB' fill-opacity='.35'/></svg>") bottom / 100% 46% no-repeat, linear-gradient(155deg, #E5F5EE 0%, #F3FAF7 60%, rgba(255,255,255,.9) 100%) !important; --tc: #1E9C6A; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat-grid .stat.stat { position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.95) !important; border-radius: 22px !important; box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(200,212,228,.4), 0 14px 30px rgba(80,105,145,.10) !important; padding: 18px 20px 22px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat-grid .stat.stat > span { display: flex !important; align-items: center; gap: 9px; color: #3A4458 !important; font-size: 14px !important; font-weight: 700 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat-grid .stat.stat > span::before { content: ""; flex: none; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, var(--tc, #2D8BE8) 0 5px, transparent 6px), rgba(255,255,255,.85); box-shadow: 0 0 0 1px rgba(255,255,255,.9), 0 4px 10px rgba(80,105,145,.12); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .stat-grid .stat.stat strong { font-size: 34px !important; }
+  /* 지금 수업 머리 */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .course-head { background: linear-gradient(160deg, rgba(255,255,255,.9), rgba(246,249,253,.66)) !important; border: 1px solid rgba(255,255,255,.95) !important; box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(200,212,228,.42), 0 14px 32px rgba(80,105,145,.10) !important; border-radius: 24px !important; background: linear-gradient(120deg, rgba(221,238,253,.95), rgba(255,255,255,.85) 60%, rgba(236,230,251,.8)) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .course-head .ch-label { background: #fff !important; color: #2D8BE8 !important; box-shadow: inset 0 0 0 1px rgba(190,210,235,.9) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .course-head .ch-switch { background: rgba(255,255,255,.9) !important; }
+  /* 출석 달력 */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .cal { background: linear-gradient(160deg, rgba(255,255,255,.9), rgba(246,249,253,.66)) !important; border: 1px solid rgba(255,255,255,.95) !important; box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(200,212,228,.42), 0 14px 32px rgba(80,105,145,.10) !important; border-radius: 26px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .cal .cal-c:not(.empty) { background: rgba(255,255,255,.72) !important; border: 1px solid rgba(214,224,238,.9) !important; box-shadow: 0 2px 6px rgba(80,105,145,.06) !important; color: #4A5568 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .cal .cal-c.on { background: linear-gradient(140deg, #5CC8F5, #2D8BE8) !important; border-color: transparent !important; color: #fff !important; box-shadow: 0 6px 16px rgba(45,139,232,.35) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .cal .cal-c.on .cal-ck { background: #fff !important; color: #2D8BE8 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .cal .cal-c.today:not(.on) { background: #fff !important; border: 2px solid #5CB4F0 !important; color: #1D5FC9 !important; box-shadow: 0 0 0 5px rgba(92,180,240,.16) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .cal .cal-c.tap-today { cursor: pointer; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .cal .cal-h { color: #7A8597 !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .cal .cal-c.empty { background: none !important; border: 0 !important; box-shadow: none !important; }
+  /* 오늘 할 일 카드 */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .todo-cards > .card.card:nth-child(4n+1) { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'><path d='M0 38 C 70 14, 140 54, 220 32 S 340 12, 400 30 V60 H0Z' fill='%238EDBA8' fill-opacity='.35'/></svg>") bottom / 100% 46% no-repeat, linear-gradient(155deg, #E3F7EA 0%, #F4FBF6 60%, rgba(255,255,255,.92) 100%) !important; --tc: #22A55B; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .todo-cards > .card.card:nth-child(4n+2) { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'><path d='M0 38 C 70 14, 140 54, 220 32 S 340 12, 400 30 V60 H0Z' fill='%23FDBA8C' fill-opacity='.35'/></svg>") bottom / 100% 46% no-repeat, linear-gradient(155deg, #FFEBDD 0%, #FFF6EF 60%, rgba(255,255,255,.92) 100%) !important; --tc: #EA6A1F; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .todo-cards > .card.card:nth-child(4n+3) { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'><path d='M0 38 C 70 14, 140 54, 220 32 S 340 12, 400 30 V60 H0Z' fill='%238CCDF5' fill-opacity='.35'/></svg>") bottom / 100% 46% no-repeat, linear-gradient(155deg, #DDF0FD 0%, #F1F8FE 60%, rgba(255,255,255,.92) 100%) !important; --tc: #1E8BD6; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .todo-cards > .card.card:nth-child(4n+4) { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'><path d='M0 38 C 70 14, 140 54, 220 32 S 340 12, 400 30 V60 H0Z' fill='%23BDAAF0' fill-opacity='.35'/></svg>") bottom / 100% 46% no-repeat, linear-gradient(155deg, #ECE6FB 0%, #F6F3FD 60%, rgba(255,255,255,.92) 100%) !important; --tc: #7A5AD8; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .todo-cards > .card.card { position: relative; overflow: hidden; padding-bottom: 26px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .todo-cards > .card.card .card-title { display: flex; align-items: center; gap: 9px; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .todo-cards > .card.card .card-title::before { content: ""; flex: none; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle, var(--tc) 0 5px, transparent 6px), rgba(255,255,255,.85); box-shadow: 0 0 0 1px rgba(255,255,255,.9), 0 4px 10px rgba(80,105,145,.12); }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .todo-cards > .card.card .btn { background: rgba(255,255,255,.92) !important; color: var(--tc) !important; font-weight: 800 !important; }
+  /* 주차 카드: 시안처럼 카드마다 옅은 색 */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view :is(.cw-card, .wk-card):nth-child(4n+1) { background: linear-gradient(165deg, #EAF8EF 0%, rgba(255,255,255,.92) 55%, rgba(248,250,253,.8) 100%) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view :is(.cw-card, .wk-card):nth-child(4n+2) { background: linear-gradient(165deg, #FFF1E6 0%, rgba(255,255,255,.92) 55%, rgba(248,250,253,.8) 100%) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view :is(.cw-card, .wk-card):nth-child(4n+3) { background: linear-gradient(165deg, #E6F4FE 0%, rgba(255,255,255,.92) 55%, rgba(248,250,253,.8) 100%) !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view :is(.cw-card, .wk-card):nth-child(4n+4) { background: linear-gradient(165deg, #F1ECFC 0%, rgba(255,255,255,.92) 55%, rgba(248,250,253,.8) 100%) !important; }
+  /* 대시보드·목록의 일반 유리판: 살짝 더 맑게 */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view :is(section, details, div, form).card { backdrop-filter: blur(18px) saturate(1.2); }
+  html body:not(.anon):not(.v2x) { background: radial-gradient(900px 500px at 8% 0%, rgba(214,236,252,.7), transparent 60%), radial-gradient(800px 500px at 100% 30%, rgba(232,226,250,.55), transparent 60%), linear-gradient(170deg, #F7F9FB 0%, #EEF2F7 55%, #E9EDF2 100%) !important; background-attachment: fixed !important; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -8526,6 +8613,8 @@ if (typeof module !== "undefined") module.exports = UploadKit;
   /* 48단계: 대문 머리 줄 · 풋터를 파스텔 파랑(#D8E4FA)으로 */
   .hp.hp.hp.hp .hp-head { background: #D8E4FA !important; box-shadow: none !important; border-bottom: 1px solid rgba(255,255,255,.9) !important; }
   .hp.hp.hp.hp .hp-foot { background: #D8E4FA !important; }
+  /* 49단계: 학습 방법 포스터의 네모 아이콘 지우기 */
+  .hp.hp.hp.hp .hp-pico { display: none !important; }
   .hp.hp.hp.hp .hp-foot::before { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'><path fill='%23D8E4FA' d='M0 34C220 6 470 8 720 28S1210 52 1440 22V60H0Z'/></svg>") no-repeat 0 0 / 100% 100% !important; }
 `;
   // 이미지 우선순위: 관리자가 올린 그림 → 관리자가 적은 URL → (노래만) 유튜브 미리보기 이미지 → 기본 그림
@@ -16645,11 +16734,23 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const nav = document.getElementById("mainNav"), row = document.querySelector("body > header .top-row"), box = document.getElementById("userBox"), layout = document.querySelector("body > .layout");
     if (!nav || !row || !layout) return;
     const on = TOPNAV_MQ.matches && !document.body.classList.contains("anon") && nav.children.length > 0;
+    row.querySelectorAll(":scope > .tn-course, :scope > .tn-set").forEach(x => x.remove());
     if (on) { if (nav.parentNode !== row) row.insertBefore(nav, box); }
     else if (nav.parentNode !== layout) layout.insertBefore(nav, layout.firstChild);
     document.body.classList.toggle("topnav", on);
     const shortC = t => String(t || "").replace(/^노래로\s*배우는\s*베트남(어)?\s*/, "").trim() || t;
     nav.querySelectorAll(".nav-course-top .nc-name, .nav-course-top option").forEach(o => { if (!o.dataset.full) o.dataset.full = o.textContent; o.textContent = on ? shortC(o.dataset.full) : o.dataset.full; });
+    if (on) {   // 49단계: 가운데에는 [전체 곡 · 수업 · 과제]만, 교과목은 로고 옆, 나머지는 오른쪽 [설정] 메뉴로
+      const cp = nav.querySelector(".nav-course-top");
+      if (cp) row.insertBefore(el("div", { class: "tn-course" }, [cp]), nav);
+      const CENTER = teacherMode() ? { list: "전체 곡", lectures: "수업", assign: "과제" } : { list: "전체 곡", weeks: "수업", assignments: "과제" };
+      Array.from(nav.children).forEach(ch => {
+        const k = ch.dataset ? ch.dataset.nav : "";
+        if (k && CENTER[k] && ch.matches("a.big-item")) { const l = ch.querySelector(".bi-label"); if (l) l.textContent = CENTER[k]; ch.classList.remove("tn-off"); }
+        else ch.classList.add("tn-off");
+      });
+      const sm = buildSetMenu(); if (sm) row.insertBefore(sm, box);
+    }
     nav.querySelectorAll(".mode-btn .lbl").forEach(l => { if (!l.dataset.full) l.dataset.full = l.textContent; l.textContent = on ? (/학생/.test(l.dataset.full) ? "학생 화면" : "교수자 화면") : l.dataset.full; });
     if (on && !nav.dataset.ddBound) {
       nav.dataset.ddBound = "1";
@@ -16664,7 +16765,61 @@ if (typeof module !== "undefined") module.exports = UploadKit;
       window.addEventListener("hashchange", () => { if (document.body.classList.contains("topnav")) closeNavMenus(); });
     }
   }
-  if (TOPNAV_MQ.addEventListener) TOPNAV_MQ.addEventListener("change", placeNav);
+  if (TOPNAV_MQ.addEventListener) TOPNAV_MQ.addEventListener("change", () => renderNav());
+  // 49단계: 오른쪽 위 [설정] 메뉴판 — 대시보드 · 교과목 관리 · 단어장 · 관리자 설정(수강생 관리 포함) · 화면 바꾸기
+  function markSetMenu() {
+    const m = document.querySelector("body > header .tn-set"); if (!m) return;
+    let any = false;
+    m.querySelectorAll("a.sm-item").forEach(a => { const cur = a.getAttribute("href") === location.hash; if (cur) { a.setAttribute("aria-current", "page"); any = true; } else a.removeAttribute("aria-current"); });
+    m.querySelector(".sm-btn").classList.toggle("on", any);
+  }
+  function closeSetMenu() { const m = document.querySelector("body > header .tn-set"); if (!m) return; m.querySelector(".sm-panel").hidden = true; m.querySelector(".sm-btn").setAttribute("aria-expanded", "false"); }
+  function buildSetMenu() {
+    const p = Server.profile(); if (!p || !isActive(p) || Server.noProfile()) return null;
+    const t = teacherMode(), cnt = n => n ? " (" + n + ")" : "";
+    const link = (href, label) => el("a", { href, class: "sm-item", role: "menuitem" }, [el("span", { text: label })]);
+    const head = txt => el("p", { class: "sm-head", text: txt });
+    const group = (label, items, open) => {
+      const sub = el("div", { class: "sm-sub" }, items); sub.hidden = !open;
+      const b = el("button", { type: "button", class: "sm-item sm-tog", "aria-expanded": String(!!open) }, [el("span", { text: label }), el("span", { class: "sm-car", "aria-hidden": "true", text: "▾" })]);
+      b.addEventListener("click", ev => { ev.stopPropagation(); sub.hidden = !sub.hidden; b.setAttribute("aria-expanded", String(!sub.hidden)); });
+      return [b, sub];
+    };
+    const swap = (label, toLearner) => { const b = el("button", { type: "button", class: "sm-item sm-swap" }, [el("span", { text: label })]);
+      b.addEventListener("click", () => { closeSetMenu(); viewAsLearner = toLearner; renderNav(); location.hash = toLearner ? "#/checkin" : "#/t"; }); return b; };
+    const items = [];
+    if (t) {
+      const r = location.hash;
+      const students = [link("#/t", "반 현황"), link("#/t/attendance", "출석 현황"), link("#/t/progress", "학습 현황")];
+      items.push(link("#/dash", "대시보드"), link("#/classes", "교과목 관리"), link("#/glossary", "단어장"));
+      if (Server.isAdmin()) {
+        const songRoute = /^#\/(add|admin\/(songs|sync|lessons))/.test(r);
+        items.push(el("hr"), ...group("관리자 설정" + cnt(navCounts.pending), [
+          head("수강생 관리"), ...students,
+          head("관리"), link("#/admin/users", "학생 승인 · 정보" + cnt(navCounts.pending)),
+          ...group("곡 설정", [link("#/add", "곡 추가"), link("#/admin/songs", "곡 편집"), link("#/admin/sync", "싱크 맞추기"), link("#/admin/lessons", "수업 편집")], songRoute),
+          link("#/admin/lesson-data", "수업 데이터 추가"), link("#/admin/data", "내보내기 · 백업")], /^#\/(t|admin|add)(\/|$)/.test(r)));
+      } else items.push(el("hr"), ...group("수강생 관리", students, /^#\/t(\/|$)/.test(r)));
+      items.push(el("hr"), swap("학생 화면으로 보기", true));
+    } else {
+      items.push(link("#/checkin", "출석 체크"), link("#/classes", "내 교과목"), link("#/me", "마이페이지"));
+      if (Server.canTeach()) items.push(el("hr"), swap("교수자 화면으로", false));
+    }
+    const panel = el("div", { class: "sm-panel", role: "menu", "aria-label": "설정 메뉴" }, items); panel.hidden = true;
+    const btn = el("button", { type: "button", class: "sm-btn", "aria-expanded": "false", "aria-haspopup": "true", title: "설정" });
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>설정</span>' + (navCounts.pending && t ? '<i class="sm-dot" aria-hidden="true"></i>' : "");
+    btn.addEventListener("click", ev => { ev.stopPropagation(); const open = panel.hidden; panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); if (open) { closeNavMenus(); markSetMenu(); } });
+    panel.addEventListener("click", ev => { if (ev.target.closest("a[href]")) setTimeout(closeSetMenu, 0); });
+    if (!document.body.dataset.smBound) {
+      document.body.dataset.smBound = "1";
+      document.addEventListener("click", ev => { if (!ev.target.closest(".tn-set")) closeSetMenu(); });
+      document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeSetMenu(); });
+      window.addEventListener("hashchange", () => { closeSetMenu(); markSetMenu(); });
+    }
+    const wrap = el("div", { class: "tn-set" }, [btn, panel]);
+    setTimeout(markSetMenu, 0);
+    return wrap;
+  }
   function renderNav() {
     const nav = document.getElementById("mainNav"), box = document.getElementById("userBox"), tab = document.getElementById("tabBar");
     const p = Server.profile();
