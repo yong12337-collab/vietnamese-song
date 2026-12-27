@@ -5080,6 +5080,11 @@
   html body:not(.anon):not(.v2x) main#view#view#view#view#view .bs-table td { white-space: nowrap; vertical-align: middle; }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view .bs-table td:nth-child(3) { max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
   html body:not(.anon):not(.v2x) main#view#view#view#view#view .fa-row { align-items: center; }
+
+  /* 44단계 보완: 싱크 맞추기 버튼 작게 · 한 번에 고르기 */
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .bs-main button, html body:not(.anon):not(.v2x) main#view#view#view#view#view .bs-sel button { padding: 7px 14px !important; font-size: 13.5px !important; min-height: 0 !important; height: auto !important; border-radius: 999px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .bs-sel { align-items: center; gap: 6px !important; margin: 4px 0 8px !important; }
+  html body:not(.anon):not(.v2x) main#view#view#view#view#view .bs-sel button { padding: 5px 12px !important; font-size: 13px !important; background: #E8EDF5 !important; color: #3A4250 !important; box-shadow: none !important; border: 0 !important; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@500;600;700&family=Caveat:wght@600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -11962,10 +11967,19 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const bApply = el("button", { type: "button", class: "primary", text: "선택한 곡에 시간 붙이기" });
     const tbody = el("tbody");
     const STATE = { wait: ["대기", "none"], busy: ["찾는 중…", "wait"], high: ["확실", "ok"], mid: ["확인 필요", "wait"], none: ["못 찾음", "none"], err: ["오류", "rs-wait"], done: ["붙임", "ok"] };
+    // 한 번에 고르기: 전체(찾은 곡 모두) · 확실만 · 확인 필요만 · 선택 해제 + 머리줄 전체 체크
+    const can = r => r.r && r.state !== "done";
+    const setPick = f => { if (running) return; rows.forEach(r => { r.pick = can(r) && f(r); r.draw(); }); drawStats(); };
+    const selBtn = (t, f) => { const b = el("button", { type: "button", class: "small-btn", text: t }); b.addEventListener("click", () => setPick(f)); return b; };
+    const selRow = el("div", { class: "row-actions bs-sel" }, [el("span", { class: "small muted", text: "한 번에 고르기" }),
+      selBtn("전체 선택", () => true), selBtn("확실만", r => r.state === "high"), selBtn("확인 필요만", r => r.state === "mid"), selBtn("선택 해제", () => false)]);
+    const allCb = el("input", { type: "checkbox", "aria-label": "찾은 곡 모두 선택" });
+    allCb.addEventListener("change", () => setPick(() => allCb.checked));
     function drawStats() {
       const c = k => rows.filter(r => r.state === k).length, picked = rows.filter(r => r.pick && r.r && r.state !== "done").length;
       fill(stats, ...[["대상 곡", rows.length], ["확실", c("high")], ["확인 필요", c("mid")], ["못 찾음", c("none") + c("err")], ["붙임", c("done")]].map(([k, v]) => el("div", { class: "stat" }, [el("span", { text: k }), el("strong", { text: String(v) })])));
       bApply.textContent = "선택한 곡에 시간 붙이기 (" + picked + "곡)"; bApply.disabled = running || !picked;
+      const avail = rows.filter(can).length; allCb.checked = avail > 0 && picked === avail; allCb.indeterminate = picked > 0 && picked < avail; allCb.disabled = running || !avail;
     }
     function rowEl(r) {
       const tr = el("tr");
@@ -12027,8 +12041,8 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     setView([el("p", { class: "kicker", text: "관리자 설정 · 곡 설정" }), el("h2", { text: "싱크 일괄 맞추기" }),
       el("p", { class: "muted", text: "가사는 있는데 줄별 시간이 없는 곡을 LRCLIB의 '시간 가사'와 비교해 시간만 붙입니다. 지금 가사 · 번역 · 단어 뜻은 그대로입니다. 맞지 않는 줄은 앞뒤 줄 사이로 고르게 채웁니다." }),
       el("p", { class: "small muted", text: "LRCLIB 시간은 음원 기준이라 유튜브 영상과 몇 초 차이 날 수 있습니다. 붙인 뒤 곡 화면의 자막 싱크에서 [① 첫 줄이 들릴 때 누르기]를 한 번 눌러 맞춰 주세요." }),
-      el("div", { class: "row-actions" }, [bFind, bStop, bApply]), stats, msg,
-      el("div", { class: "tbl-wrap" }, [el("table", { class: "qz-table bs-table" }, [el("thead", null, [el("tr", null, ["", "번호", "곡", "결과", "일치", "LRCLIB 곡"].map(h => el("th", { text: h })))]), tbody])])], "admin-sync");
+      el("div", { class: "row-actions bs-main" }, [bFind, bStop, bApply]), stats, msg, selRow,
+      el("div", { class: "tbl-wrap" }, [el("table", { class: "qz-table bs-table" }, [el("thead", null, [el("tr", null, [el("th", null, [allCb])].concat(["번호", "곡", "결과", "일치", "LRCLIB 곡"].map(h => el("th", { text: h }))))]), tbody])])], "admin-sync");
     drawStats();
     if (!rows.length) msg.textContent = "시간이 없는 곡이 없습니다. 모든 곡에 줄별 시간이 들어 있어요.";
   }
