@@ -5984,6 +5984,16 @@ html body:not(.anon):not(.v2x) main#view#view#view#view#view#view#view#view .ck-
   html:root body:not(.anon):not(.v2x):not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu):not(.zt):not(.zs) main#view#view#view#view#view#view#view#view#view#view#view#view .lb-card .lb-ico.lb-ico { background:transparent!important; border:0!important; box-shadow:none!important; border-radius:0!important; width:auto!important; height:auto!important; color:#10182F!important; }
   html:root body:not(.anon):not(.v2x):not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu):not(.zt):not(.zs) main#view#view#view#view#view#view#view#view#view#view#view#view .lb-card .lb-ico.lb-ico svg { width:34px!important; height:34px!important; color:#10182F!important; stroke:#10182F!important; }
   html:root body:not(.anon):not(.v2x):not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu):not(.zt):not(.zs) main#view#view#view#view#view#view#view#view#view#view#view#view .lb-card .lb-ico.lb-ico svg circle, html:root body:not(.anon):not(.v2x):not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu):not(.zt):not(.zs) main#view#view#view#view#view#view#view#view#view#view#view#view .lb-card .lb-ico.lb-ico svg ellipse { fill:#10182F!important; stroke:#10182F!important; }
+  /* 89단계: 수업 입장하기 제목 아이콘 */
+  html:root body:not(.anon):not(.v2x):not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu):not(.zt):not(.zs) main#view#view#view#view#view#view#view#view#view#view#view#view .lb-hero h2.has-tico { display:flex!important; align-items:center!important; gap:12px!important; }
+  html:root body:not(.anon):not(.v2x):not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu):not(.zt):not(.zs) main#view#view#view#view#view#view#view#view#view#view#view#view .t-ico[data-ico="enter"] .chick { background-image:var(--ic-book)!important; }
+  /* 90단계: 수업 입장 — 핑크 책 · 수강 중 과목 버튼 핑크 */
+  html:root body:not(.anon):not(.v2x):not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu):not(.zt):not(.zs):not(.zr) main#view#view#view#view#view#view#view#view#view#view#view#view#view .t-ico[data-ico="enter"] .chick { filter: hue-rotate(48deg) saturate(.9) brightness(1.05) drop-shadow(1.2px 0 0 #10182F) drop-shadow(-1.2px 0 0 #10182F) drop-shadow(0 1.2px 0 #10182F) drop-shadow(0 -1.2px 0 #10182F)!important; }
+  html:root body:not(.anon):not(.v2x):not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu):not(.zt):not(.zs):not(.zr) main#view#view#view#view#view#view#view#view#view#view#view#view#view .lb-card.joined button.primary.primary.primary { background:#F1CFDD!important; background-image:none!important; color:#10182F!important; border:1.5px solid #10182F!important; box-shadow:none!important; font-weight:800!important; }
+  html:root body:not(.anon):not(.v2x):not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu):not(.zt):not(.zs):not(.zr) main#view#view#view#view#view#view#view#view#view#view#view#view#view .lb-card.joined button.primary.primary.primary:hover:not(:disabled) { background:#EAB9CD!important; border-color:#10182F!important; }
+  /* 91단계: 다른 과목 입장 버튼 하늘색 */
+  html:root body:not(.anon):not(.v2x):not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu):not(.zt):not(.zs):not(.zr) main#view#view#view#view#view#view#view#view#view#view#view#view#view .lb-card:not(.joined) button.primary.primary.primary { background:#8FC9FF!important; background-image:none!important; color:#10182F!important; border:1.5px solid #10182F!important; box-shadow:none!important; font-weight:800!important; }
+  html:root body:not(.anon):not(.v2x):not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu):not(.zt):not(.zs):not(.zr) main#view#view#view#view#view#view#view#view#view#view#view#view#view .lb-card:not(.joined) button.primary.primary.primary:hover:not(:disabled) { background:#7BBDF7!important; border-color:#10182F!important; }
   /* 테두리 버전: Q&A */
 html body .hx-fab.hx-fab.hx-fab{border:2.5px solid #10182F!important;box-shadow:none!important;background:#fff!important;backdrop-filter:none!important}
 html body .hx-pop.hx-pop.hx-pop,html body .hx-card.hx-card.hx-card{border:2.5px solid #10182F!important;box-shadow:none!important;background:#fff!important;backdrop-filter:none!important}
@@ -12693,7 +12703,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     logo.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 10v4M7 7v10M11 4v16M15 8v8M19 10.5v3"/></svg>';
     setView([el("div", { class: "lb-topbar" }, [el("span", { class: "lb-brand" }, [logo, el("b", { text: "노래 베트남어" })]),
         el("span", { class: "lb-user" }, [el("span", { class: "lb-uname", text: (me.display_name || "") + "님" }), out])]),
-      el("section", { class: "lb-hero" }, [el("h2", { text: "수업 입장하기" })]), grid], "course-pick");
+      el("section", { class: "lb-hero" }, [el("h2", { class: "has-tico" }, [el("span", { class: "t-ico", "data-ico": "enter", "aria-hidden": "true" }, [el("span", { class: "chick" })]), "수업 입장하기"])]), grid], "course-pick");
     document.body.classList.add("lobby");
     window.scrollTo(0, 0);
     Server.courseCatalog().then(rows => {
