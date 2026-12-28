@@ -6023,6 +6023,8 @@ html body:not(.anon):not(.v2x) main#view#view#view#view#view#view#view#view .ck-
   html:root body:not(.anon):not(.v2x):not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu):not(.zt):not(.zs):not(.zr) main#view#view#view#view#view#view#view#view#view#view#view#view#view .wb-table td select { min-width:120px!important; width:auto!important; }
   /* 95단계: 표를 감싼 바깥 상자 — 테두리 · 흰 바탕 없애기 */
   html:root body:not(.anon):not(.v2x):not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu):not(.zt):not(.zs):not(.zr) main#view#view#view#view#view#view#view#view#view#view#view#view#view .card:has(table):not(.th-sum), html:root body:not(.anon):not(.v2x):not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu):not(.zt):not(.zs):not(.zr) main#view#view#view#view#view#view#view#view#view#view#view#view#view section.card:has(table) { border:0!important; background:transparent!important; box-shadow:none!important; padding-left:0!important; padding-right:0!important; }
+  /* 96단계: 곡 카드 — 하트와 등급 태그가 겹치지 않게 */
+  html:root body:not(.anon):not(.v2x):not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu):not(.zt):not(.zs):not(.zr) main#view#view#view#view#view#view#view#view#view#view#view#view#view ul.songs li.has-fav .tags { padding-right:30px!important; flex-wrap:wrap!important; }
   /* 테두리 버전: Q&A */
 html body .hx-fab.hx-fab.hx-fab{border:2.5px solid #10182F!important;box-shadow:none!important;background:#fff!important;backdrop-filter:none!important}
 html body .hx-pop.hx-pop.hx-pop,html body .hx-card.hx-card.hx-card{border:2.5px solid #10182F!important;box-shadow:none!important;background:#fff!important;backdrop-filter:none!important}
@@ -7600,7 +7602,7 @@ if (typeof module !== "undefined") module.exports = UploadKit;
     const loggedIn = !!Server.user();
     if (s.status === "ready") {
       const a = loggedIn ? Analysis.get(s.id) : null; // 로그인 전에는 단계를 보이지 않는다(가사가 없어 계산도 못 함)
-      const scope = s.visibility === "class" ? el("span", { class: "tag scope", text: "반" }) : s.visibility === "private" ? el("span", { class: "tag scope", text: "나만" }) : null;
+      const scope = s.visibility === "private" ? el("span", { class: "tag scope", text: "나만" }) : null;
       const fav = null;
       let heart = null;
       if (loggedIn) {
